@@ -365,28 +365,6 @@
 
     .card__cover.is-fallback img { opacity: 0 !important; }
 
-    .card__tag {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 2;
-      max-width: calc(100% - 28px);
-      padding: 5px 9px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 2px;
-      background: rgba(9, 9, 10, 0.48);
-      color: var(--text);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      line-height: 1.2;
-      text-transform: uppercase;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
 
 
 
@@ -1172,10 +1150,10 @@
     ]
   },
   {
-    "title": "户外松弛感穿搭 · 春天穿搭",
+    "title": "Relaxed Outdoor Style · Spring Edit",
     "category": "style",
     "cover": "assets/posts/outdoor-spring/01.webp",
-    "tag": "七七要自然醒啊！",
+    "tag": "Outdoor",
     "gear_url": "",
     "images": [
       "assets/posts/outdoor-spring/01.webp",
@@ -1186,10 +1164,10 @@
     ]
   },
   {
-    "title": "秋天温柔系穿搭 · 日常通勤",
+    "title": "Soft Autumn Style · Daily Commute",
     "category": "style",
     "cover": "assets/posts/autumn-commute/01.webp",
-    "tag": "七七要自然醒啊！",
+    "tag": "Autumn",
     "gear_url": "",
     "images": [
       "assets/posts/autumn-commute/01.webp",
@@ -1199,10 +1177,10 @@
     ]
   },
   {
-    "title": "调皮小女仆",
+    "title": "Playful Maid Look",
     "category": "style",
     "cover": "assets/posts/playful-maid/01.webp",
-    "tag": "胖胖球",
+    "tag": "Editorial",
     "gear_url": "",
     "images": [
       "assets/posts/playful-maid/01.webp",
@@ -1212,10 +1190,10 @@
     ]
   },
   {
-    "title": "嘿，赶紧上车，要出发了",
+    "title": "Hop In — Time to Go",
     "category": "style",
     "cover": "assets/posts/milk-white-ride/01.webp",
-    "tag": "猫活150",
+    "tag": "Milk-White Ride",
     "gear_url": "",
     "images": [
       "assets/posts/milk-white-ride/01.webp",
@@ -1449,7 +1427,6 @@
         const coverUrl = safeUrl(item.cover) || galleryImages[0] || "";
         const gearUrl = safeUrl(item.gear_url);
         const title = escapeHtml(item.title);
-        const tag = escapeHtml(item.tag || CATEGORY_LABELS[category]);
         const gearLabel = category === "style" ? "View Look" : "Featured Item";
         const anchorId = anchorFor(item, index);
         galleries[index] = { title: item.title, category: CATEGORY_LABELS[category], images: galleryImages };
@@ -1483,7 +1460,6 @@
             '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + title + ' — ' + galleryImages.length + ' photos">' +
               '<div class="card__cover' + (coverUrl ? "" : " is-fallback") + '">' +
                 coverMedia +
-                '<span class="card__tag">' + tag + '</span>' +
                 countBadge +
               '</div>' +
               '<div class="card__body">' +

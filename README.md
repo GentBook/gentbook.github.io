@@ -37,10 +37,10 @@ For photo sets, put the files under `assets/posts/<group>/` and add both `cover`
 
 The current included photo groups are:
 
-- `outdoor-spring/` — 5 photos, 户外松弛感穿搭
-- `autumn-commute/` — 4 photos, 秋天温柔系穿搭
-- `playful-maid/` — 4 photos, 调皮小女仆
-- `milk-white-ride/` — 6 photos, 嘿，赶紧上车，要出发了
+- `outdoor-spring/` — 5 photos, Relaxed Outdoor Style · Spring Edit
+- `autumn-commute/` — 4 photos, Soft Autumn Style · Daily Commute
+- `playful-maid/` — 4 photos, Playful Maid Look
+- `milk-white-ride/` — 6 photos, Hop In — Time to Go
 
 ### Email inquiries and contact address
 
