@@ -22,16 +22,16 @@ Each card uses these fields:
 
 | Field | Required | Description |
 | --- | --- | --- |
-| `title` | yes | Card title |
+| `title` | optional | Internal title used for accessibility, gallery caption and email context; not displayed on cards |
 | `category` | yes | `watches`, `auto`, or `style` |
 | `cover` | optional | Cover image URL, cropped uniformly to 4:5; defaults to the first image |
-| `tag` | no | Short brand/style label shown on the cover |
+| `tags` | yes | Array of 3-5 short labels shown with the auto-generated card number (in CSV, separate with `|`) |
 | `gear_url` | no | Affiliate or featured-item URL; leave empty to hide the button |
 | `images` | yes | Array of photo URLs; every card opens a full-screen gallery |
 | `price` | no | Optional listed price; if present, the email asks for details / purchase link; if empty, it asks for details / purchase price |
 | `email_subject` | no | Optional custom email subject; leave empty to generate it automatically |
 
-Add a new object to the array, save, and refresh the page. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
+Add a new object to the array, save, and refresh the page. Each card is numbered automatically (`No. 01`, `No. 02`, ...) and shows its number plus 3-5 tags; titles are not shown on cards. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
 
 For photo sets, put the files under `assets/posts/<group>/` and add both `cover` and the full `images` array. In a CSV/Google Sheets row, separate multiple image URLs with `|` (pipe). Every card opens an in-page lightbox with previous/next navigation.
 
@@ -76,7 +76,7 @@ const CONFIG = {
 
 For Google Sheets:
 
-1. Make a sheet with the header row `title,category,cover,tag,gear_url,images,price,email_subject`.
+1. Make a sheet with the header row `title,category,cover,tags,gear_url,images,price,email_subject`.
 2. Fill one row per card.
 3. Choose **File → Share → Publish to web**, select the sheet and **CSV**, then publish.
 4. Paste the published CSV URL into `CONFIG.csvUrl`.

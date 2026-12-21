@@ -373,6 +373,36 @@
       gap: 8px;
     }
 
+    .card__index {
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .card__tag-item {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 7px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
     .card__category {
       color: var(--accent);
       font-size: 9.5px;
@@ -411,24 +441,6 @@
     }
 
 
-    .card__count {
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
-      z-index: 2;
-      padding: 5px 9px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 2px;
-      background: rgba(9, 9, 10, 0.48);
-      color: var(--text-soft);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      line-height: 1.2;
-      text-transform: uppercase;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
 
     .card__footer {
       display: flex;
@@ -1044,14 +1056,15 @@
   <!--
     Inline content data.
     Fields:
-      title       — card title
+      title       — optional internal title (not displayed on cards)
       category    — watches | auto | style
       cover       — 4:5 cover image URL (defaults to the first image in images)
-      tag         — brand / style label shown on the cover
+      tags        — array of 3-5 short labels shown with the card number
       gear_url    — optional affiliate / featured-item URL; leave empty to hide the button
       images      — required photo array; every card opens a full-screen gallery
       price       — optional listed price; when present, inquiry asks for details / purchase link
       email_subject — optional custom email subject; empty = generated automatically
+      Card numbers (No. 01, No. 02...) are generated automatically from the list order.
   -->
   <script type="application/json" id="content-data">
   [
@@ -1059,7 +1072,6 @@
     "title": "More Than Art: A Watchmaking History",
     "category": "watches",
     "cover": "assets/posts/watchmaking-story/01.webp",
-    "tag": "Watchmaking",
     "gear_url": "",
     "images": [
       "assets/posts/watchmaking-story/01.webp",
@@ -1073,13 +1085,18 @@
       "assets/posts/watchmaking-story/09.webp",
       "assets/posts/watchmaking-story/10.webp",
       "assets/posts/watchmaking-story/11.webp"
+    ],
+    "tags": [
+      "Watchmaking",
+      "History",
+      "Craft",
+      "Collector"
     ]
   },
   {
     "title": "Veritas · Enamel Dial",
     "category": "watches",
     "cover": "assets/posts/veritas-enamel/01.webp",
-    "tag": "Veritas",
     "gear_url": "",
     "images": [
       "assets/posts/veritas-enamel/01.webp",
@@ -1091,25 +1108,35 @@
       "assets/posts/veritas-enamel/07.webp",
       "assets/posts/veritas-enamel/08.webp",
       "assets/posts/veritas-enamel/09.webp"
+    ],
+    "tags": [
+      "Veritas",
+      "Enamel",
+      "Dress Watch",
+      "Dial"
     ]
   },
   {
     "title": "MeGaTRON · Minimal Industrial Digital Watch",
     "category": "watches",
     "cover": "assets/posts/megatron-digital/01.webp",
-    "tag": "MeGaTRON",
     "gear_url": "",
     "images": [
       "assets/posts/megatron-digital/01.webp",
       "assets/posts/megatron-digital/02.webp",
       "assets/posts/megatron-digital/03.webp"
+    ],
+    "tags": [
+      "MeGaTRON",
+      "Digital",
+      "Industrial",
+      "Minimal"
     ]
   },
   {
     "title": "GUMI Kollok · Sci-Fi Watch Design",
     "category": "watches",
     "cover": "assets/posts/gumi-kollok/01.webp",
-    "tag": "GUMI",
     "gear_url": "",
     "images": [
       "assets/posts/gumi-kollok/01.webp",
@@ -1122,13 +1149,18 @@
       "assets/posts/gumi-kollok/08.webp",
       "assets/posts/gumi-kollok/09.webp",
       "assets/posts/gumi-kollok/10.webp"
+    ],
+    "tags": [
+      "GUMI",
+      "Kollok",
+      "Sci-Fi",
+      "Design"
     ]
   },
   {
     "title": "Forged Wheel Spotlight",
     "category": "auto",
     "cover": "assets/posts/forged-wheel-spotlight/01.webp",
-    "tag": "Forged Wheels",
     "gear_url": "",
     "images": [
       "assets/posts/forged-wheel-spotlight/01.webp",
@@ -1136,13 +1168,18 @@
       "assets/posts/forged-wheel-spotlight/03.webp",
       "assets/posts/forged-wheel-spotlight/04.webp",
       "assets/posts/forged-wheel-spotlight/05.webp"
+    ],
+    "tags": [
+      "Forged Wheels",
+      "Alloy",
+      "Detail",
+      "Auto"
     ]
   },
   {
     "title": "Forged Wheel Showcase · Don't Wait",
     "category": "auto",
     "cover": "assets/posts/forged-wheel-showcase/01.webp",
-    "tag": "Forged Wheels",
     "gear_url": "",
     "images": [
       "assets/posts/forged-wheel-showcase/01.webp",
@@ -1150,13 +1187,18 @@
       "assets/posts/forged-wheel-showcase/03.webp",
       "assets/posts/forged-wheel-showcase/04.webp",
       "assets/posts/forged-wheel-showcase/05.webp"
+    ],
+    "tags": [
+      "Forged Wheels",
+      "Showcase",
+      "Stance",
+      "Auto"
     ]
   },
   {
     "title": "Forged Wheel Details · Enthusiast Edit",
     "category": "auto",
     "cover": "assets/posts/forged-wheel-details/01.webp",
-    "tag": "Forged Wheels",
     "gear_url": "",
     "images": [
       "assets/posts/forged-wheel-details/01.webp",
@@ -1164,13 +1206,18 @@
       "assets/posts/forged-wheel-details/03.webp",
       "assets/posts/forged-wheel-details/04.webp",
       "assets/posts/forged-wheel-details/05.webp"
+    ],
+    "tags": [
+      "Forged Wheels",
+      "Close-Up",
+      "Finish",
+      "Enthusiast"
     ]
   },
   {
     "title": "Gloss Black Forged Wheels",
     "category": "auto",
     "cover": "assets/posts/gloss-black-forged-wheels/01.webp",
-    "tag": "Forged Wheels",
     "gear_url": "",
     "images": [
       "assets/posts/gloss-black-forged-wheels/01.webp",
@@ -1190,13 +1237,18 @@
       "assets/posts/gloss-black-forged-wheels/15.webp",
       "assets/posts/gloss-black-forged-wheels/16.webp",
       "assets/posts/gloss-black-forged-wheels/17.webp"
+    ],
+    "tags": [
+      "Forged Wheels",
+      "Gloss Black",
+      "Fitment",
+      "Detail"
     ]
   },
   {
     "title": "Relaxed Outdoor Style · Spring Edit",
     "category": "style",
     "cover": "assets/posts/outdoor-spring/01.webp",
-    "tag": "Outdoor",
     "gear_url": "",
     "images": [
       "assets/posts/outdoor-spring/01.webp",
@@ -1204,39 +1256,54 @@
       "assets/posts/outdoor-spring/03.webp",
       "assets/posts/outdoor-spring/04.webp",
       "assets/posts/outdoor-spring/05.webp"
+    ],
+    "tags": [
+      "Outdoor",
+      "Spring",
+      "Layering",
+      "Editorial"
     ]
   },
   {
     "title": "Soft Autumn Style · Daily Commute",
     "category": "style",
     "cover": "assets/posts/autumn-commute/01.webp",
-    "tag": "Autumn",
     "gear_url": "",
     "images": [
       "assets/posts/autumn-commute/01.webp",
       "assets/posts/autumn-commute/02.webp",
       "assets/posts/autumn-commute/03.webp",
       "assets/posts/autumn-commute/04.webp"
+    ],
+    "tags": [
+      "Autumn",
+      "Commute",
+      "Soft",
+      "Layering"
     ]
   },
   {
     "title": "Playful Maid Look",
     "category": "style",
     "cover": "assets/posts/playful-maid/01.webp",
-    "tag": "Editorial",
     "gear_url": "",
     "images": [
       "assets/posts/playful-maid/01.webp",
       "assets/posts/playful-maid/02.webp",
       "assets/posts/playful-maid/03.webp",
       "assets/posts/playful-maid/04.webp"
+    ],
+    "tags": [
+      "Editorial",
+      "Costume",
+      "Lookbook",
+      "Studio"
     ]
   },
   {
     "title": "Hop In — Time to Go",
     "category": "style",
     "cover": "assets/posts/milk-white-ride/01.webp",
-    "tag": "Milk-White Ride",
     "gear_url": "",
     "images": [
       "assets/posts/milk-white-ride/01.webp",
@@ -1245,19 +1312,30 @@
       "assets/posts/milk-white-ride/04.webp",
       "assets/posts/milk-white-ride/05.webp",
       "assets/posts/milk-white-ride/06.webp"
+    ],
+    "tags": [
+      "On the Go",
+      "Lifestyle",
+      "Milk-White",
+      "Portrait"
     ]
   },
   {
     "title": "Telephoto Field Portrait · Outdoor Editorial",
     "category": "style",
     "cover": "assets/posts/field-portrait/01.webp",
-    "tag": "Portrait",
     "gear_url": "",
     "images": [
       "assets/posts/field-portrait/01.webp",
       "assets/posts/field-portrait/02.webp",
       "assets/posts/field-portrait/03.webp",
       "assets/posts/field-portrait/04.webp"
+    ],
+    "tags": [
+      "Portrait",
+      "Telephoto",
+      "Outdoor",
+      "Field"
     ]
   }
 ]
@@ -1347,6 +1425,18 @@
       function anchorFor(item, index) {
         if (item.id && String(item.id).trim()) return String(item.id).trim();
         return slugify(item.title) || ("work-" + (index + 1));
+      }
+
+      function cardNumber(index) {
+        return "No. " + String(index + 1).padStart(2, "0");
+      }
+
+      function normalizeTags(item) {
+        let raw = [];
+        if (Array.isArray(item.tags)) raw = item.tags;
+        else if (typeof item.tags === "string" && item.tags.trim()) raw = item.tags.split(/[|,]/);
+        else if (item.tag) raw = [item.tag];
+        return raw.map(function (t) { return String(t || "").trim(); }).filter(Boolean).slice(0, 5);
       }
 
 
@@ -1439,17 +1529,23 @@
           ? item.images
           : (typeof item.images === "string" && item.images.trim() ? item.images.split("|") : []);
         const galleryImages = rawImages.map(safeUrl).filter(Boolean);
-        if (!category || !item.title || !galleryImages.length) return "";
+        if (!category || !galleryImages.length) return "";
 
         const coverUrl = safeUrl(item.cover) || galleryImages[0] || "";
         const gearUrl = safeUrl(item.gear_url);
-        const title = escapeHtml(item.title);
+        const entryTitle = String(item.title || "").trim() || ("Work " + String(index + 1).padStart(2, "0"));
+        const title = escapeHtml(entryTitle);
+        const number = cardNumber(index);
+        const tags = normalizeTags(item);
+        const tagsMarkup = tags.map(function (tag) {
+          return '<span class="card__tag-item">' + escapeHtml(tag) + '</span>';
+        }).join("");
         const gearLabel = category === "style" ? "View Look" : "Featured Item";
         const anchorId = anchorFor(item, index);
         const price = String(item.price == null ? "" : item.price).trim();
-        galleries[index] = { title: item.title, category: CATEGORY_LABELS[category], images: galleryImages };
+        galleries[index] = { title: entryTitle, category: CATEGORY_LABELS[category], images: galleryImages };
         mailEntries[index] = {
-          title: item.title,
+          title: entryTitle,
           category: CATEGORY_LABELS[category],
           anchorId: anchorId,
           price: price,
@@ -1461,7 +1557,7 @@
           : "";
 
         const mailButton =
-          '<button type="button" class="card__mail" data-inquire="' + index + '" aria-label="Inquire about ' + title + '">' +
+          '<button type="button" class="card__mail" data-inquire="' + index + '" aria-label="Inquire about ' + number + '">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>' +
             '<span>Inquire</span>' +
           '</button>';
@@ -1470,20 +1566,15 @@
           ? '<a class="card__gear" href="' + escapeHtml(gearUrl) + '" target="_blank" rel="sponsored noopener noreferrer">' + gearLabel + ' <span aria-hidden="true">↗</span></a>'
           : "";
 
-        const countBadge = '<span class="card__count">' + galleryImages.length + ' Photos</span>';
-        const categoryLine = escapeHtml(CATEGORY_LABELS[category]) + ' · ' + galleryImages.length + ' Photos' +
-          (price ? ' · ' + escapeHtml(price) : '');
-
         return (
           '<article class="card" id="' + escapeHtml(anchorId) + '" data-category="' + category + '">' +
-            '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + title + ' — ' + galleryImages.length + ' photos">' +
+            '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + number + ' — ' + galleryImages.length + ' photos">' +
               '<div class="card__cover' + (coverUrl ? "" : " is-fallback") + '">' +
                 coverMedia +
-                countBadge +
               '</div>' +
               '<div class="card__body">' +
-                '<span class="card__category">' + categoryLine + '</span>' +
-                '<h2 class="card__title">' + title + '</h2>' +
+                '<span class="card__index">' + number + '</span>' +
+                '<div class="card__tags">' + tagsMarkup + '</div>' +
               '</div>' +
             '</button>' +
             '<div class="card__footer">' + mailButton + gear + '</div>' +
