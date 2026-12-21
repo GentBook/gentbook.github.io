@@ -2440,7 +2440,7 @@
         const contentsUrl = GH_API + "/repos/" + CONFIG.adminRepo + "/contents/index.html?ref=" + encodeURIComponent(CONFIG.adminBranch);
         const res = await fetch(contentsUrl, { headers: headers, cache: "no-store" });
         if (res.status === 401) throw new Error("Token expired or invalid.");
-        if (res.status === 403) throw new Error("Token does not have write access.");
+        if (res.status === 403) throw new Error("Token cannot read index.html. Check that Repository access includes gentbook.github.io and Contents is Read and write.");
         if (!res.ok) throw new Error("Could not load index.html (" + res.status + ").");
         const file = await res.json();
         const html = decodeBase64Utf8(file.content || "");
@@ -2472,6 +2472,9 @@
         if (!putRes.ok) {
           let detail = "";
           try { const data = await putRes.json(); detail = data.message || ""; } catch (err) {}
+          if (putRes.status === 403 && /not accessible by personal access token/i.test(detail)) {
+            throw new Error("GitHub rejected the write. Check the fine-grained token: Resource owner = GentBook, repository access includes gentbook.github.io, and Repository permissions → Contents = Read and write. Then regenerate the token and paste it in Admin.");
+          }
           throw new Error(detail || ("GitHub update failed (" + putRes.status + ")."));
         }
       }
