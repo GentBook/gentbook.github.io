@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" data-utm-source="" data-utm-campaign="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GentBook — Watches, Auto &amp; Visual Lookbook.</title>
+  <meta name="description" content="GentBook is a curated visual index of films on watches, automobiles and editorial style — Watches, Auto &amp; Visual Lookbook." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <meta property="og:title" content="GentBook — Watches, Auto &amp; Visual Lookbook." />
+  <meta property="og:description" content="A curated visual index of films on watches, automobiles and editorial style." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GentBook — Watches, Auto &amp; Visual Lookbook." />
+  <meta name="twitter:description" content="A curated visual index of films on watches, automobiles and editorial style." />
+
+  <!--
+    Cloudflare Web Analytics — paste your token after deployment and uncomment:
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script>
+  -->
+
+  <style>
+    :root {
+      --bg: #0b0b0c;
+      --bg-elevated: #111113;
+      --bg-card: #121214;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --text: #f1eee8;
+      --text-soft: #c7c2b9;
+      --muted: #88847d;
+      --accent: #c7a56a;
+      --accent-soft: rgba(199, 165, 106, 0.16);
+      --max: 1440px;
+      --gutter: clamp(18px, 4vw, 48px);
+      --serif: "Didot", "Bodoni MT", "Playfair Display", "Cormorant Garamond", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1000px 520px at 78% -8%, rgba(199, 165, 106, 0.07), transparent 64%),
+        radial-gradient(900px 520px at 8% 4%, rgba(255, 255, 255, 0.035), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #0b0b0c;
+    }
+
+    a { color: inherit; }
+
+    img { display: block; max-width: 100%; }
+
+    [hidden] { display: none !important; }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -80px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--text);
+      color: #0b0b0c;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: top 0.18s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* ---------- top navigation ---------- */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 11, 12, 0.82);
+      border-bottom: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(18px) saturate(120%);
+      backdrop-filter: blur(18px) saturate(120%);
+    }
+
+    .topbar__inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      justify-self: start;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--serif);
+      font-size: clamp(21px, 2.1vw, 27px);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand__dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .tabs {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 38px);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      position: relative;
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 7px 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.18s ease;
+    }
+
+    .tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s ease;
+    }
+
+    .tab:hover { color: var(--text-soft); }
+
+    .tab.is-active {
+      color: var(--text);
+    }
+
+    .tab.is-active::after { transform: scaleX(1); }
+
+    .tab:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .topbar__meta {
+      justify-self: end;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ---------- masthead ---------- */
+
+    .masthead {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(54px, 8vw, 104px) var(--gutter) clamp(42px, 6vw, 76px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead__kicker {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      max-width: 14ch;
+      font-family: var(--serif);
+      font-size: clamp(42px, 7.2vw, 96px);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .masthead h1 em {
+      font-style: italic;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+
+    .masthead__sub {
+      margin: 24px 0 0;
+      max-width: 46ch;
+      color: var(--muted);
+      font-size: clamp(13px, 1.2vw, 15px);
+      line-height: 1.7;
+    }
+
+    .masthead__aside {
+      display: grid;
+      gap: 10px;
+      align-self: end;
+      padding-bottom: 8px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .masthead__aside span:first-child { color: var(--text-soft); }
+
+    /* ---------- collection ---------- */
+
+    .collection {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(34px, 4.5vw, 58px) var(--gutter) clamp(56px, 8vw, 110px);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(20px, 3vw, 32px);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .result-count {
+      margin: 0;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 28px);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.012));
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+      animation: card-in 0.42s ease both;
+    }
+
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+    }
+
+    .card:focus-within {
+      border-color: rgba(199, 165, 106, 0.55);
+    }
+
+    .card__link {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+      color: inherit;
+      text-decoration: none;
+      outline: none;
+    }
+
+    .card__cover {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(199, 165, 106, 0.14), transparent 48%),
+        linear-gradient(160deg, #1b1b1e, #0e0e10 72%);
+    }
+
+    .card__cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      filter: saturate(0.9) contrast(1.03);
+      transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.35s ease, opacity 0.45s ease;
+    }
+
+    .card__cover img.is-loaded { opacity: 1; }
+
+    .card__cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, transparent 36%, rgba(0, 0, 0, 0.34) 100%);
+      pointer-events: none;
+    }
+
+    .card:hover .card__cover img,
+    .card__link:focus-visible .card__cover img {
+      transform: scale(1.045);
+      filter: saturate(1) contrast(1.04);
+    }
+
+    .card__cover.is-fallback img { opacity: 0 !important; }
+
+    .card__tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      max-width: calc(100% - 28px);
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 2px;
+      background: rgba(9, 9, 10, 0.48);
+      color: var(--text);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .card__play {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      background: rgba(9, 9, 10, 0.42);
+      color: #fff;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .card__play svg {
+      width: 14px;
+      height: 14px;
+      margin-left: 2px;
+      fill: currentColor;
+    }
+
+    .card:hover .card__play,
+    .card__link:focus-visible .card__play {
+      opacity: 1;
+      transform: translateY(0);
+      background: rgba(9, 9, 10, 0.62);
+    }
+
+    .card__body {
+      flex: 1;
+      padding: 15px 16px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card__category {
+      color: var(--accent);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .card__title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(18px, 1.65vw, 23px);
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: -0.005em;
+      color: var(--text);
+      transition: color 0.18s ease;
+    }
+
+    .card__link:hover .card__title { color: #ffffff; }
+
+    .card__link:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .card__footer {
+      padding: 0 16px 16px;
+    }
+
+    .card__gear {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      color: var(--text-soft);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .card__gear:hover {
+      border-color: rgba(199, 165, 106, 0.6);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .card__gear:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .card__gear span { font-size: 12px; line-height: 1; }
+
+    .empty-state {
+      margin: 0;
+      padding: 64px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 20px;
+      text-align: center;
+    }
+
+    /* ---------- footer ---------- */
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 36px var(--gutter) 42px;
+      text-align: center;
+    }
+
+    .footer__brand {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .footer__line {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- responsive ---------- */
+
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar__meta { display: none; }
+      .topbar__inner { grid-template-columns: auto 1fr; }
+      .tabs { justify-self: end; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar__inner {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 12px;
+        padding: 15px var(--gutter) 12px;
+      }
+      .brand { justify-self: center; }
+      .tabs {
+        justify-self: stretch;
+        justify-content: center;
+        gap: 24px;
+        padding-bottom: 1px;
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding-top: 46px;
+      }
+      .masthead__aside {
+        grid-auto-flow: column;
+        justify-content: start;
+        gap: 18px;
+        padding-bottom: 0;
+        text-align: left;
+      }
+      .masthead h1 { max-width: none; }
+      .section-head { margin-bottom: 18px; }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .card__cover { aspect-ratio: 4 / 5; }
+      .card__play { opacity: 1; transform: none; }
+      .card__body { padding: 14px 15px 16px; }
+      .card__footer { padding: 0 15px 15px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#collection">Skip to collection</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#top" class="brand" aria-label="GentBook home">
+        <span>GentBook</span><span class="brand__dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="tabs" role="tablist" aria-label="Filter films by category">
+        <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="watches">Watches</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="auto">Auto</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-filter="style">Style</button>
+      </nav>
+
+      <span class="topbar__meta" aria-hidden="true">Visual Index</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="masthead" aria-labelledby="site-title">
+      <div>
+        <p class="masthead__kicker">Curated Films · Issue 01</p>
+        <h1 id="site-title">Watches, Auto &amp;<br /><em>Visual Lookbook.</em></h1>
+        <p class="masthead__sub">A quiet index of horology, motoring and visual style — collected from three channels into one dark gallery.</p>
+      </div>
+      <div class="masthead__aside" aria-hidden="true">
+        <span>GentBook</span>
+        <span>Est. 2026</span>
+        <span>Watches / Auto / Style</span>
+      </div>
+    </section>
+
+    <section class="collection" id="collection" aria-labelledby="collection-title">
+      <div class="section-head">
+        <h2 id="collection-title">Selected Films</h2>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+      </div>
+      <div class="grid" id="card-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>No films in this category yet.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">GentBook</div>
+    <p class="footer__line">Watches, Auto &amp; Visual Lookbook. &nbsp;·&nbsp; &copy; 2026 GentBook</p>
+  </footer>
+
+  <!--
+    Inline content data.
+    Fields:
+      title       — card title
+      category    — watches | auto | style
+      cover       — 4:5 high-resolution cover image URL
+      youtube_url — original YouTube video URL (opens in a new tab)
+      tag         — brand / style label shown on the cover
+      gear_url    — optional affiliate / featured-item URL; leave empty to hide the button
+  -->
+  <script type="application/json" id="content-data">
+  [
+    {
+      "title": "The Quiet Architecture of a Datejust",
+      "category": "watches",
+      "cover": "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80",
+      "youtube_url": "https://www.youtube.com/",
+      "tag": "Rolex",
+      "gear_url": "https://www.amazon.com/"
+    },
+    {
+      "title": "Speedmaster: Light, Shadow & Chronograph",
+      "category": "watches",
+      "cover": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1200&q=80",
+      "youtube_url": "https://www.youtube.com/",
+      "tag": "Omega",
+      "gear_url": ""
+    },
+    {
+      "title": "A Study in Steel: Dive Watch Details",
+      "category": "watches",
+      "cover": "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=1200&q=80",
+      "youtube_url": "https://www.youtube.com/",
+      "tag": "Seiko",
+      "gear_url": ""
+    },
+    {
+      "title": "Night Run: Porsche 911 in the City",
+      "category": "auto",
+      "cover": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+      "youtube_url": "https://www.youtube.com/",
+      "tag": "Porsche",
+      "gear_url": ""
+    },
+    {
+      "title": "Ferrari Red, Monochrome Frame",
+      "category": "auto",
+      "cover": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80",
+      "youtube_url": "https://www.youtube.com/",
+      "tag": "Ferrari",
+      "gear_url": ""
+    },
+    {
+      "title": "Silhouette of a Grand Tourer",
+      "category": "auto",
+      "cover": "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80",
+      "youtube_url": "https://www.youtube.com/",
+      "tag": "Grand Tourer",
+      "gear_url": ""
+    },
+    {
+      "title": "Tailored Lines: An After-Dark Editorial",
+      "category": "style",
+      "cover": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80",
+      "youtube_url": "https://www.youtube.com/",
+      "tag": "Editorial",
+      "gear_url": "https://www.amazon.com/"
+    },
+    {
+      "title": "Monochrome Study: Sheer & Structure",
+      "category": "style",
+      "cover": "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80",
+      "youtube_url": "https://www.youtube.com/",
+      "tag": "Lookbook",
+      "gear_url": ""
+    },
+    {
+      "title": "City Texture: Minimal Street Portrait",
+      "category": "style",
+      "cover": "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=1200&q=80",
+      "youtube_url": "https://www.youtube.com/",
+      "tag": "Minimal",
+      "gear_url": ""
+    }
+  ]
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Optional remote data source.
+         Leave both empty to use the inline JSON above.
+         csvUrl accepts a Google Sheets "Publish to web → CSV" URL. */
+      const CONFIG = {
+        jsonUrl: "",
+        csvUrl: ""
+      };
+
+      const CATEGORY_LABELS = {
+        watches: "Watches",
+        auto: "Auto",
+        style: "Style"
+      };
+
+      const CAMPAIGN_FILTERS = {
+        watches: "watches",
+        watch: "watches",
+        horology: "watches",
+        auto: "auto",
+        cars: "auto",
+        car: "auto",
+        style: "style",
+        lookbook: "style",
+        visual: "style"
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const utmSource = (params.get("utm_source") || "").trim();
+      const utmCampaign = (params.get("utm_campaign") || "").trim();
+
+      if (utmSource) document.documentElement.dataset.utmSource = utmSource;
+      if (utmCampaign) document.documentElement.dataset.utmCampaign = utmCampaign;
+
+      const grid = document.getElementById("card-grid");
+      const countEl = document.getElementById("result-count");
+      const emptyEl = document.getElementById("empty-state");
+      const tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+      const state = { filter: "all", cards: [] };
+
+      function escapeHtml(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      function safeUrl(value) {
+        const raw = String(value || "").trim();
+        if (!raw) return "";
+        try {
+          const url = new URL(raw, window.location.href);
+          if (url.protocol === "http:" || url.protocol === "https:") return raw;
+        } catch (e) {}
+        return "";
+      }
+
+      function normalizeCategory(value) {
+        const c = String(value || "").trim().toLowerCase();
+        if (c === "watch" || c === "watches") return "watches";
+        if (c === "car" || c === "cars" || c === "auto") return "auto";
+        if (c === "style" || c === "lookbook" || c === "visual") return "style";
+        return "";
+      }
+
+      function campaignToFilter(raw) {
+        const c = String(raw || "").trim().toLowerCase();
+        if (!c) return "all";
+        const keys = Object.keys(CAMPAIGN_FILTERS);
+        for (let i = 0; i < keys.length; i += 1) {
+          const key = keys[i];
+          if (c === key || c.indexOf(key + "_") === 0 || c.indexOf(key + "-") === 0) {
+            return CAMPAIGN_FILTERS[key];
+          }
+        }
+        return "all";
+      }
+
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let cell = "";
+        let quoted = false;
+        for (let i = 0; i < text.length; i += 1) {
+          const ch = text.charAt(i);
+          if (quoted) {
+            if (ch === '"') {
+              if (text.charAt(i + 1) === '"') {
+                cell += '"';
+                i += 1;
+              } else {
+                quoted = false;
+              }
+            } else {
+              cell += ch;
+            }
+          } else if (ch === '"') {
+            quoted = true;
+          } else if (ch === ",") {
+            row.push(cell);
+            cell = "";
+          } else if (ch === "\n") {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+          } else if (ch !== "\r") {
+            cell += ch;
+          }
+        }
+        if (cell.length || row.length) {
+          row.push(cell);
+          rows.push(row);
+        }
+        if (!rows.length) return [];
+        const headers = rows.shift().map(function (h) { return h.trim(); });
+        return rows
+          .filter(function (r) { return r.some(function (c) { return c.trim() !== ""; }); })
+          .map(function (r) {
+            const item = {};
+            headers.forEach(function (h, i) { item[h] = (r[i] || "").trim(); });
+            return item;
+          });
+      }
+
+      async function loadItems() {
+        if (CONFIG.csvUrl) {
+          try {
+            const res = await fetch(CONFIG.csvUrl);
+            if (!res.ok) throw new Error("CSV " + res.status);
+            return parseCSV(await res.text());
+          } catch (err) {
+            console.warn("GentBook: CSV failed, using inline data.", err);
+          }
+        }
+        if (CONFIG.jsonUrl) {
+          try {
+            const res = await fetch(CONFIG.jsonUrl);
+            if (!res.ok) throw new Error("JSON " + res.status);
+            return await res.json();
+          } catch (err) {
+            console.warn("GentBook: JSON failed, using inline data.", err);
+          }
+        }
+        const el = document.getElementById("content-data");
+        return JSON.parse(el ? el.textContent : "[]");
+      }
+
+      function cardMarkup(item) {
+        const category = normalizeCategory(item.category);
+        const videoUrl = safeUrl(item.youtube_url);
+        if (!category || !videoUrl || !item.title) return "";
+
+        const coverUrl = safeUrl(item.cover);
+        const gearUrl = safeUrl(item.gear_url);
+        const title = escapeHtml(item.title);
+        const tag = escapeHtml(item.tag || CATEGORY_LABELS[category]);
+        const gearLabel = category === "style" ? "View Look" : "Featured Item";
+
+        const coverMedia = coverUrl
+          ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + title + '" loading="lazy" decoding="async" onload="this.classList.add(&#39;is-loaded&#39;);this.closest(&#39;.card__cover&#39;).classList.remove(&#39;is-fallback&#39;)" onerror="this.closest(&#39;.card__cover&#39;).classList.add(&#39;is-fallback&#39;)" />'
+          : "";
+
+        const gear = gearUrl
+          ? '<div class="card__footer"><a class="card__gear" href="' + escapeHtml(gearUrl) + '" target="_blank" rel="sponsored noopener noreferrer">' + gearLabel + ' <span aria-hidden="true">↗</span></a></div>'
+          : "";
+
+        return (
+          '<article class="card" data-category="' + category + '">' +
+            '<a class="card__link" href="' + escapeHtml(videoUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Watch ' + title + ' on YouTube">' +
+              '<div class="card__cover' + (coverUrl ? "" : " is-fallback") + '">' +
+                coverMedia +
+                '<span class="card__tag">' + tag + '</span>' +
+                '<span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>' +
+              '</div>' +
+              '<div class="card__body">' +
+                '<span class="card__category">' + escapeHtml(CATEGORY_LABELS[category]) + '</span>' +
+                '<h2 class="card__title">' + title + '</h2>' +
+              '</div>' +
+            '</a>' +
+            gear +
+          '</article>'
+        );
+      }
+
+      function applyFilter(filter) {
+        state.filter = filter;
+        tabs.forEach(function (tab) {
+          const active = tab.getAttribute("data-filter") === filter;
+          tab.classList.toggle("is-active", active);
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+          tab.tabIndex = active ? 0 : -1;
+        });
+
+        let visible = 0;
+        state.cards.forEach(function (card) {
+          const show = filter === "all" || card.getAttribute("data-category") === filter;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        countEl.textContent = String(visible).padStart(2, "0") + (visible === 1 ? " film" : " films");
+        emptyEl.hidden = visible !== 0;
+      }
+
+      function bindEvents() {
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            applyFilter(tab.getAttribute("data-filter") || "all");
+          });
+          tab.addEventListener("keydown", function (event) {
+            if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+            event.preventDefault();
+            const current = tabs.indexOf(tab);
+            const next = (current + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            tabs[next].focus();
+            tabs[next].click();
+          });
+        });
+      }
+
+      function bindImageFallback() {
+        grid.querySelectorAll("img").forEach(function (img) {
+          const cover = img.closest(".card__cover");
+          if (!cover) return;
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.add("is-loaded");
+            cover.classList.remove("is-fallback");
+          } else if (img.complete && img.naturalWidth === 0) {
+            cover.classList.add("is-fallback");
+          }
+          img.addEventListener("error", function () {
+            cover.classList.add("is-fallback");
+          }, { once: true });
+        });
+      }
+
+      async function init() {
+        bindEvents();
+        const items = await loadItems();
+        grid.innerHTML = (Array.isArray(items) ? items : []).map(cardMarkup).join("");
+        state.cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+        bindImageFallback();
+        applyFilter(campaignToFilter(utmCampaign));
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
