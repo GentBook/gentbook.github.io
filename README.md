@@ -2,7 +2,7 @@
 
 **Watches, Auto & Visual Lookbook.**
 
-A single-file, dark editorial photo index that gathers photo sets from three channels into one responsive cover wall. No build step, no framework, no dependencies — open `index.html` and it works.
+A single-file, dark editorial photo index that gathers photo sets from watches, auto, style and lure fishing collections into one responsive cover wall. No build step, no framework, no dependencies — open `index.html` and it works.
 
 ## Files
 
@@ -23,7 +23,7 @@ Each card uses these fields:
 | Field | Required | Description |
 | --- | --- | --- |
 | `title` | optional | Internal title used for gallery caption and email context; not displayed on cards. Email inquiries still include the automatic item code when no title is set |
-| `category` | yes | `watches`, `auto`, or `style` |
+| `category` | yes | `watches`, `auto`, `style`, or `lure` |
 | `code` | no | Non-sequential three-character ID, letter + two digits (e.g. `W37`); auto-generated when omitted |
 | `cover` | optional | Cover image URL, cropped uniformly to 4:5; defaults to the first image |
 | `tags` | yes | Array of 3-5 short labels shown with the auto-generated card number (in CSV, separate with `|`) |
@@ -41,6 +41,8 @@ The current included photo groups are:
 - Watches: `watchmaking-story/` (11), `veritas-enamel/` (9), `megatron-digital/` (3), `gumi-kollok/` (10)
 - Auto: `forged-wheel-spotlight/` (5), `forged-wheel-showcase/` (5), `forged-wheel-details/` (5), `gloss-black-forged-wheels/` (17)
 - Style: `outdoor-spring/` (5), `autumn-commute/` (4), `playful-maid/` (4), `milk-white-ride/` (6), `field-portrait/` (4)
+- Lure: 33 groups (193 photos) — `lure-*` folders, JACKSEEWORKS custom painted fishing reels
+- Lure: 33 groups (193 photos) — `lure-*` folders, JACKSEEWORKS custom painted fishing reels
 
 ### Email inquiries and contact address
 
@@ -91,9 +93,11 @@ The page reads `utm_source` and `utm_campaign` from the URL and stores them as `
 - `?utm_source=yt&utm_campaign=watches` → opens on **Watches**
 - `?utm_source=yt&utm_campaign=auto` → opens on **Auto**
 - `?utm_source=yt&utm_campaign=style` → opens on **Style**
+- `?utm_source=yt&utm_campaign=lure` → opens on **Lure**
+- `?utm_source=yt&utm_campaign=lure` → opens on **Lure**
 - Unknown or missing `utm_campaign` → **All**
 
-`watch`, `cars`, `lookbook` and `visual` are also accepted as campaign aliases.
+`watch`, `cars`, `lookbook`, `visual`, `fishing` and `reels` are also accepted as campaign aliases.
 
 ## Owner delete controls (Admin)
 
