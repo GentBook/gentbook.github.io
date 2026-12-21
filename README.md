@@ -40,7 +40,7 @@ The current included photo groups are:
 
 - Watches: `watchmaking-story/` (11), `veritas-enamel/` (9), `megatron-digital/` (3), `gumi-kollok/` (10), plus 9 new `watch-*` groups (69 photos: Patek Philippe, A. Lange & Sohne, Longines, Vacheron Constantin, Seiko and independent watches)
 - Auto: `forged-wheel-spotlight/` (5), `forged-wheel-showcase/` (5), `forged-wheel-details/` (5), `gloss-black-forged-wheels/` (17)
-- Style: `outdoor-spring/` (5), `autumn-commute/` (4), `playful-maid/` (4), `milk-white-ride/` (6), `field-portrait/` (4)
+- Style: `outdoor-spring/` (5), `autumn-commute/` (4), `playful-maid/` (4), `milk-white-ride/` (6), `field-portrait/` (4), plus 13 new `style-*` groups (89 photos: lipstick swatches, heels, flats and loafers)
 - Lure: 33 groups (193 photos) — `lure-*` folders, JACKSEEWORKS custom painted fishing reels
 - Lure: 33 groups (193 photos) — `lure-*` folders, JACKSEEWORKS custom painted fishing reels
 
