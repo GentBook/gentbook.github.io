@@ -1058,19 +1058,21 @@
     Fields:
       title       — optional internal title (not displayed on cards)
       category    — watches | auto | style
+      code        — optional three-character ID (letter + two digits), e.g. W37 / A52 / S42
       cover       — 4:5 cover image URL (defaults to the first image in images)
       tags        — array of 3-5 short labels shown with the card number
       gear_url    — optional affiliate / featured-item URL; leave empty to hide the button
       images      — required photo array; every card opens a full-screen gallery
       price       — optional listed price; when present, inquiry asks for details / purchase link
       email_subject — optional custom email subject; empty = generated automatically
-      Card codes (W01, A01, S01...) are generated automatically: category letter + two-digit number.
+      Card codes are non-sequential three-character IDs (category letter + two digits). Set "code" explicitly, or leave it out and one is generated automatically.
   -->
   <script type="application/json" id="content-data">
   [
   {
     "title": "More Than Art: A Watchmaking History",
     "category": "watches",
+    "code": "W37",
     "cover": "assets/posts/watchmaking-story/01.webp",
     "gear_url": "",
     "images": [
@@ -1096,6 +1098,7 @@
   {
     "title": "Veritas · Enamel Dial",
     "category": "watches",
+    "code": "W08",
     "cover": "assets/posts/veritas-enamel/01.webp",
     "gear_url": "",
     "images": [
@@ -1119,6 +1122,7 @@
   {
     "title": "MeGaTRON · Minimal Industrial Digital Watch",
     "category": "watches",
+    "code": "W64",
     "cover": "assets/posts/megatron-digital/01.webp",
     "gear_url": "",
     "images": [
@@ -1136,6 +1140,7 @@
   {
     "title": "GUMI Kollok · Sci-Fi Watch Design",
     "category": "watches",
+    "code": "W21",
     "cover": "assets/posts/gumi-kollok/01.webp",
     "gear_url": "",
     "images": [
@@ -1160,6 +1165,7 @@
   {
     "title": "Forged Wheel Spotlight",
     "category": "auto",
+    "code": "A52",
     "cover": "assets/posts/forged-wheel-spotlight/01.webp",
     "gear_url": "",
     "images": [
@@ -1179,6 +1185,7 @@
   {
     "title": "Forged Wheel Showcase · Don't Wait",
     "category": "auto",
+    "code": "A17",
     "cover": "assets/posts/forged-wheel-showcase/01.webp",
     "gear_url": "",
     "images": [
@@ -1198,6 +1205,7 @@
   {
     "title": "Forged Wheel Details · Enthusiast Edit",
     "category": "auto",
+    "code": "A83",
     "cover": "assets/posts/forged-wheel-details/01.webp",
     "gear_url": "",
     "images": [
@@ -1217,6 +1225,7 @@
   {
     "title": "Gloss Black Forged Wheels",
     "category": "auto",
+    "code": "A06",
     "cover": "assets/posts/gloss-black-forged-wheels/01.webp",
     "gear_url": "",
     "images": [
@@ -1248,6 +1257,7 @@
   {
     "title": "Relaxed Outdoor Style · Spring Edit",
     "category": "style",
+    "code": "S42",
     "cover": "assets/posts/outdoor-spring/01.webp",
     "gear_url": "",
     "images": [
@@ -1267,6 +1277,7 @@
   {
     "title": "Soft Autumn Style · Daily Commute",
     "category": "style",
+    "code": "S09",
     "cover": "assets/posts/autumn-commute/01.webp",
     "gear_url": "",
     "images": [
@@ -1285,6 +1296,7 @@
   {
     "title": "Playful Maid Look",
     "category": "style",
+    "code": "S71",
     "cover": "assets/posts/playful-maid/01.webp",
     "gear_url": "",
     "images": [
@@ -1303,6 +1315,7 @@
   {
     "title": "Hop In — Time to Go",
     "category": "style",
+    "code": "S28",
     "cover": "assets/posts/milk-white-ride/01.webp",
     "gear_url": "",
     "images": [
@@ -1323,6 +1336,7 @@
   {
     "title": "Telephoto Field Portrait · Outdoor Editorial",
     "category": "style",
+    "code": "S55",
     "cover": "assets/posts/field-portrait/01.webp",
     "gear_url": "",
     "images": [
@@ -1390,7 +1404,7 @@
       const emptyEl = document.getElementById("empty-state");
       const tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
       const state = { filter: "all", cards: [] };
-      const categoryCounters = { watches: 0, auto: 0, style: 0 };
+      const usedCodes = new Set();
       const galleries = {};
       const mailEntries = {};
       let lightboxState = null;
@@ -1434,9 +1448,40 @@
         return slugify(item.title) || String(code || ("work" + (index + 1))).toLowerCase();
       }
 
-      function nextCode(category) {
-        categoryCounters[category] += 1;
-        return CATEGORY_PREFIXES[category] + String(categoryCounters[category]).padStart(2, "0");
+      function hashString(value) {
+        const text = String(value || "");
+        let hash = 2166136261;
+        for (let i = 0; i < text.length; i += 1) {
+          hash ^= text.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return Math.abs(hash);
+      }
+
+      function resolveCode(item, category) {
+        const prefix = CATEGORY_PREFIXES[category];
+        const given = String(item.code || "").trim().toUpperCase();
+        if (/^[A-Z][0-9]{2}$/.test(given) && !usedCodes.has(given)) {
+          usedCodes.add(given);
+          return given;
+        }
+        const seed = [
+          item.id || "",
+          item.title || "",
+          Array.isArray(item.tags) ? item.tags.join("|") : (item.tags || item.tag || ""),
+          item.cover || "",
+          Array.isArray(item.images) ? (item.images[0] || "") : ""
+        ].join("|");
+        let n = (hashString(seed) % 99) + 1;
+        let code = prefix + String(n).padStart(2, "0");
+        let guard = 0;
+        while (usedCodes.has(code) && guard < 99) {
+          n = (n % 99) + 1;
+          code = prefix + String(n).padStart(2, "0");
+          guard += 1;
+        }
+        usedCodes.add(code);
+        return code;
       }
 
       function normalizeTags(item) {
@@ -1542,7 +1587,7 @@
         const coverUrl = safeUrl(item.cover) || galleryImages[0] || "";
         const gearUrl = safeUrl(item.gear_url);
         const rawTitle = String(item.title || "").trim();
-        const code = nextCode(category);
+        const code = resolveCode(item, category);
         const entryTitle = rawTitle || code;
         const tags = normalizeTags(item);
         const altText = escapeHtml(code + (tags.length ? " — " + tags.join(", ") : ""));
