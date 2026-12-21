@@ -29,6 +29,8 @@ Each card uses these fields:
 | `tag` | no | Short brand/style label shown on the cover |
 | `gear_url` | no | Affiliate or featured-item URL; leave empty to hide the button |
 | `images` | no | Array of photo URLs; when present and `youtube_url` is empty, the card opens a full-screen gallery |
+| `inquiry_type` | no | Default inquiry focus: `both` (default), `detail`, or `pack` |
+| `email_subject` | no | Optional custom email subject; leave empty to generate it from the item and inquiry type |
 
 Add a new object to the array, save, and refresh the page. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
 
@@ -41,12 +43,29 @@ The current included photo groups are:
 - `playful-maid/` — 4 photos, 调皮小女仆
 - `milk-white-ride/` — 6 photos, 嘿，赶紧上车，要出发了
 
-### Using Google Sheets (CSV) or external JSON
+### Email inquiries and contact address
 
-The page also supports a remote data source. In the script near the bottom of `index.html`, update `CONFIG`:
+Every card has an **Inquire / Pack** button. It opens a lightweight email panel and triggers `mailto:` with the item title, category, page anchor link, and the selected inquiry type (`Details / Price` or `Photo Pack`) prefilled. The panel also offers individual copy buttons, a copy-all button, and an **Open Mail App** retry button for browsers without a mail client.
+
+Set the real inbox in the script at the bottom of `index.html`:
 
 ```js
 const CONFIG = {
+  contactEmail: "contact@gentbook.example", // ← replace with your real inbox
+  jsonUrl: "",
+  csvUrl: ""
+};
+```
+
+There is no cart, payment gateway, or automatic delivery: all details, pricing, and photo-pack delivery are confirmed by email reply before settlement.
+
+### Using Google Sheets (CSV) or external JSON
+
+The page also supports a remote data source. In the same `CONFIG` block above, set:
+
+```js
+const CONFIG = {
+  contactEmail: "contact@gentbook.example",
   jsonUrl: "", // e.g. "data/items.json"
   csvUrl: ""   // e.g. Google Sheets published CSV URL
 };
