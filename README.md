@@ -95,6 +95,17 @@ The page reads `utm_source` and `utm_campaign` from the URL and stores them as `
 
 `watch`, `cars`, `lookbook` and `visual` are also accepted as campaign aliases.
 
+## Owner delete controls (Admin)
+
+Delete buttons are not rendered for normal visitors. They are created only after you unlock owner tools with a GitHub token that has write access to the repository.
+
+1. Create a **fine-grained GitHub personal access token** for the `GentBook/gentbook.github.io` repository with **Contents: Read and write** permission.
+2. Open the site, click **Admin** in the top-right corner, paste the token and choose **Verify & unlock**.
+3. **Delete** buttons appear on the cards. Clicking Delete asks for confirmation, removes the matching `code` entry from the `content-data` JSON in `index.html` through the GitHub Contents API, commits to `main`, and lets GitHub Pages republish.
+4. The token is stored only in that browser's `localStorage`. Use **Clear token & lock** to remove it.
+
+The repository and branch are configured in `CONFIG` inside `index.html` (`adminRepo` and `adminBranch`). Because the site is static, the token is the real security boundary: GitHub rejects any update request without a valid write token; never commit a token to the repository or use a broad-scope token.
+
 ## Cloudflare Web Analytics
 
 The Cloudflare Web Analytics beacon is installed in `<head>`. If you rotate the token, update the `data-cf-beacon` value in `index.html`.

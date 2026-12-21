@@ -896,6 +896,256 @@
       .mail-modal__panel { padding: 22px 18px; max-height: calc(100vh - 24px); }
     }
 
+
+    /* ---------- owner admin & delete controls ---------- */
+
+    .topbar__tools {
+      position: absolute;
+      right: var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar__tools .topbar__meta {
+      position: static;
+      right: auto;
+    }
+
+    .admin-trigger {
+      margin: 0;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .admin-trigger:hover,
+    .admin-trigger.is-active {
+      border-color: rgba(199, 165, 106, 0.55);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .card__delete {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 6px 10px;
+      border: 1px solid rgba(248, 113, 113, 0.32);
+      border-radius: 999px;
+      background: rgba(248, 113, 113, 0.06);
+      color: #fca5a5;
+      font-family: inherit;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .card__delete:hover {
+      border-color: rgba(248, 113, 113, 0.65);
+      background: rgba(248, 113, 113, 0.14);
+      color: #fecaca;
+    }
+
+    .card__delete:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 5, 6, 0.9);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .admin-modal__panel {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      padding: 26px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background: #111113;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.6);
+    }
+
+    .admin-modal__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .admin-modal__close:hover { border-color: var(--accent); color: var(--text); }
+
+    .admin-modal__eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .admin-modal__title {
+      margin: 8px 0 0;
+      padding-right: 32px;
+      font-family: var(--serif);
+      font-size: clamp(23px, 3vw, 30px);
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--text);
+    }
+
+    .admin-modal__hint {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .admin-form {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .admin-form label {
+      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .admin-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.24);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      outline: none;
+    }
+    .admin-input:focus { border-color: rgba(199, 165, 106, 0.55); }
+
+    .admin-primary,
+    .admin-secondary {
+      padding: 10px 14px;
+      border-radius: 3px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .admin-primary {
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: #0b0b0c;
+    }
+    .admin-primary:hover { background: #ffffff; }
+    .admin-primary:disabled { opacity: 0.55; cursor: wait; }
+
+    .admin-secondary {
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--text-soft);
+    }
+    .admin-secondary:hover { border-color: var(--accent); color: var(--text); }
+
+    .admin-status {
+      min-height: 17px;
+      margin: 10px 0 0;
+      color: var(--accent);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .admin-status.is-error { color: #fca5a5; }
+
+    .admin-session {
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.025);
+    }
+    .admin-session p {
+      margin: 0 0 10px;
+      color: var(--text-soft);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .admin-modal__note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.6;
+    }
+
+    .admin-toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 130;
+      max-width: min(360px, calc(100vw - 36px));
+      padding: 11px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background: #141416;
+      color: var(--text);
+      font-size: 11.5px;
+      line-height: 1.5;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .admin-toast.is-error { border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
+
+    @media (max-width: 860px) {
+      .topbar { gap: 10px; }
+      .search-form { flex: 1; width: auto; padding: 0 12px; }
+      .topbar__tools { position: static; flex: 0 0 auto; }
+    }
+
     /* ---------- footer ---------- */
 
     .footer {
@@ -1059,7 +1309,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
           <input id="search-input" type="search" autocomplete="off" placeholder="Search code or tags" aria-label="Search by item code or tags">
         </form>
-        <span class="topbar__meta" aria-hidden="true">Visual Index</span>
+        <div class="topbar__tools">
+          <span class="topbar__meta" aria-hidden="true">Visual Index</span>
+          <button type="button" class="admin-trigger" id="admin-toggle" aria-haspopup="dialog" aria-controls="admin-modal">Admin</button>
+        </div>
       </header>
 
   <main id="top">
@@ -1146,6 +1399,30 @@
       </div>
       <p class="mail-modal__status" id="mail-status" role="status" aria-live="polite"></p>
       <p class="mail-modal__note">Inquiries are confirmed by email before any settlement. No online checkout, payment gateway, or automatic delivery.</p>
+    </div>
+  </div>
+
+  <div class="admin-modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" hidden>
+    <div class="admin-modal__panel">
+      <button type="button" class="admin-modal__close" data-admin-close aria-label="Close admin panel">&times;</button>
+      <p class="admin-modal__eyebrow">Owner Tools</p>
+      <h2 class="admin-modal__title" id="admin-modal-title">Admin access</h2>
+      <p class="admin-modal__hint">Enter a fine-grained GitHub token with <strong>Contents: Read and write</strong> access for <strong>GentBook/gentbook.github.io</strong>. The token is stored only in this browser and is never added to the public site.</p>
+
+      <form class="admin-form" id="admin-form" autocomplete="off">
+        <label for="admin-token">GitHub token</label>
+        <input class="admin-input" id="admin-token" type="password" spellcheck="false" placeholder="github_pat_..." autocomplete="off">
+        <button type="submit" class="admin-primary" id="admin-submit">Verify &amp; unlock</button>
+      </form>
+
+      <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+
+      <div class="admin-session" id="admin-session" hidden>
+        <p id="admin-user"></p>
+        <button type="button" class="admin-secondary" id="admin-logout">Clear token &amp; lock</button>
+      </div>
+
+      <p class="admin-modal__note">Deleting a card commits the removal of its JSON entry from <code>index.html</code> on <code>main</code>; GitHub Pages republishes shortly after. Only a token with write access can perform this action.</p>
     </div>
   </div>
 
@@ -1468,9 +1745,12 @@
          csvUrl accepts a Google Sheets "Publish to web → CSV" URL. */
       const CONFIG = {
         contactEmail: "support@acebase.cc", // Contact inbox
+        adminRepo: "GentBook/gentbook.github.io",
+        adminBranch: "main",
         jsonUrl: "",
         csvUrl: ""
       };
+      const ADMIN_STORAGE_KEY = "gentbook_admin_token";
 
       const CATEGORY_LABELS = {
         watches: "Watches",
@@ -1728,7 +2008,7 @@
         const searchText = (code + ' ' + tags.join(' ') + ' ' + CATEGORY_LABELS[category]).toLowerCase();
 
         return (
-          '<article class="card" id="' + escapeHtml(anchorId) + '" data-category="' + category + '" data-search="' + escapeHtml(searchText) + '">' +
+          '<article class="card" id="' + escapeHtml(anchorId) + '" data-code="' + escapeHtml(code) + '" data-category="' + category + '" data-search="' + escapeHtml(searchText) + '">' +
             '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + code + ' — ' + galleryImages.length + ' photos">' +
               '<div class="card__cover' + (coverUrl ? "" : " is-fallback") + '">' +
                 coverMedia +
@@ -2068,10 +2348,287 @@
         });
       }
 
+      /* ---------- owner admin: token-gated delete ---------- */
+
+      const GH_API = "https://api.github.com";
+      const adminModal = document.getElementById("admin-modal");
+      const adminForm = document.getElementById("admin-form");
+      const adminTokenInput = document.getElementById("admin-token");
+      const adminSubmit = document.getElementById("admin-submit");
+      const adminStatus = document.getElementById("admin-status");
+      const adminSession = document.getElementById("admin-session");
+      const adminUser = document.getElementById("admin-user");
+      const adminTrigger = document.getElementById("admin-toggle");
+      const adminState = { active: false, login: "", busy: false };
+
+      function adminHeaders(token) {
+        return {
+          "Accept": "application/vnd.github+json",
+          "Authorization": "Bearer " + token,
+          "X-GitHub-Api-Version": "2022-11-28"
+        };
+      }
+
+      function setAdminStatus(message, isError) {
+        if (!adminStatus) return;
+        adminStatus.textContent = message || "";
+        adminStatus.classList.toggle("is-error", !!isError);
+      }
+
+      function showAdminToast(message, isError) {
+        const toast = document.createElement("div");
+        toast.className = "admin-toast" + (isError ? " is-error" : "");
+        toast.setAttribute("role", "status");
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(function () { toast.remove(); }, 4200);
+      }
+
+      function updateAdminUI() {
+        if (adminTrigger) {
+          adminTrigger.classList.toggle("is-active", adminState.active);
+          adminTrigger.setAttribute("aria-pressed", adminState.active ? "true" : "false");
+        }
+        if (adminForm) adminForm.hidden = adminState.active;
+        if (adminSession) adminSession.hidden = !adminState.active;
+        if (adminUser) {
+          adminUser.textContent = adminState.active
+            ? "Owner tools unlocked" + (adminState.login ? " for " + adminState.login : "") + "."
+            : "";
+        }
+      }
+
+      function syncAdminButtons() {
+        state.cards.forEach(function (card) {
+          const footer = card.querySelector(".card__footer");
+          if (!footer) return;
+          const existing = footer.querySelector(".card__delete");
+          if (adminState.active) {
+            if (!existing) {
+              const code = card.getAttribute("data-code") || "";
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "card__delete";
+              btn.setAttribute("data-delete", code);
+              btn.setAttribute("aria-label", "Delete " + code);
+              btn.textContent = "Delete";
+              footer.appendChild(btn);
+            }
+          } else if (existing) {
+            existing.remove();
+          }
+        });
+      }
+
+      async function verifyAdminToken(token) {
+        const headers = adminHeaders(token);
+        const repoRes = await fetch(GH_API + "/repos/" + CONFIG.adminRepo, { headers: headers, cache: "no-store" });
+        if (repoRes.status === 401) throw new Error("Invalid or expired GitHub token.");
+        if (repoRes.status === 403) throw new Error("This token does not have access to " + CONFIG.adminRepo + ".");
+        if (!repoRes.ok) throw new Error("GitHub verification failed (" + repoRes.status + ").");
+        const repo = await repoRes.json();
+        const canWrite = repo.permissions && (repo.permissions.push || repo.permissions.admin);
+        if (!canWrite) throw new Error("This token does not have write access to " + CONFIG.adminRepo + ".");
+        let login = "GitHub";
+        try {
+          const userRes = await fetch(GH_API + "/user", { headers: headers, cache: "no-store" });
+          if (userRes.ok) {
+            const user = await userRes.json();
+            if (user && user.login) login = user.login;
+          }
+        } catch (err) {}
+        return login;
+      }
+
+      function decodeBase64Utf8(value) {
+        const clean = String(value || "").replace(/\s+/g, "");
+        const binary = atob(clean);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder("utf-8").decode(bytes);
+      }
+
+      function encodeBase64Utf8(text) {
+        const bytes = new TextEncoder().encode(text);
+        let binary = "";
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      async function deleteItemOnGitHub(code, token) {
+        const headers = adminHeaders(token);
+        const contentsUrl = GH_API + "/repos/" + CONFIG.adminRepo + "/contents/index.html?ref=" + encodeURIComponent(CONFIG.adminBranch);
+        const res = await fetch(contentsUrl, { headers: headers, cache: "no-store" });
+        if (res.status === 401) throw new Error("Token expired or invalid.");
+        if (res.status === 403) throw new Error("Token does not have write access.");
+        if (!res.ok) throw new Error("Could not load index.html (" + res.status + ").");
+        const file = await res.json();
+        const html = decodeBase64Utf8(file.content || "");
+        const pattern = /<script type="application\/json" id="content-data">([\s\S]*?)<\/script>/;
+        const match = html.match(pattern);
+        if (!match) throw new Error("Could not find the content-data JSON block in index.html.");
+        const items = JSON.parse(match[1]);
+        const target = String(code || "").trim().toUpperCase();
+        const index = items.findIndex(function (item) {
+          return String(item.code || "").trim().toUpperCase() === target;
+        });
+        if (index === -1) throw new Error("Item " + code + " was not found in the live data.");
+        items.splice(index, 1);
+        const updated = html.slice(0, match.index) +
+          '<script type="application/json" id="content-data">\n  ' +
+          JSON.stringify(items, null, 2) +
+          '\n  <\/script>' +
+          html.slice(match.index + match[0].length);
+        const putRes = await fetch(GH_API + "/repos/" + CONFIG.adminRepo + "/contents/index.html", {
+          method: "PUT",
+          headers: Object.assign({}, headers, { "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            message: "Remove GentBook item " + code,
+            content: encodeBase64Utf8(updated),
+            sha: file.sha,
+            branch: CONFIG.adminBranch
+          })
+        });
+        if (!putRes.ok) {
+          let detail = "";
+          try { const data = await putRes.json(); detail = data.message || ""; } catch (err) {}
+          throw new Error(detail || ("GitHub update failed (" + putRes.status + ")."));
+        }
+      }
+
+      function openAdminPanel() {
+        setAdminStatus("");
+        updateAdminUI();
+        adminModal.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (adminState.active) {
+          adminModal.querySelector(".admin-modal__close").focus();
+        } else {
+          adminTokenInput.value = "";
+          adminTokenInput.focus();
+        }
+      }
+
+      function closeAdminPanel() {
+        if (adminModal.hidden) return;
+        adminModal.hidden = true;
+        if (!lightboxState && mailModal.hidden) document.body.style.overflow = "";
+        if (adminTrigger) adminTrigger.focus();
+      }
+
+      async function restoreAdminSession() {
+        let token = "";
+        try { token = localStorage.getItem(ADMIN_STORAGE_KEY) || ""; } catch (err) {}
+        if (!token) return;
+        try {
+          const login = await verifyAdminToken(token);
+          adminState.active = true;
+          adminState.login = login;
+          syncAdminButtons();
+          updateAdminUI();
+        } catch (err) {
+          adminState.active = false;
+          adminState.login = "";
+          syncAdminButtons();
+          updateAdminUI();
+        }
+      }
+
+      function bindAdmin() {
+        if (!adminModal) return;
+        if (adminTrigger) adminTrigger.addEventListener("click", openAdminPanel);
+        adminModal.addEventListener("click", function (event) {
+          if (event.target === adminModal || event.target.closest("[data-admin-close]")) closeAdminPanel();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !adminModal.hidden) {
+            event.preventDefault();
+            closeAdminPanel();
+          }
+        });
+        if (adminForm) {
+          adminForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const token = (adminTokenInput.value || "").trim();
+            if (!token) {
+              setAdminStatus("Paste a GitHub token first.", true);
+              return;
+            }
+            setAdminStatus("Checking token…");
+            adminSubmit.disabled = true;
+            try {
+              const login = await verifyAdminToken(token);
+              try { localStorage.setItem(ADMIN_STORAGE_KEY, token); } catch (err) {}
+              adminState.active = true;
+              adminState.login = login;
+              adminTokenInput.value = "";
+              syncAdminButtons();
+              updateAdminUI();
+              setAdminStatus("Owner tools unlocked. Delete buttons are now visible on cards.");
+            } catch (err) {
+              setAdminStatus(err.message || "Token verification failed.", true);
+            } finally {
+              adminSubmit.disabled = false;
+            }
+          });
+        }
+        const logout = document.getElementById("admin-logout");
+        if (logout) {
+          logout.addEventListener("click", function () {
+            try { localStorage.removeItem(ADMIN_STORAGE_KEY); } catch (err) {}
+            adminState.active = false;
+            adminState.login = "";
+            syncAdminButtons();
+            updateAdminUI();
+            setAdminStatus("Token cleared. Owner tools locked.");
+            if (adminTokenInput) adminTokenInput.focus();
+          });
+        }
+        grid.addEventListener("click", async function (event) {
+          const btn = event.target.closest ? event.target.closest(".card__delete") : null;
+          if (!btn || !adminState.active) return;
+          event.preventDefault();
+          event.stopPropagation();
+          if (adminState.busy) return;
+          const code = btn.getAttribute("data-delete") || "";
+          const card = btn.closest(".card");
+          if (!code || !card) return;
+          const ok = window.confirm("Delete " + code + "? This commits the removal to index.html on GitHub and republishes the site.");
+          if (!ok) return;
+          let token = "";
+          try { token = localStorage.getItem(ADMIN_STORAGE_KEY) || ""; } catch (err) {}
+          if (!token) {
+            showAdminToast("Token is missing. Open Admin and unlock again.", true);
+            return;
+          }
+          adminState.busy = true;
+          const previousText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = "Deleting…";
+          try {
+            await deleteItemOnGitHub(code, token);
+            state.cards = state.cards.filter(function (c) { return c !== card; });
+            card.remove();
+            applyFilter(state.filter);
+            showAdminToast("Deleted " + code + ". GitHub Pages will republish shortly.");
+          } catch (err) {
+            btn.disabled = false;
+            btn.textContent = previousText;
+            showAdminToast(err.message || "Delete failed.", true);
+          } finally {
+            adminState.busy = false;
+          }
+        });
+      }
+
       async function init() {
         bindEvents();
         bindMailPanel();
         bindLightbox();
+        bindAdmin();
         const items = await loadItems();
         grid.innerHTML = (Array.isArray(items) ? items : []).map(function (item, index) {
           return cardMarkup(item, index);
@@ -2079,6 +2636,7 @@
         state.cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
         bindImageFallback();
         applyFilter(campaignToFilter(utmCampaign));
+        restoreAdminSession();
       }
 
       init();
