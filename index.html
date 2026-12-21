@@ -713,34 +713,16 @@
       line-height: 1.55;
     }
 
-    .mail-modal__toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 20px;
-      padding: 4px;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      background: rgba(255, 255, 255, 0.02);
-    }
 
-    .mail-type {
-      margin: 0;
-      padding: 9px 10px;
-      border: 0;
-      border-radius: 2px;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
+
+    .mail-modal__intent {
+      margin: 10px 0 0;
+      color: var(--accent);
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
     }
-    .mail-type:hover { color: var(--text-soft); }
-    .mail-type.is-active { background: var(--text); color: #0b0b0c; }
 
     .mail-modal__field {
       margin-top: 14px;
@@ -849,7 +831,6 @@
     @media (max-width: 520px) {
       .mail-modal { padding: 12px; }
       .mail-modal__panel { padding: 22px 18px; max-height: calc(100vh - 24px); }
-      .mail-modal__toggle { grid-template-columns: 1fr; }
     }
 
     /* ---------- footer ---------- */
@@ -1017,13 +998,9 @@
     <div class="mail-modal__panel">
       <button type="button" class="mail-modal__close" data-mail-close aria-label="Close email inquiry">&times;</button>
       <p class="mail-modal__eyebrow">Email Inquiry</p>
-      <h2 class="mail-modal__title" id="mail-modal-title">Inquire / Pack</h2>
+      <h2 class="mail-modal__title" id="mail-modal-title">Inquire</h2>
       <p class="mail-modal__item" id="mail-item"></p>
-
-      <div class="mail-modal__toggle" role="group" aria-label="Inquiry type">
-        <button type="button" class="mail-type is-active" data-mail-type="detail" aria-pressed="true">Details / Price</button>
-        <button type="button" class="mail-type" data-mail-type="pack" aria-pressed="false">Photo Pack</button>
-      </div>
+      <p class="mail-modal__intent" id="mail-intent"></p>
 
       <div class="mail-modal__field">
         <div class="mail-modal__label-row">
@@ -1073,7 +1050,7 @@
       tag         — brand / style label shown on the cover
       gear_url    — optional affiliate / featured-item URL; leave empty to hide the button
       images      — required photo array; every card opens a full-screen gallery
-      inquiry_type — optional: "both" (default) | "detail" | "pack"
+      price       — optional listed price; when present, inquiry asks for details / purchase link
       email_subject — optional custom email subject; empty = generated automatically
   -->
   <script type="application/json" id="content-data">
@@ -1473,12 +1450,6 @@
         return slugify(item.title) || ("work-" + (index + 1));
       }
 
-      function normalizeInquiryType(value) {
-        const v = String(value || "").trim().toLowerCase();
-        if (v === "detail" || v === "details" || v === "price") return "detail";
-        if (v === "pack" || v === "photo" || v === "photo-pack" || v === "photos") return "pack";
-        return "both";
-      }
 
       function campaignToFilter(raw) {
         const c = String(raw || "").trim().toLowerCase();
@@ -1576,12 +1547,13 @@
         const title = escapeHtml(item.title);
         const gearLabel = category === "style" ? "View Look" : "Featured Item";
         const anchorId = anchorFor(item, index);
+        const price = String(item.price == null ? "" : item.price).trim();
         galleries[index] = { title: item.title, category: CATEGORY_LABELS[category], images: galleryImages };
         mailEntries[index] = {
           title: item.title,
           category: CATEGORY_LABELS[category],
           anchorId: anchorId,
-          inquiryType: normalizeInquiryType(item.inquiry_type),
+          price: price,
           emailSubject: String(item.email_subject || "").trim()
         };
 
@@ -1590,9 +1562,9 @@
           : "";
 
         const mailButton =
-          '<button type="button" class="card__mail" data-inquire="' + index + '" aria-label="Inquire or request photo pack — ' + title + '">' +
+          '<button type="button" class="card__mail" data-inquire="' + index + '" aria-label="Inquire about ' + title + '">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>' +
-            '<span>Inquire / Pack</span>' +
+            '<span>Inquire</span>' +
           '</button>';
 
         const gear = gearUrl
@@ -1600,7 +1572,8 @@
           : "";
 
         const countBadge = '<span class="card__count">' + galleryImages.length + ' Photos</span>';
-        const categoryLine = escapeHtml(CATEGORY_LABELS[category]) + ' · ' + galleryImages.length + ' Photos';
+        const categoryLine = escapeHtml(CATEGORY_LABELS[category]) + ' · ' + galleryImages.length + ' Photos' +
+          (price ? ' · ' + escapeHtml(price) : '');
 
         return (
           '<article class="card" id="' + escapeHtml(anchorId) + '" data-category="' + category + '">' +
@@ -1655,26 +1628,15 @@
         });
       }
 
-      const INTENTS = {
-        detail: {
-          label: "Details / Price",
-          request: "Please share more details, pricing, and availability for this item."
-        },
-        pack: {
-          label: "Photo Pack",
-          request: "Please share the details, pricing, and delivery format for the full high-resolution photo pack."
-        }
-      };
-
       const mailModal = document.getElementById("mail-modal");
       const mailItemEl = document.getElementById("mail-item");
+      const mailIntentEl = document.getElementById("mail-intent");
       const mailToEl = document.getElementById("mail-to");
       const mailSubjectEl = document.getElementById("mail-subject");
       const mailBodyEl = document.getElementById("mail-body");
       const mailStatusEl = document.getElementById("mail-status");
       const mailOpenBtn = mailModal.querySelector("[data-mail-open]");
-      const mailTypeBtns = Array.prototype.slice.call(mailModal.querySelectorAll("[data-mail-type]"));
-      const mailState = { entry: null, intent: "detail", to: "", subject: "", body: "", mailto: "" };
+      const mailState = { entry: null, to: "", subject: "", body: "", mailto: "" };
       let mailLastFocused = null;
 
       function copyText(text) {
@@ -1704,28 +1666,42 @@
         return base + "#" + encodeURIComponent(anchorId);
       }
 
-      function buildMailSubject(entry, intent) {
-        if (entry.emailSubject) return entry.emailSubject;
-        return "GentBook inquiry — " + entry.title + " (" + entry.category + ") — " + INTENTS[intent].label;
+      function inquiryLabel(entry) {
+        return entry.price ? "Details / Purchase Link" : "Details / Price";
       }
 
-      function buildMailBody(entry, intent) {
-        return [
+      function inquiryRequest(entry) {
+        return entry.price
+          ? "I'd like to know more details and the purchase link for this item."
+          : "I'd like to know more details and the purchase price for this item.";
+      }
+
+      function buildMailSubject(entry) {
+        if (entry.emailSubject) return entry.emailSubject;
+        return "GentBook inquiry — " + entry.title + " (" + entry.category + ") — " + inquiryLabel(entry);
+      }
+
+      function buildMailBody(entry) {
+        const lines = [
           "Hello GentBook,",
           "",
           "I'm reaching out about the following item:",
           "",
           "Title: " + entry.title,
-          "Category: " + entry.category,
+          "Category: " + entry.category
+        ];
+        if (entry.price) lines.push("Listed price: " + entry.price);
+        lines.push(
           "Link: " + pageLinkFor(entry.anchorId),
-          "Inquiry type: " + INTENTS[intent].label,
+          "Inquiry: " + inquiryLabel(entry),
           "",
-          INTENTS[intent].request,
+          inquiryRequest(entry),
           "",
           "Please reply by email to confirm the details before any settlement.",
           "",
           "Thank you."
-        ].join("\n");
+        );
+        return lines.join("\n");
       }
 
       function buildMailto(to, subject, body) {
@@ -1735,22 +1711,17 @@
       function updateMailPanel() {
         if (!mailState.entry) return;
         const entry = mailState.entry;
-        const intent = mailState.intent;
         mailState.to = CONFIG.contactEmail;
-        mailState.subject = buildMailSubject(entry, intent);
-        mailState.body = buildMailBody(entry, intent);
+        mailState.subject = buildMailSubject(entry);
+        mailState.body = buildMailBody(entry);
         mailState.mailto = buildMailto(mailState.to, mailState.subject, mailState.body);
 
-        mailItemEl.textContent = entry.title + " · " + entry.category;
+        mailItemEl.textContent = entry.title + " · " + entry.category + (entry.price ? " · " + entry.price : "");
+        mailIntentEl.textContent = "Inquiry: " + inquiryLabel(entry);
         mailToEl.textContent = mailState.to;
         mailSubjectEl.textContent = mailState.subject;
         mailBodyEl.textContent = mailState.body;
         mailOpenBtn.setAttribute("data-mailto", mailState.mailto);
-        mailTypeBtns.forEach(function (btn) {
-          const active = btn.getAttribute("data-mail-type") === intent;
-          btn.classList.toggle("is-active", active);
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
-        });
       }
 
       function triggerMailto() {
@@ -1769,7 +1740,6 @@
         if (!entry) return;
         mailLastFocused = document.activeElement;
         mailState.entry = entry;
-        mailState.intent = entry.inquiryType === "pack" ? "pack" : "detail";
         mailStatusEl.textContent = "";
         updateMailPanel();
         mailModal.hidden = false;
@@ -1790,13 +1760,6 @@
         mailModal.addEventListener("click", function (event) {
           if (event.target === mailModal || event.target.closest("[data-mail-close]")) {
             closeMailPanel();
-            return;
-          }
-          const typeBtn = event.target.closest("[data-mail-type]");
-          if (typeBtn) {
-            mailState.intent = typeBtn.getAttribute("data-mail-type") === "pack" ? "pack" : "detail";
-            mailStatusEl.textContent = "";
-            updateMailPanel();
             return;
           }
           const copyBtn = event.target.closest("[data-mail-copy]");

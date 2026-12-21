@@ -28,8 +28,8 @@ Each card uses these fields:
 | `tag` | no | Short brand/style label shown on the cover |
 | `gear_url` | no | Affiliate or featured-item URL; leave empty to hide the button |
 | `images` | yes | Array of photo URLs; every card opens a full-screen gallery |
-| `inquiry_type` | no | Default inquiry focus: `both` (default), `detail`, or `pack` |
-| `email_subject` | no | Optional custom email subject; leave empty to generate it from the item and inquiry type |
+| `price` | no | Optional listed price; if present, the email asks for details / purchase link; if empty, it asks for details / purchase price |
+| `email_subject` | no | Optional custom email subject; leave empty to generate it automatically |
 
 Add a new object to the array, save, and refresh the page. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
 
@@ -43,7 +43,12 @@ The current included photo groups are:
 
 ### Email inquiries and contact address
 
-Every card has an **Inquire / Pack** button. It opens a lightweight email panel and triggers `mailto:` with the item title, category, page anchor link, and the selected inquiry type (`Details / Price` or `Photo Pack`) prefilled. The panel also offers individual copy buttons, a copy-all button, and an **Open Mail App** retry button for browsers without a mail client.
+Every card has an **Inquire** button. It opens a lightweight email panel and triggers `mailto:` with the item title, category, page anchor link, and an inquiry message prefilled:
+
+- With a listed `price`: `Details / Purchase Link` — asking for details and the purchase link.
+- Without a price: `Details / Price` — asking for details and the purchase price.
+
+The panel also offers individual copy buttons, a copy-all button, and an **Open Mail App** retry button for browsers without a mail client.
 
 Set the real inbox in the script at the bottom of `index.html`:
 
@@ -71,7 +76,7 @@ const CONFIG = {
 
 For Google Sheets:
 
-1. Make a sheet with the header row `title,category,cover,tag,gear_url,images,inquiry_type,email_subject`.
+1. Make a sheet with the header row `title,category,cover,tag,gear_url,images,price,email_subject`.
 2. Fill one row per card.
 3. Choose **File → Share → Publish to web**, select the sheet and **CSV**, then publish.
 4. Paste the published CSV URL into `CONFIG.csvUrl`.
