@@ -452,12 +452,24 @@
     }
 
     .card__index {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      background: rgba(9, 9, 10, 0.55);
       color: var(--accent);
       font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       line-height: 1;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
     }
 
     .card__tags {
@@ -993,7 +1005,7 @@
       .card { margin-bottom: 22px; }
       .card__cover { border-radius: 12px; min-height: 120px; }
       .card__body { padding-top: 8px; }
-      .card__index { font-size: 15px; }
+      .card__index { top: 9px; left: 9px; padding: 4px 7px; font-size: 12.5px; }
       .card__tag-item { font-size: 9px; }
       .card__mail, .card__gear { padding: 5px 8px; font-size: 8.5px; }
     }
@@ -1720,9 +1732,9 @@
             '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + code + ' — ' + galleryImages.length + ' photos">' +
               '<div class="card__cover' + (coverUrl ? "" : " is-fallback") + '">' +
                 coverMedia +
+                '<span class="card__index">' + code + '</span>' +
               '</div>' +
               '<div class="card__body">' +
-                '<span class="card__index">' + code + '</span>' +
                 '<div class="card__tags">' + tagsMarkup + '</div>' +
               '</div>' +
             '</button>' +
