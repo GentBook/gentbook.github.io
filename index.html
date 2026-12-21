@@ -1012,17 +1012,9 @@
     }
     .admin-modal__close:hover { border-color: var(--accent); color: var(--text); }
 
-    .admin-modal__eyebrow {
-      margin: 0;
-      color: var(--accent);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
 
     .admin-modal__title {
-      margin: 8px 0 0;
+      margin: 0;
       padding-right: 32px;
       font-family: var(--serif);
       font-size: clamp(23px, 3vw, 30px);
@@ -1031,12 +1023,6 @@
       color: var(--text);
     }
 
-    .admin-modal__hint {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.65;
-    }
 
     .admin-form {
       display: grid;
@@ -1116,12 +1102,6 @@
       line-height: 1.5;
     }
 
-    .admin-modal__note {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 10.5px;
-      line-height: 1.6;
-    }
 
     .admin-toast {
       position: fixed;
@@ -1405,14 +1385,12 @@
   <div class="admin-modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" hidden>
     <div class="admin-modal__panel">
       <button type="button" class="admin-modal__close" data-admin-close aria-label="Close admin panel">&times;</button>
-      <p class="admin-modal__eyebrow">Owner Tools</p>
-      <h2 class="admin-modal__title" id="admin-modal-title">Admin access</h2>
-      <p class="admin-modal__hint">Enter a fine-grained GitHub token with <strong>Contents: Read and write</strong> access for <strong>GentBook/gentbook.github.io</strong>. The token is stored only in this browser and is never added to the public site.</p>
+      <h2 class="admin-modal__title" id="admin-modal-title">Admin</h2>
 
       <form class="admin-form" id="admin-form" autocomplete="off">
-        <label for="admin-token">GitHub token</label>
-        <input class="admin-input" id="admin-token" type="password" spellcheck="false" placeholder="github_pat_..." autocomplete="off">
-        <button type="submit" class="admin-primary" id="admin-submit">Verify &amp; unlock</button>
+        <label for="admin-token">Token</label>
+        <input class="admin-input" id="admin-token" type="password" spellcheck="false" placeholder="Token" autocomplete="off">
+        <button type="submit" class="admin-primary" id="admin-submit">Unlock</button>
       </form>
 
       <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
@@ -1422,7 +1400,6 @@
         <button type="button" class="admin-secondary" id="admin-logout">Clear token &amp; lock</button>
       </div>
 
-      <p class="admin-modal__note">Deleting a card commits the removal of its JSON entry from <code>index.html</code> on <code>main</code>; GitHub Pages republishes shortly after. Only a token with write access can perform this action.</p>
     </div>
   </div>
 
