@@ -22,7 +22,7 @@ Each card uses these fields:
 
 | Field | Required | Description |
 | --- | --- | --- |
-| `title` | optional | Internal title used for accessibility, gallery caption and email context; not displayed on cards |
+| `title` | optional | Internal title used for gallery caption and email context; not displayed on cards. Email inquiries still include the automatic item code when no title is set |
 | `category` | yes | `watches`, `auto`, or `style` |
 | `cover` | optional | Cover image URL, cropped uniformly to 4:5; defaults to the first image |
 | `tags` | yes | Array of 3-5 short labels shown with the auto-generated card number (in CSV, separate with `|`) |
@@ -31,7 +31,7 @@ Each card uses these fields:
 | `price` | no | Optional listed price; if present, the email asks for details / purchase link; if empty, it asks for details / purchase price |
 | `email_subject` | no | Optional custom email subject; leave empty to generate it automatically |
 
-Add a new object to the array, save, and refresh the page. Each card is numbered automatically (`No. 01`, `No. 02`, ...) and shows its number plus 3-5 tags; titles are not shown on cards. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
+Add a new object to the array, save, and refresh the page. Each card gets an automatic three-character code — category letter plus two digits (`W01` for Watches, `A01` for Auto, `S01` for Style) — and shows that code plus 3-5 tags; titles are not shown on cards. The code is also included automatically in email inquiries, so a title is optional. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
 
 For photo sets, put the files under `assets/posts/<group>/` and add both `cover` and the full `images` array. In a CSV/Google Sheets row, separate multiple image URLs with `|` (pipe). Every card opens an in-page lightbox with previous/next navigation.
 
@@ -43,7 +43,7 @@ The current included photo groups are:
 
 ### Email inquiries and contact address
 
-Every card has an **Inquire** button. It opens a lightweight email panel and triggers `mailto:` with the item title, category, page anchor link, and an inquiry message prefilled:
+Every card has an **Inquire** button. It opens a lightweight email panel and triggers `mailto:` with the item code (`W01` / `A01` / `S01`), optional title, category, page anchor link, and an inquiry message prefilled:
 
 - With a listed `price`: `Details / Purchase Link` — asking for details and the purchase link.
 - Without a price: `Details / Price` — asking for details and the purchase price.

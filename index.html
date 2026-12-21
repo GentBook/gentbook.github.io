@@ -1064,7 +1064,7 @@
       images      — required photo array; every card opens a full-screen gallery
       price       — optional listed price; when present, inquiry asks for details / purchase link
       email_subject — optional custom email subject; empty = generated automatically
-      Card numbers (No. 01, No. 02...) are generated automatically from the list order.
+      Card codes (W01, A01, S01...) are generated automatically: category letter + two-digit number.
   -->
   <script type="application/json" id="content-data">
   [
@@ -1360,6 +1360,12 @@
         style: "Style"
       };
 
+      const CATEGORY_PREFIXES = {
+        watches: "W",
+        auto: "A",
+        style: "S"
+      };
+
       const CAMPAIGN_FILTERS = {
         watches: "watches",
         watch: "watches",
@@ -1384,6 +1390,7 @@
       const emptyEl = document.getElementById("empty-state");
       const tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
       const state = { filter: "all", cards: [] };
+      const categoryCounters = { watches: 0, auto: 0, style: 0 };
       const galleries = {};
       const mailEntries = {};
       let lightboxState = null;
@@ -1422,13 +1429,14 @@
           .replace(/^-+|-+$/g, "");
       }
 
-      function anchorFor(item, index) {
+      function anchorFor(item, index, code) {
         if (item.id && String(item.id).trim()) return String(item.id).trim();
-        return slugify(item.title) || ("work-" + (index + 1));
+        return slugify(item.title) || String(code || ("work" + (index + 1))).toLowerCase();
       }
 
-      function cardNumber(index) {
-        return "No. " + String(index + 1).padStart(2, "0");
+      function nextCode(category) {
+        categoryCounters[category] += 1;
+        return CATEGORY_PREFIXES[category] + String(categoryCounters[category]).padStart(2, "0");
       }
 
       function normalizeTags(item) {
@@ -1533,19 +1541,21 @@
 
         const coverUrl = safeUrl(item.cover) || galleryImages[0] || "";
         const gearUrl = safeUrl(item.gear_url);
-        const entryTitle = String(item.title || "").trim() || ("Work " + String(index + 1).padStart(2, "0"));
-        const title = escapeHtml(entryTitle);
-        const number = cardNumber(index);
+        const rawTitle = String(item.title || "").trim();
+        const code = nextCode(category);
+        const entryTitle = rawTitle || code;
         const tags = normalizeTags(item);
+        const altText = escapeHtml(code + (tags.length ? " — " + tags.join(", ") : ""));
         const tagsMarkup = tags.map(function (tag) {
           return '<span class="card__tag-item">' + escapeHtml(tag) + '</span>';
         }).join("");
         const gearLabel = category === "style" ? "View Look" : "Featured Item";
-        const anchorId = anchorFor(item, index);
+        const anchorId = anchorFor(item, index, code);
         const price = String(item.price == null ? "" : item.price).trim();
-        galleries[index] = { title: entryTitle, category: CATEGORY_LABELS[category], images: galleryImages };
+        galleries[index] = { title: entryTitle, code: code, category: CATEGORY_LABELS[category] + " · " + code, images: galleryImages };
         mailEntries[index] = {
-          title: entryTitle,
+          code: code,
+          title: rawTitle,
           category: CATEGORY_LABELS[category],
           anchorId: anchorId,
           price: price,
@@ -1553,11 +1563,11 @@
         };
 
         const coverMedia = coverUrl
-          ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + title + '" loading="lazy" decoding="async" onload="this.classList.add(&#39;is-loaded&#39;);this.closest(&#39;.card__cover&#39;).classList.remove(&#39;is-fallback&#39;)" onerror="this.closest(&#39;.card__cover&#39;).classList.add(&#39;is-fallback&#39;)" />'
+          ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + altText + '" loading="lazy" decoding="async" onload="this.classList.add(&#39;is-loaded&#39;);this.closest(&#39;.card__cover&#39;).classList.remove(&#39;is-fallback&#39;)" onerror="this.closest(&#39;.card__cover&#39;).classList.add(&#39;is-fallback&#39;)" />'
           : "";
 
         const mailButton =
-          '<button type="button" class="card__mail" data-inquire="' + index + '" aria-label="Inquire about ' + number + '">' +
+          '<button type="button" class="card__mail" data-inquire="' + index + '" aria-label="Inquire about ' + code + '">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>' +
             '<span>Inquire</span>' +
           '</button>';
@@ -1568,12 +1578,12 @@
 
         return (
           '<article class="card" id="' + escapeHtml(anchorId) + '" data-category="' + category + '">' +
-            '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + number + ' — ' + galleryImages.length + ' photos">' +
+            '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + code + ' — ' + galleryImages.length + ' photos">' +
               '<div class="card__cover' + (coverUrl ? "" : " is-fallback") + '">' +
                 coverMedia +
               '</div>' +
               '<div class="card__body">' +
-                '<span class="card__index">' + number + '</span>' +
+                '<span class="card__index">' + code + '</span>' +
                 '<div class="card__tags">' + tagsMarkup + '</div>' +
               '</div>' +
             '</button>' +
@@ -1668,7 +1678,8 @@
 
       function buildMailSubject(entry) {
         if (entry.emailSubject) return entry.emailSubject;
-        return "GentBook inquiry — " + entry.title + " (" + entry.category + ") — " + inquiryLabel(entry);
+        const idPart = entry.code + (entry.title ? " · " + entry.title : "");
+        return "GentBook inquiry — " + idPart + " (" + entry.category + ") — " + inquiryLabel(entry);
       }
 
       function buildMailBody(entry) {
@@ -1677,9 +1688,10 @@
           "",
           "I'm reaching out about the following item:",
           "",
-          "Title: " + entry.title,
-          "Category: " + entry.category
+          "Code: " + entry.code
         ];
+        if (entry.title) lines.push("Title: " + entry.title);
+        lines.push("Category: " + entry.category);
         if (entry.price) lines.push("Listed price: " + entry.price);
         lines.push(
           "Link: " + pageLinkFor(entry.anchorId),
@@ -1706,7 +1718,7 @@
         mailState.body = buildMailBody(entry);
         mailState.mailto = buildMailto(mailState.to, mailState.subject, mailState.body);
 
-        mailItemEl.textContent = entry.title + " · " + entry.category + (entry.price ? " · " + entry.price : "");
+        mailItemEl.textContent = entry.code + (entry.title ? " · " + entry.title : "") + " · " + entry.category + (entry.price ? " · " + entry.price : "");
         mailIntentEl.textContent = "Inquiry: " + inquiryLabel(entry);
         mailToEl.textContent = mailState.to;
         mailSubjectEl.textContent = mailState.subject;
