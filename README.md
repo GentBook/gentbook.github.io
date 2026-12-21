@@ -54,7 +54,7 @@ Set the real inbox in the script at the bottom of `index.html`:
 
 ```js
 const CONFIG = {
-  contactEmail: "contact@gentbook.example", // ← replace with your real inbox
+  contactEmail: "support@acebase.cc", // ← replace with your real inbox
   jsonUrl: "",
   csvUrl: ""
 };
@@ -68,7 +68,7 @@ The page also supports a remote data source. In the same `CONFIG` block above, s
 
 ```js
 const CONFIG = {
-  contactEmail: "contact@gentbook.example",
+  contactEmail: "support@acebase.cc",
   jsonUrl: "", // e.g. "data/items.json"
   csvUrl: ""   // e.g. Google Sheets published CSV URL
 };
