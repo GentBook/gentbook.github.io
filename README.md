@@ -7,6 +7,7 @@ A single-file, dark editorial index that gathers films from three YouTube channe
 ## Files
 
 - `index.html` — complete page: semantic HTML, inline CSS, inline JavaScript, and sample data.
+- `assets/posts/` — grouped local photo sets used by the Style gallery cards.
 - `README.md` — this guide.
 
 ## Editing content
@@ -27,8 +28,18 @@ Each card uses these fields:
 | `youtube_url` | yes | Original YouTube URL; opens in a new tab |
 | `tag` | no | Short brand/style label shown on the cover |
 | `gear_url` | no | Affiliate or featured-item URL; leave empty to hide the button |
+| `images` | no | Array of photo URLs; when present and `youtube_url` is empty, the card opens a full-screen gallery |
 
 Add a new object to the array, save, and refresh the page. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
+
+For grouped photo sets, put the files under `assets/posts/<group>/` and add both `cover` and the full `images` array. In a CSV/Google Sheets row, separate multiple image URLs with `|` (pipe). Photo cards open an in-page lightbox with previous/next navigation.
+
+The current included photo groups are:
+
+- `outdoor-spring/` — 5 photos, 户外松弛感穿搭
+- `autumn-commute/` — 4 photos, 秋天温柔系穿搭
+- `playful-maid/` — 4 photos, 调皮小女仆
+- `milk-white-ride/` — 6 photos, 嘿，赶紧上车，要出发了
 
 ### Using Google Sheets (CSV) or external JSON
 
@@ -43,7 +54,7 @@ const CONFIG = {
 
 For Google Sheets:
 
-1. Make a sheet with the header row `title,category,cover,youtube_url,tag,gear_url`.
+1. Make a sheet with the header row `title,category,cover,youtube_url,tag,gear_url,images`.
 2. Fill one row per card.
 3. Choose **File → Share → Publish to web**, select the sheet and **CSV**, then publish.
 4. Paste the published CSV URL into `CONFIG.csvUrl`.
