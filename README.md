@@ -54,7 +54,7 @@ Set the real inbox in the script at the bottom of `index.html`:
 
 ```js
 const CONFIG = {
-  contactEmail: "support@acebase.cc", // ← replace with your real inbox
+  contactEmail: "support@acebase.cc", // Contact inbox
   jsonUrl: "",
   csvUrl: ""
 };
