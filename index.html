@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GentBook — Watches, Auto &amp; Visual Lookbook.</title>
-  <meta name="description" content="GentBook is a curated visual index of films on watches, automobiles and editorial style — Watches, Auto &amp; Visual Lookbook." />
+  <meta name="description" content="GentBook is a curated visual archive of photo sets on watches, automobiles and editorial style — Watches, Auto &amp; Visual Lookbook." />
   <meta name="theme-color" content="#0b0b0c" />
   <meta property="og:title" content="GentBook — Watches, Auto &amp; Visual Lookbook." />
-  <meta property="og:description" content="A curated visual index of films on watches, automobiles and editorial style." />
+  <meta property="og:description" content="A curated visual archive of photo sets on watches, automobiles and editorial style." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="GentBook — Watches, Auto &amp; Visual Lookbook." />
-  <meta name="twitter:description" content="A curated visual index of films on watches, automobiles and editorial style." />
+  <meta name="twitter:description" content="A curated visual archive of photo sets on watches, automobiles and editorial style." />
 
   <!--
     Cloudflare Web Analytics — paste your token after deployment and uncomment:
@@ -388,40 +388,7 @@
       backdrop-filter: blur(10px);
     }
 
-    .card__play {
-      position: absolute;
-      right: 16px;
-      bottom: 16px;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      background: rgba(9, 9, 10, 0.42);
-      color: #fff;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
 
-    .card__play svg {
-      width: 14px;
-      height: 14px;
-      margin-left: 2px;
-      fill: currentColor;
-    }
-
-    .card:hover .card__play,
-    .card__link:focus-visible .card__play {
-      opacity: 1;
-      transform: translateY(0);
-      background: rgba(9, 9, 10, 0.62);
-    }
 
     .card__body {
       flex: 1;
@@ -468,12 +435,6 @@
       cursor: pointer;
     }
 
-    .card__play--gallery svg {
-      width: 18px;
-      height: 18px;
-      margin-left: 0;
-      fill: none;
-    }
 
     .card__count {
       position: absolute;
@@ -995,7 +956,6 @@
       .lightbox__nav { width: 36px; height: 36px; margin-top: -18px; }
       .grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
       .card__cover { aspect-ratio: 4 / 5; }
-      .card__play { opacity: 1; transform: none; }
       .card__body { padding: 14px 15px 16px; }
       .card__footer { padding: 0 15px 15px; }
     }
@@ -1021,7 +981,7 @@
         <span>GentBook</span><span class="brand__dot" aria-hidden="true"></span>
       </a>
 
-      <nav class="tabs" role="tablist" aria-label="Filter films by category">
+      <nav class="tabs" role="tablist" aria-label="Filter photo sets by category">
         <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-filter="watches">Watches</button>
         <button type="button" class="tab" role="tab" aria-selected="false" data-filter="auto">Auto</button>
@@ -1035,7 +995,7 @@
   <main id="top">
     <section class="masthead" aria-labelledby="site-title">
       <div>
-        <p class="masthead__kicker">Curated Films · Issue 01</p>
+        <p class="masthead__kicker">Curated Photo Sets · Issue 01</p>
         <h1 id="site-title">Watches, Auto &amp;<br /><em>Visual Lookbook.</em></h1>
       </div>
       <div class="masthead__aside" aria-hidden="true">
@@ -1134,11 +1094,10 @@
     Fields:
       title       — card title
       category    — watches | auto | style
-      cover       — 4:5 high-resolution cover image URL
-      youtube_url — original YouTube video URL (opens in a new tab)
+      cover       — 4:5 cover image URL (defaults to the first image in images)
       tag         — brand / style label shown on the cover
       gear_url    — optional affiliate / featured-item URL; leave empty to hide the button
-      images      — optional photo array; when present and youtube_url is empty, opens a gallery
+      images      — required photo array; every card opens a full-screen gallery
       inquiry_type — optional: "both" (default) | "detail" | "pack"
       email_subject — optional custom email subject; empty = generated automatically
   -->
@@ -1148,55 +1107,74 @@
     "title": "The Quiet Architecture of a Datejust",
     "category": "watches",
     "cover": "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80",
-    "youtube_url": "https://www.youtube.com/",
     "tag": "Rolex",
-    "gear_url": "https://www.amazon.com/"
+    "gear_url": "https://www.amazon.com/",
+    "images": [
+      "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1200&q=80"
+    ]
   },
   {
     "title": "Speedmaster: Light, Shadow & Chronograph",
     "category": "watches",
     "cover": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1200&q=80",
-    "youtube_url": "https://www.youtube.com/",
     "tag": "Omega",
-    "gear_url": ""
+    "gear_url": "",
+    "images": [
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=1200&q=80"
+    ]
   },
   {
     "title": "A Study in Steel: Dive Watch Details",
     "category": "watches",
     "cover": "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=1200&q=80",
-    "youtube_url": "https://www.youtube.com/",
     "tag": "Seiko",
-    "gear_url": ""
+    "gear_url": "",
+    "images": [
+      "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80"
+    ]
   },
   {
     "title": "Night Run: Porsche 911 in the City",
     "category": "auto",
     "cover": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
-    "youtube_url": "https://www.youtube.com/",
     "tag": "Porsche",
-    "gear_url": ""
+    "gear_url": "",
+    "images": [
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80"
+    ]
   },
   {
     "title": "Ferrari Red, Monochrome Frame",
     "category": "auto",
     "cover": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80",
-    "youtube_url": "https://www.youtube.com/",
     "tag": "Ferrari",
-    "gear_url": ""
+    "gear_url": "",
+    "images": [
+      "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80"
+    ]
   },
   {
     "title": "Silhouette of a Grand Tourer",
     "category": "auto",
     "cover": "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80",
-    "youtube_url": "https://www.youtube.com/",
     "tag": "Grand Tourer",
-    "gear_url": ""
+    "gear_url": "",
+    "images": [
+      "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80"
+    ]
   },
   {
     "title": "户外松弛感穿搭 · 春天穿搭",
     "category": "style",
     "cover": "assets/posts/outdoor-spring/01.webp",
-    "youtube_url": "",
     "tag": "七七要自然醒啊！",
     "gear_url": "",
     "images": [
@@ -1211,7 +1189,6 @@
     "title": "秋天温柔系穿搭 · 日常通勤",
     "category": "style",
     "cover": "assets/posts/autumn-commute/01.webp",
-    "youtube_url": "",
     "tag": "七七要自然醒啊！",
     "gear_url": "",
     "images": [
@@ -1225,7 +1202,6 @@
     "title": "调皮小女仆",
     "category": "style",
     "cover": "assets/posts/playful-maid/01.webp",
-    "youtube_url": "",
     "tag": "胖胖球",
     "gear_url": "",
     "images": [
@@ -1239,7 +1215,6 @@
     "title": "嘿，赶紧上车，要出发了",
     "category": "style",
     "cover": "assets/posts/milk-white-ride/01.webp",
-    "youtube_url": "",
     "tag": "猫活150",
     "gear_url": "",
     "images": [
@@ -1255,25 +1230,34 @@
     "title": "Tailored Lines: An After-Dark Editorial",
     "category": "style",
     "cover": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80",
-    "youtube_url": "https://www.youtube.com/",
     "tag": "Editorial",
-    "gear_url": "https://www.amazon.com/"
+    "gear_url": "https://www.amazon.com/",
+    "images": [
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=1200&q=80"
+    ]
   },
   {
     "title": "Monochrome Study: Sheer & Structure",
     "category": "style",
     "cover": "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80",
-    "youtube_url": "https://www.youtube.com/",
     "tag": "Lookbook",
-    "gear_url": ""
+    "gear_url": "",
+    "images": [
+      "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80"
+    ]
   },
   {
     "title": "City Texture: Minimal Street Portrait",
     "category": "style",
     "cover": "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=1200&q=80",
-    "youtube_url": "https://www.youtube.com/",
     "tag": "Minimal",
-    "gear_url": ""
+    "gear_url": "",
+    "images": [
+      "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1200&q=80"
+    ]
   }
 ]
   </script>
@@ -1456,21 +1440,19 @@
 
       function cardMarkup(item, index) {
         const category = normalizeCategory(item.category);
-        const videoUrl = safeUrl(item.youtube_url);
         const rawImages = Array.isArray(item.images)
           ? item.images
           : (typeof item.images === "string" && item.images.trim() ? item.images.split("|") : []);
         const galleryImages = rawImages.map(safeUrl).filter(Boolean);
-        if (!category || !item.title || (!videoUrl && !galleryImages.length)) return "";
+        if (!category || !item.title || !galleryImages.length) return "";
 
         const coverUrl = safeUrl(item.cover) || galleryImages[0] || "";
         const gearUrl = safeUrl(item.gear_url);
         const title = escapeHtml(item.title);
         const tag = escapeHtml(item.tag || CATEGORY_LABELS[category]);
         const gearLabel = category === "style" ? "View Look" : "Featured Item";
-        const isGallery = !videoUrl && galleryImages.length > 0;
         const anchorId = anchorFor(item, index);
-        if (isGallery) galleries[index] = { title: item.title, category: CATEGORY_LABELS[category], images: galleryImages };
+        galleries[index] = { title: item.title, category: CATEGORY_LABELS[category], images: galleryImages };
         mailEntries[index] = {
           title: item.title,
           category: CATEGORY_LABELS[category],
@@ -1493,34 +1475,22 @@
           ? '<a class="card__gear" href="' + escapeHtml(gearUrl) + '" target="_blank" rel="sponsored noopener noreferrer">' + gearLabel + ' <span aria-hidden="true">↗</span></a>'
           : "";
 
-        const playIcon = isGallery
-          ? '<span class="card__play card__play--gallery" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.5" fill="currentColor" stroke="none"/><path d="M5.5 17l4-4 3 3 2-2 4 4"/></svg></span>'
-          : '<span class="card__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
-
-        const countBadge = isGallery
-          ? '<span class="card__count">' + galleryImages.length + ' Photos</span>'
-          : '';
-
-        const mainOpen = isGallery
-          ? '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + title + ' — ' + galleryImages.length + ' photos">'
-          : '<a class="card__link" href="' + escapeHtml(videoUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Watch ' + title + ' on YouTube">';
-        const mainClose = isGallery ? '</button>' : '</a>';
-        const categoryLine = escapeHtml(CATEGORY_LABELS[category]) + (isGallery ? ' · ' + galleryImages.length + ' Photos' : '');
+        const countBadge = '<span class="card__count">' + galleryImages.length + ' Photos</span>';
+        const categoryLine = escapeHtml(CATEGORY_LABELS[category]) + ' · ' + galleryImages.length + ' Photos';
 
         return (
           '<article class="card" id="' + escapeHtml(anchorId) + '" data-category="' + category + '">' +
-            mainOpen +
+            '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + title + ' — ' + galleryImages.length + ' photos">' +
               '<div class="card__cover' + (coverUrl ? "" : " is-fallback") + '">' +
                 coverMedia +
                 '<span class="card__tag">' + tag + '</span>' +
                 countBadge +
-                playIcon +
               '</div>' +
               '<div class="card__body">' +
                 '<span class="card__category">' + categoryLine + '</span>' +
                 '<h2 class="card__title">' + title + '</h2>' +
               '</div>' +
-            mainClose +
+            '</button>' +
             '<div class="card__footer">' + mailButton + gear + '</div>' +
           '</article>'
         );

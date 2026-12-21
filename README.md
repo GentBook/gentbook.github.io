@@ -2,7 +2,7 @@
 
 **Watches, Auto & Visual Lookbook.**
 
-A single-file, dark editorial index that gathers films from three YouTube channels into one responsive cover wall. No build step, no framework, no dependencies — open `index.html` and it works.
+A single-file, dark editorial photo index that gathers photo sets from three channels into one responsive cover wall. No build step, no framework, no dependencies — open `index.html` and it works.
 
 ## Files
 
@@ -24,17 +24,16 @@ Each card uses these fields:
 | --- | --- | --- |
 | `title` | yes | Card title |
 | `category` | yes | `watches`, `auto`, or `style` |
-| `cover` | recommended | Cover image URL, cropped uniformly to 4:5 |
-| `youtube_url` | yes | Original YouTube URL; opens in a new tab |
+| `cover` | optional | Cover image URL, cropped uniformly to 4:5; defaults to the first image |
 | `tag` | no | Short brand/style label shown on the cover |
 | `gear_url` | no | Affiliate or featured-item URL; leave empty to hide the button |
-| `images` | no | Array of photo URLs; when present and `youtube_url` is empty, the card opens a full-screen gallery |
+| `images` | yes | Array of photo URLs; every card opens a full-screen gallery |
 | `inquiry_type` | no | Default inquiry focus: `both` (default), `detail`, or `pack` |
 | `email_subject` | no | Optional custom email subject; leave empty to generate it from the item and inquiry type |
 
 Add a new object to the array, save, and refresh the page. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
 
-For grouped photo sets, put the files under `assets/posts/<group>/` and add both `cover` and the full `images` array. In a CSV/Google Sheets row, separate multiple image URLs with `|` (pipe). Photo cards open an in-page lightbox with previous/next navigation.
+For photo sets, put the files under `assets/posts/<group>/` and add both `cover` and the full `images` array. In a CSV/Google Sheets row, separate multiple image URLs with `|` (pipe). Every card opens an in-page lightbox with previous/next navigation.
 
 The current included photo groups are:
 
@@ -73,7 +72,7 @@ const CONFIG = {
 
 For Google Sheets:
 
-1. Make a sheet with the header row `title,category,cover,youtube_url,tag,gear_url,images`.
+1. Make a sheet with the header row `title,category,cover,tag,gear_url,images,inquiry_type,email_subject`.
 2. Fill one row per card.
 3. Choose **File → Share → Publish to web**, select the sheet and **CSV**, then publish.
 4. Paste the published CSV URL into `CONFIG.csvUrl`.
