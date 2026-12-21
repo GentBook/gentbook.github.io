@@ -91,11 +91,7 @@ The page reads `utm_source` and `utm_campaign` from the URL and stores them as `
 
 ## Cloudflare Web Analytics
 
-Paste your Cloudflare Web Analytics token into the commented script inside `<head>` and uncomment it:
-
-```html
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "YOUR_TOKEN_HERE"}'></script>
-```
+The Cloudflare Web Analytics beacon is installed in `<head>`. If you rotate the token, update the `data-cf-beacon` value in `index.html`.
 
 ## Publish to GitHub Pages
 
