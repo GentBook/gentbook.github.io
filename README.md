@@ -59,11 +59,13 @@ const CONFIG = {
 
 Cards with a `price` show an **Add to Cart** button. The cart is stored locally in `localStorage` (`gentbook_cart_v1`) and opens a right-side drawer with quantity controls, item removal and a live subtotal. Clicking **Cart** in the header reopens it at any time.
 
-The drawer also includes a **Shipping address** form: Full name, Street address, City, State / Province, Postcode, Country and optional Phone. Name, address, city, postcode and country are required before PayPal checkout can proceed. The address is saved in `localStorage` (`gentbook_shipping_v1`) so returning visitors do not need to retype it.
+The drawer also includes a **Shipping address** form: Full name, Street address, City, State / Province, Postcode, Country, Phone and optional Order note. Name, address, city, postcode, country and phone are required before PayPal checkout can proceed. The form is saved in `localStorage` (`gentbook_shipping_v1`) so returning visitors do not need to retype it.
+
+Shipping is a flat **$8**, and free when the merchandise subtotal is over **$100**. Both values are configurable in `CONFIG` (`shippingFee: 8`, `freeShippingThreshold: 100`). The cart shows Subtotal, Shipping and Total, and PayPal charges the grand total.
 
 Checkout uses PayPal Smart Buttons loaded from the official PayPal JS SDK. `CONFIG.paypalClientId` is currently set to `"test"` (PayPal's test/demo client ID) so the flow can be tried end to end; replace it with your **PayPal Live Client ID** (PayPal Developer → Live → App → Client ID) before accepting real payments. The currency is controlled by `CONFIG.currency` (`"USD"` by default).
 
-The PayPal button charges the cart subtotal (shipping and import duties are confirmed separately) and validates the shipping form before opening PayPal. Payment is captured client-side via `actions.order.capture()` — there is no backend server. After a successful payment the cart clears and the drawer shows the PayPal order ID, amount paid, payer name and the shipping address, plus an **Email order details** button that pre-fills the merchant email with the order, items and shipping address. Orders are not automatically fulfilled; keep the PayPal receipt and follow up by email if needed.
+The PayPal button charges the cart grand total (subtotal + shipping; import duties are confirmed separately) and validates the shipping form — including phone — before opening PayPal. Payment is captured client-side via `actions.order.capture()` — there is no backend server. After a successful payment the cart clears and the drawer shows the PayPal order ID, amount paid, payer name, shipping address and order note, plus an **Email order details** button that pre-fills the merchant email with the order, items, shipping address, note and subtotal/shipping/total breakdown. Orders are not automatically fulfilled; keep the PayPal receipt and follow up by email if needed.
 
 ### Using Google Sheets (CSV) or external JSON
 

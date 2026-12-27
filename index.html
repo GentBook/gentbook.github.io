@@ -1496,9 +1496,9 @@
       line-height: 1.3;
     }
 
-    .cart-field input {
+    .cart-field input,
+    .cart-field textarea {
       width: 100%;
-      height: 34px;
       margin: 0;
       padding: 0 9px;
       border: 1px solid var(--line);
@@ -1510,11 +1510,20 @@
       outline: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
-    .cart-field input:focus {
+    .cart-field input { height: 34px; }
+    .cart-field textarea {
+      min-height: 58px;
+      padding: 8px 9px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+    .cart-field input:focus,
+    .cart-field textarea:focus {
       border-color: var(--text);
       box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.05);
     }
-    .cart-field.is-invalid input {
+    .cart-field.is-invalid input,
+    .cart-field.is-invalid textarea {
       border-color: #dc2626;
       background: #fff7f7;
     }
@@ -1550,6 +1559,16 @@
       font-size: 13px;
     }
     .cart-row strong { color: var(--text); font-size: 17px; font-weight: 700; }
+    .cart-row--small { margin-bottom: 4px; color: var(--muted); font-size: 12px; }
+    .cart-row--small span:last-child { color: var(--text); font-weight: 600; }
+    .cart-row--total {
+      margin: 8px 0 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f4f4f5;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .cart-row--total strong { font-size: 19px; }
 
     .cart-note {
       margin: 0 0 12px;
@@ -1734,18 +1753,6 @@
     </header>
 
   <main id="top">
-    <section class="masthead" aria-labelledby="site-title">
-      <div>
-        <p class="masthead__kicker">Curated Photo Sets · Issue 01</p>
-        <h1 id="site-title">Style Photo Sets &amp;<br /><em>Visual Lookbook.</em></h1>
-      </div>
-      <div class="masthead__aside" aria-hidden="true">
-        <span>GentBook</span>
-        <span>Est. 2026</span>
-        <span>Style / Footwear / Beauty</span>
-      </div>
-    </section>
-
     <section class="collection" id="collection" aria-labelledby="collection-title">
       <div class="section-head">
         <h2 id="collection-title">Selected Works</h2>
@@ -1805,14 +1812,17 @@
               <label class="cart-field"><span>State / Province</span><input name="state" type="text" autocomplete="address-level1"></label>
               <label class="cart-field"><span>Postcode *</span><input name="postcode" type="text" autocomplete="postal-code" required></label>
               <label class="cart-field"><span>Country *</span><input name="country" type="text" autocomplete="country-name" required></label>
-              <label class="cart-field cart-field--full"><span>Phone (optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+              <label class="cart-field cart-field--full"><span>Phone *</span><input name="phone" type="tel" autocomplete="tel" required></label>
+              <label class="cart-field cart-field--full"><span>Order note (optional)</span><textarea name="note" rows="2" maxlength="300" placeholder="Delivery notes, gift message, etc."></textarea></label>
             </div>
             <p class="cart-address__error" id="cart-address-error" role="alert" hidden></p>
           </form>
         </div>
         <div class="cart-drawer__foot" id="cart-foot" hidden>
           <div class="cart-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
-          <p class="cart-note">Shipping and import duties are confirmed separately. Secure checkout via PayPal.</p>
+          <div class="cart-row cart-row--small"><span>Shipping</span><span id="cart-shipping">$8.00</span></div>
+          <div class="cart-row cart-row--total"><span>Total</span><strong id="cart-total">$8.00</strong></div>
+          <p class="cart-note">Shipping is a flat $8 and free on orders over $100. Import duties are confirmed separately. Secure checkout via PayPal.</p>
           <div id="paypal-button-container"></div>
           <p class="cart-status" id="paypal-status" role="status" aria-live="polite"></p>
         </div>
@@ -1826,6 +1836,7 @@
           <div><dt>Paid</dt><dd id="cart-success-amount"></dd></div>
           <div><dt>Payer</dt><dd id="cart-success-payer"></dd></div>
           <div><dt>Ship to</dt><dd id="cart-success-ship"></dd></div>
+          <div id="cart-success-note-row" hidden><dt>Note</dt><dd id="cart-success-note"></dd></div>
         </dl>
         <p class="cart-success__note">Shipping and duties are confirmed by email at support@acebase.cc. Keep your PayPal receipt and send the order details if you need any change.</p>
         <div class="cart-success__actions">
@@ -3614,7 +3625,9 @@
         jsonUrl: "",
         csvUrl: "",
         currency: "USD",
-        paypalClientId: "test" // Replace with your PayPal Live Client ID to accept real payments
+        paypalClientId: "test", // Replace with your PayPal Live Client ID to accept real payments
+        shippingFee: 8,
+        freeShippingThreshold: 100
       };
       const ADMIN_STORAGE_KEY = "gentbook_admin_token";
 
@@ -4569,11 +4582,24 @@
         return cart.reduce(function (sum, item) { return sum + item.amount * item.qty; }, 0);
       }
 
+      function cartShipping() {
+        const subtotal = cartTotal();
+        if (!(subtotal > 0)) return 0;
+        const fee = Number(CONFIG.shippingFee);
+        const threshold = Number(CONFIG.freeShippingThreshold);
+        if (isFinite(threshold) && threshold > 0 && subtotal > threshold) return 0;
+        return isFinite(fee) && fee > 0 ? fee : 0;
+      }
+
+      function cartGrandTotal() {
+        return cartTotal() + cartShipping();
+      }
+
       function readShippingForm() {
         const form = document.getElementById("cart-address-form");
         const data = {};
         if (!form) return data;
-        ["name", "address", "city", "state", "postcode", "country", "phone"].forEach(function (key) {
+        ["name", "address", "city", "state", "postcode", "country", "phone", "note"].forEach(function (key) {
           const input = form.elements[key];
           data[key] = input ? String(input.value || "").trim() : "";
         });
@@ -4595,7 +4621,7 @@
         } catch (err) {
           saved = {};
         }
-        ["name", "address", "city", "state", "postcode", "country", "phone"].forEach(function (key) {
+        ["name", "address", "city", "state", "postcode", "country", "phone", "note"].forEach(function (key) {
           const input = form.elements[key];
           if (input && typeof saved[key] === "string") input.value = saved[key];
         });
@@ -4604,7 +4630,7 @@
       function validateShippingForm() {
         const form = document.getElementById("cart-address-form");
         if (!form) return true;
-        const required = ["name", "address", "city", "postcode", "country"];
+        const required = ["name", "address", "city", "postcode", "country", "phone"];
         let firstInvalid = null;
         form.querySelectorAll(".cart-field").forEach(function (field) {
           field.classList.remove("is-invalid");
@@ -4735,6 +4761,11 @@
         if (cartCountEl) cartCountEl.textContent = String(count);
         if (cartToggle) cartToggle.classList.toggle("has-items", count > 0);
         if (cartSubtotalEl) cartSubtotalEl.textContent = formatMoney(cartTotal());
+        const shippingEl = document.getElementById("cart-shipping");
+        const totalEl = document.getElementById("cart-total");
+        const shipping = cartShipping();
+        if (shippingEl) shippingEl.textContent = shipping > 0 ? formatMoney(shipping) : "Free";
+        if (totalEl) totalEl.textContent = formatMoney(cartTotal() + shipping);
         if (cartEmptyEl) cartEmptyEl.hidden = !empty;
         if (cartItemsEl) cartItemsEl.hidden = empty;
         if (cartFootEl) cartFootEl.hidden = empty;
@@ -4825,10 +4856,14 @@
       }
 
       function handlePaymentSuccess(details) {
-        const paid = cartTotal();
+        const subtotal = cartTotal();
+        const shipping = cartShipping();
+        const paid = subtotal + shipping;
         const orderId = details && details.id ? details.id : "—";
         const name = details && details.payer && details.payer.name;
         const payer = name ? [name.given_name, name.surname].filter(Boolean).join(" ") : "";
+        const shippingData = readShippingForm();
+        const noteText = shippingData.note || "";
         const shipText = formatShippingAddress();
         const itemsText = cart.map(function (item) {
           return item.qty + " x " + item.title + " (" + item.code + ") — " + formatMoney(item.amount * item.qty);
@@ -4844,16 +4879,26 @@
           const amountEl = document.getElementById("cart-success-amount");
           const payerEl = document.getElementById("cart-success-payer");
           const shipEl = document.getElementById("cart-success-ship");
+          const noteRow = document.getElementById("cart-success-note-row");
+          const noteEl = document.getElementById("cart-success-note");
           const emailLink = document.getElementById("cart-success-email");
           if (orderEl) orderEl.textContent = orderId;
           if (amountEl) amountEl.textContent = formatMoney(paid);
           if (payerEl) payerEl.textContent = payer || "PayPal customer";
           if (shipEl) shipEl.textContent = shipText || "—";
+          if (noteRow && noteEl) {
+            noteEl.textContent = noteText;
+            noteRow.hidden = !noteText;
+          }
           if (emailLink) {
             const body = [
               "Order: " + orderId,
-              "Total: " + formatMoney(paid),
               "Payer: " + (payer || ""),
+              "",
+              "Subtotal: " + formatMoney(subtotal),
+              "Shipping: " + (shipping > 0 ? formatMoney(shipping) : "Free"),
+              "Total: " + formatMoney(paid),
+              noteText ? "Note: " + noteText : "",
               "",
               "Ship to:",
               shipText,
@@ -4862,7 +4907,9 @@
               itemsText,
               "",
               "Please confirm this order and shipping details."
-            ].join("\n");
+            ].filter(function (line, index, arr) {
+              return line !== "" || (index > 0 && arr[index - 1] !== "");
+            }).join("\n");
             emailLink.href =
               "mailto:" + CONFIG.contactEmail +
               "?subject=" + encodeURIComponent("GentBook order " + orderId) +
@@ -4893,7 +4940,7 @@
             },
             createOrder: function (data, actions) {
               if (!validateShippingForm()) return Promise.reject(new Error("Shipping address is incomplete."));
-              const total = cartTotal();
+              const total = cartGrandTotal();
               if (!(total > 0)) return Promise.reject(new Error("Cart is empty."));
               const itemsCount = cartCount();
               return actions.order.create({
