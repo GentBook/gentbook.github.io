@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GentBook — Watches, Auto &amp; Visual Lookbook.</title>
-  <meta name="description" content="GentBook is a curated visual archive of photo sets on watches, automobiles, editorial style and custom lure reels — Watches, Auto &amp; Visual Lookbook." />
+  <title>GentBook — Style Photo Sets &amp; Visual Lookbook.</title>
+  <meta name="description" content="GentBook is a curated visual archive of style photo sets — outfits, footwear, beauty details and lookbook references." />
   <meta name="theme-color" content="#fafafa" />
-  <meta property="og:title" content="GentBook — Watches, Auto &amp; Visual Lookbook." />
-  <meta property="og:description" content="A curated visual archive of photo sets on watches, automobiles, editorial style and custom lure reels." />
+  <meta property="og:title" content="GentBook — Style Photo Sets &amp; Visual Lookbook." />
+  <meta property="og:description" content="A curated visual archive of style photo sets — outfits, footwear, beauty details and lookbook references." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GentBook — Watches, Auto &amp; Visual Lookbook." />
-  <meta name="twitter:description" content="A curated visual archive of photo sets on watches, automobiles, editorial style and custom lure reels." />
+  <meta name="twitter:title" content="GentBook — Style Photo Sets &amp; Visual Lookbook." />
+  <meta name="twitter:description" content="A curated visual archive of style photo sets — outfits, footwear, beauty details and lookbook references." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,7 +207,7 @@
       flex: 0 0 auto;
       width: 220px;
       height: 36px;
-      margin: 0;
+      margin: 0 0 0 auto;
       padding: 0 12px;
       border: 1px solid var(--line);
       border-radius: 999px;
@@ -521,6 +521,15 @@
       letter-spacing: 0;
       line-height: 1.3;
       text-transform: none;
+    }
+
+    .card__price {
+      margin: 8px 0 0;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.3;
     }
 
     .card__footer {
@@ -1195,6 +1204,7 @@
       .card__footer { margin: 10px 11px 0; padding: 10px 0 12px; }
       .card__index { top: 9px; left: 9px; padding: 3px 7px; font-size: 10px; }
       .card__tag-item { font-size: 9px; padding: 2px 7px; }
+      .card__price { font-size: 12px; }
       .card__mail, .card__gear { padding: 5px 8px; font-size: 8.5px; }
     }
 
@@ -1239,13 +1249,6 @@
           <span>GentBook</span><span class="brand__dot" aria-hidden="true"></span>
         </a>
 
-        <nav class="tabs" role="tablist" aria-label="Filter photo sets by category">
-          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="watches">Watches</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="auto">Auto</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="style">Style</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="lure">Lure</button>
-        </nav>
 
         <form class="search-form" id="search-form" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
@@ -1261,12 +1264,12 @@
     <section class="masthead" aria-labelledby="site-title">
       <div>
         <p class="masthead__kicker">Curated Photo Sets · Issue 01</p>
-        <h1 id="site-title">Watches, Auto &amp;<br /><em>Visual Lookbook.</em></h1>
+        <h1 id="site-title">Style Photo Sets &amp;<br /><em>Visual Lookbook.</em></h1>
       </div>
       <div class="masthead__aside" aria-hidden="true">
         <span>GentBook</span>
         <span>Est. 2026</span>
-        <span>Watches / Auto / Style / Lure</span>
+        <span>Style / Footwear / Beauty</span>
       </div>
     </section>
 
@@ -1276,7 +1279,7 @@
         <p class="result-count" id="result-count" aria-live="polite"></p>
       </div>
       <div class="grid" id="card-grid"></div>
-      <p class="empty-state" id="empty-state" hidden>No works in this category yet.</p>
+      <p class="empty-state" id="empty-state" hidden>No works yet.</p>
     </section>
   </main>
 
@@ -1367,7 +1370,7 @@
 
   <footer class="footer">
     <div class="footer__brand">GentBook</div>
-    <p class="footer__line">Watches, Auto &amp; Visual Lookbook. &nbsp;·&nbsp; &copy; 2026 GentBook</p>
+    <p class="footer__line">Style Photo Sets &amp; Visual Lookbook. &nbsp;·&nbsp; &copy; 2026 GentBook</p>
     <p class="footer__note">Photo sets only by default. For item details, pricing, full photo packs, or submissions, reach out via email.</p>
   </footer>
     </div>
@@ -1377,7 +1380,7 @@
     Inline content data.
     Fields:
       title       — optional internal title (not displayed on cards)
-      category    — watches | auto | style | lure
+      category    — style
       code        — optional three-character ID (letter + two digits), e.g. W37 / A52 / S42
       cover       — 4:5 cover image URL (defaults to the first image in images)
       tags        — array of 3-5 short labels shown with the card number
@@ -1389,1406 +1392,1723 @@
   -->
   <script type="application/json" id="content-data">
   [
-  {
-    "title": "Gold Skeleton Watch with Relief Dial",
-    "category": "watches",
-    "code": "W37",
-    "cover": "assets/posts/watchmaking-story/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watchmaking-story/01.webp",
-      "assets/posts/watchmaking-story/02.webp",
-      "assets/posts/watchmaking-story/03.webp",
-      "assets/posts/watchmaking-story/04.webp",
-      "assets/posts/watchmaking-story/05.webp",
-      "assets/posts/watchmaking-story/06.webp",
-      "assets/posts/watchmaking-story/07.webp",
-      "assets/posts/watchmaking-story/08.webp",
-      "assets/posts/watchmaking-story/09.webp",
-      "assets/posts/watchmaking-story/10.webp",
-      "assets/posts/watchmaking-story/11.webp"
-    ],
-    "tags": [
-      "Skeleton Watch",
-      "Gold Case",
-      "Relief Dial",
-      "Leather Strap"
-    ]
-  },
-  {
-    "title": "Veritas Enamel Dial Dress Watch",
-    "category": "watches",
-    "code": "W08",
-    "cover": "assets/posts/veritas-enamel/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/veritas-enamel/01.webp",
-      "assets/posts/veritas-enamel/02.webp",
-      "assets/posts/veritas-enamel/03.webp",
-      "assets/posts/veritas-enamel/04.webp",
-      "assets/posts/veritas-enamel/05.webp",
-      "assets/posts/veritas-enamel/06.webp",
-      "assets/posts/veritas-enamel/07.webp",
-      "assets/posts/veritas-enamel/08.webp",
-      "assets/posts/veritas-enamel/09.webp"
-    ],
-    "tags": [
-      "Veritas",
-      "Enamel Dial",
-      "Dress Watch",
-      "Leather Strap"
-    ]
-  },
-  {
-    "title": "Minimal Digital Watch with Steel Bracelet",
-    "category": "watches",
-    "code": "W64",
-    "cover": "assets/posts/megatron-digital/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/megatron-digital/01.webp",
-      "assets/posts/megatron-digital/02.webp",
-      "assets/posts/megatron-digital/03.webp"
-    ],
-    "tags": [
-      "Digital Watch",
-      "Steel Bracelet",
-      "Minimal",
-      "Rectangular"
-    ]
-  },
-  {
-    "title": "GUMI Kollok Blue Dial Watch",
-    "category": "watches",
-    "code": "W21",
-    "cover": "assets/posts/gumi-kollok/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/gumi-kollok/01.webp",
-      "assets/posts/gumi-kollok/02.webp",
-      "assets/posts/gumi-kollok/03.webp",
-      "assets/posts/gumi-kollok/04.webp",
-      "assets/posts/gumi-kollok/05.webp",
-      "assets/posts/gumi-kollok/06.webp",
-      "assets/posts/gumi-kollok/07.webp",
-      "assets/posts/gumi-kollok/08.webp",
-      "assets/posts/gumi-kollok/09.webp",
-      "assets/posts/gumi-kollok/10.webp"
-    ],
-    "tags": [
-      "GUMI",
-      "Kollok",
-      "Blue Dial",
-      "Dotted Dial"
-    ]
-  },
-  {
-    "title": "Patek Philippe · Fan Dial",
-    "category": "watches",
-    "code": "W52",
-    "cover": "assets/posts/watch-patek-philippe-fan-dial-163655/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watch-patek-philippe-fan-dial-163655/01.webp",
-      "assets/posts/watch-patek-philippe-fan-dial-163655/02.webp",
-      "assets/posts/watch-patek-philippe-fan-dial-163655/03.webp",
-      "assets/posts/watch-patek-philippe-fan-dial-163655/04.webp",
-      "assets/posts/watch-patek-philippe-fan-dial-163655/05.webp",
-      "assets/posts/watch-patek-philippe-fan-dial-163655/06.webp"
-    ],
-    "tags": [
-      "Patek Philippe",
-      "Fan Dial",
-      "Dress Watch",
-      "Leather Strap"
-    ]
-  },
-  {
-    "title": "A. Lange & Sohne Platinum Perpetual Calendar",
-    "category": "watches",
-    "code": "W16",
-    "cover": "assets/posts/watch-a-lange-and-sohne-platinum-perpetual-calendar-163657/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watch-a-lange-and-sohne-platinum-perpetual-calendar-163657/01.webp",
-      "assets/posts/watch-a-lange-and-sohne-platinum-perpetual-calendar-163657/02.webp",
-      "assets/posts/watch-a-lange-and-sohne-platinum-perpetual-calendar-163657/03.webp",
-      "assets/posts/watch-a-lange-and-sohne-platinum-perpetual-calendar-163657/04.webp",
-      "assets/posts/watch-a-lange-and-sohne-platinum-perpetual-calendar-163657/05.webp",
-      "assets/posts/watch-a-lange-and-sohne-platinum-perpetual-calendar-163657/06.webp"
-    ],
-    "tags": [
-      "A. Lange & Sohne",
-      "Platinum",
-      "Perpetual Calendar",
-      "Dress Watch"
-    ]
-  },
-  {
-    "title": "Independent Dress Watch · Cream Dial",
-    "category": "watches",
-    "code": "W73",
-    "cover": "assets/posts/watch-independent-dress-watch-cream-dial-163700/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watch-independent-dress-watch-cream-dial-163700/01.webp",
-      "assets/posts/watch-independent-dress-watch-cream-dial-163700/02.webp",
-      "assets/posts/watch-independent-dress-watch-cream-dial-163700/03.webp",
-      "assets/posts/watch-independent-dress-watch-cream-dial-163700/04.webp",
-      "assets/posts/watch-independent-dress-watch-cream-dial-163700/05.webp",
-      "assets/posts/watch-independent-dress-watch-cream-dial-163700/06.webp",
-      "assets/posts/watch-independent-dress-watch-cream-dial-163700/07.webp",
-      "assets/posts/watch-independent-dress-watch-cream-dial-163700/08.webp",
-      "assets/posts/watch-independent-dress-watch-cream-dial-163700/09.webp"
-    ],
-    "tags": [
-      "Independent Brand",
-      "Cream Dial",
-      "Small Seconds",
-      "Dress Watch"
-    ]
-  },
-  {
-    "title": "Longines · Rectangular Dress Watch",
-    "category": "watches",
-    "code": "W29",
-    "cover": "assets/posts/watch-longines-rectangular-dress-watch-163706/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watch-longines-rectangular-dress-watch-163706/01.webp",
-      "assets/posts/watch-longines-rectangular-dress-watch-163706/02.webp",
-      "assets/posts/watch-longines-rectangular-dress-watch-163706/03.webp",
-      "assets/posts/watch-longines-rectangular-dress-watch-163706/04.webp"
-    ],
-    "tags": [
-      "Longines",
-      "Rectangular Case",
-      "Leather Strap",
-      "Dress Watch"
-    ]
-  },
-  {
-    "title": "Vacheron Constantin · Skeleton Chronograph",
-    "category": "watches",
-    "code": "W84",
-    "cover": "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/01.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/02.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/03.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/04.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/05.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/06.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/07.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/08.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/09.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/10.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/11.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/12.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/13.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/14.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/15.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/16.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/17.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/18.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/19.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/20.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/21.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/22.webp",
-      "assets/posts/watch-vacheron-constantin-skeleton-chronograph-163709/23.webp"
-    ],
-    "tags": [
-      "Vacheron Constantin",
-      "Skeleton Dial",
-      "Chronograph",
-      "Exhibition"
-    ]
-  },
-  {
-    "title": "Minimal Digital Watch · Black Strap",
-    "category": "watches",
-    "code": "W05",
-    "cover": "assets/posts/watch-minimal-digital-watch-black-strap-163711/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watch-minimal-digital-watch-black-strap-163711/01.webp",
-      "assets/posts/watch-minimal-digital-watch-black-strap-163711/02.webp"
-    ],
-    "tags": [
-      "Digital Watch",
-      "Minimal",
-      "Black Strap",
-      "Rectangular"
-    ]
-  },
-  {
-    "title": "GUMI Independent Watch · Skeleton Dial",
-    "category": "watches",
-    "code": "W61",
-    "cover": "assets/posts/watch-gumi-independent-watch-skeleton-dial-163715/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watch-gumi-independent-watch-skeleton-dial-163715/01.webp",
-      "assets/posts/watch-gumi-independent-watch-skeleton-dial-163715/02.webp",
-      "assets/posts/watch-gumi-independent-watch-skeleton-dial-163715/03.webp",
-      "assets/posts/watch-gumi-independent-watch-skeleton-dial-163715/04.webp",
-      "assets/posts/watch-gumi-independent-watch-skeleton-dial-163715/05.webp",
-      "assets/posts/watch-gumi-independent-watch-skeleton-dial-163715/06.webp",
-      "assets/posts/watch-gumi-independent-watch-skeleton-dial-163715/07.webp",
-      "assets/posts/watch-gumi-independent-watch-skeleton-dial-163715/08.webp"
-    ],
-    "tags": [
-      "GUMI",
-      "Independent Brand",
-      "Skeleton Dial",
-      "Exhibition Case"
-    ]
-  },
-  {
-    "title": "Citizen · Gold Rectangular Watch",
-    "category": "watches",
-    "code": "W47",
-    "cover": "assets/posts/watch-citizen-gold-rectangular-watch-163719/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watch-citizen-gold-rectangular-watch-163719/01.webp",
-      "assets/posts/watch-citizen-gold-rectangular-watch-163719/02.webp",
-      "assets/posts/watch-citizen-gold-rectangular-watch-163719/03.webp",
-      "assets/posts/watch-citizen-gold-rectangular-watch-163719/04.webp",
-      "assets/posts/watch-citizen-gold-rectangular-watch-163719/05.webp"
-    ],
-    "tags": [
-      "Citizen",
-      "Gold Case",
-      "Mesh Bracelet",
-      "Vintage"
-    ]
-  },
-  {
-    "title": "Seiko · 1970s Vintage Dress Watch",
-    "category": "watches",
-    "code": "W93",
-    "cover": "assets/posts/watch-seiko-1970s-vintage-dress-watch-163721/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/watch-seiko-1970s-vintage-dress-watch-163721/01.webp",
-      "assets/posts/watch-seiko-1970s-vintage-dress-watch-163721/02.webp",
-      "assets/posts/watch-seiko-1970s-vintage-dress-watch-163721/03.webp",
-      "assets/posts/watch-seiko-1970s-vintage-dress-watch-163721/04.webp",
-      "assets/posts/watch-seiko-1970s-vintage-dress-watch-163721/05.webp",
-      "assets/posts/watch-seiko-1970s-vintage-dress-watch-163721/06.webp"
-    ],
-    "tags": [
-      "Seiko",
-      "1970s",
-      "Vintage",
-      "Steel Bracelet"
-    ]
-  },
-  {
-    "title": "Silver Forged Alloy Wheel",
-    "category": "auto",
-    "code": "A52",
-    "cover": "assets/posts/forged-wheel-spotlight/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/forged-wheel-spotlight/01.webp",
-      "assets/posts/forged-wheel-spotlight/02.webp",
-      "assets/posts/forged-wheel-spotlight/03.webp",
-      "assets/posts/forged-wheel-spotlight/04.webp",
-      "assets/posts/forged-wheel-spotlight/05.webp"
-    ],
-    "tags": [
-      "Forged Wheel",
-      "Silver",
-      "Alloy",
-      "Auto"
-    ]
-  },
-  {
-    "title": "Black Forged Wheel with Red Lip",
-    "category": "auto",
-    "code": "A17",
-    "cover": "assets/posts/forged-wheel-showcase/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/forged-wheel-showcase/01.webp",
-      "assets/posts/forged-wheel-showcase/02.webp",
-      "assets/posts/forged-wheel-showcase/03.webp",
-      "assets/posts/forged-wheel-showcase/04.webp",
-      "assets/posts/forged-wheel-showcase/05.webp"
-    ],
-    "tags": [
-      "Forged Wheel",
-      "Black",
-      "Red Lip",
-      "Auto"
-    ]
-  },
-  {
-    "title": "Two-Tone Forged Wheel",
-    "category": "auto",
-    "code": "A83",
-    "cover": "assets/posts/forged-wheel-details/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/forged-wheel-details/01.webp",
-      "assets/posts/forged-wheel-details/02.webp",
-      "assets/posts/forged-wheel-details/03.webp",
-      "assets/posts/forged-wheel-details/04.webp",
-      "assets/posts/forged-wheel-details/05.webp"
-    ],
-    "tags": [
-      "Forged Wheel",
-      "Two-Tone",
-      "Close-Up",
-      "Finish"
-    ]
-  },
-  {
-    "title": "Gloss Black Forged Wheel",
-    "category": "auto",
-    "code": "A06",
-    "cover": "assets/posts/gloss-black-forged-wheels/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/gloss-black-forged-wheels/01.webp",
-      "assets/posts/gloss-black-forged-wheels/02.webp",
-      "assets/posts/gloss-black-forged-wheels/03.webp",
-      "assets/posts/gloss-black-forged-wheels/04.webp",
-      "assets/posts/gloss-black-forged-wheels/05.webp",
-      "assets/posts/gloss-black-forged-wheels/06.webp",
-      "assets/posts/gloss-black-forged-wheels/07.webp",
-      "assets/posts/gloss-black-forged-wheels/08.webp",
-      "assets/posts/gloss-black-forged-wheels/09.webp",
-      "assets/posts/gloss-black-forged-wheels/10.webp",
-      "assets/posts/gloss-black-forged-wheels/11.webp",
-      "assets/posts/gloss-black-forged-wheels/12.webp",
-      "assets/posts/gloss-black-forged-wheels/13.webp",
-      "assets/posts/gloss-black-forged-wheels/14.webp",
-      "assets/posts/gloss-black-forged-wheels/15.webp",
-      "assets/posts/gloss-black-forged-wheels/16.webp",
-      "assets/posts/gloss-black-forged-wheels/17.webp"
-    ],
-    "tags": [
-      "Forged Wheel",
-      "Gloss Black",
-      "Fitment",
-      "Detail"
-    ]
-  },
-  {
-    "title": "Black Maid Dress with White Tights",
-    "category": "style",
-    "code": "S71",
-    "cover": "assets/posts/playful-maid/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/playful-maid/01.webp",
-      "assets/posts/playful-maid/02.webp",
-      "assets/posts/playful-maid/03.webp",
-      "assets/posts/playful-maid/04.webp"
-    ],
-    "tags": [
-      "Maid Dress",
-      "White Tights",
-      "Costume",
-      "Studio"
-    ]
-  },
-  {
-    "title": "White Lace Romper Outdoor Portrait",
-    "category": "style",
-    "code": "S55",
-    "cover": "assets/posts/field-portrait/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/field-portrait/01.webp",
-      "assets/posts/field-portrait/02.webp",
-      "assets/posts/field-portrait/03.webp",
-      "assets/posts/field-portrait/04.webp"
-    ],
-    "tags": [
-      "White Lace",
-      "Romper",
-      "White Tights",
-      "Outdoor"
-    ]
-  },
-  {
-    "title": "Red Lipstick · Warm Tone Swatch",
-    "category": "style",
-    "code": "S34",
-    "cover": "assets/posts/style-red-lipstick-warm-tone-swatch-171351/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-red-lipstick-warm-tone-swatch-171351/01.webp",
-      "assets/posts/style-red-lipstick-warm-tone-swatch-171351/02.webp"
-    ],
-    "tags": [
-      "Lipstick",
-      "Red",
-      "Warm Tone",
-      "Beauty"
-    ]
-  },
-  {
-    "title": "Nude Pink Lipstick · Swatch",
-    "category": "style",
-    "code": "S86",
-    "cover": "assets/posts/style-nude-pink-lipstick-swatch-171356/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-nude-pink-lipstick-swatch-171356/01.webp",
-      "assets/posts/style-nude-pink-lipstick-swatch-171356/02.webp"
-    ],
-    "tags": [
-      "Lipstick",
-      "Nude Pink",
-      "Swatch",
-      "Beauty"
-    ]
-  },
-  {
-    "title": "Glossy Berry Lipstick · Close-Up",
-    "category": "style",
-    "code": "S12",
-    "cover": "assets/posts/style-glossy-berry-lipstick-close-up-171403/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-glossy-berry-lipstick-close-up-171403/01.webp",
-      "assets/posts/style-glossy-berry-lipstick-close-up-171403/02.webp"
-    ],
-    "tags": [
-      "Lipstick",
-      "Berry",
-      "Glossy",
-      "Beauty"
-    ]
-  },
-  {
-    "title": "Square-Buckle Flats · Taupe Gray",
-    "category": "style",
-    "code": "S67",
-    "cover": "assets/posts/style-square-buckle-flats-taupe-gray-171628/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-square-buckle-flats-taupe-gray-171628/01.webp",
-      "assets/posts/style-square-buckle-flats-taupe-gray-171628/02.webp",
-      "assets/posts/style-square-buckle-flats-taupe-gray-171628/03.webp",
-      "assets/posts/style-square-buckle-flats-taupe-gray-171628/04.webp",
-      "assets/posts/style-square-buckle-flats-taupe-gray-171628/05.webp",
-      "assets/posts/style-square-buckle-flats-taupe-gray-171628/06.webp"
-    ],
-    "tags": [
-      "Flat Shoe",
-      "Square Buckle",
-      "Taupe Gray",
-      "Commute"
-    ]
-  },
-  {
-    "title": "Red Pointed Heels · Commute",
-    "category": "style",
-    "code": "S25",
-    "cover": "assets/posts/style-red-pointed-heels-commute-171644/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-red-pointed-heels-commute-171644/01.webp",
-      "assets/posts/style-red-pointed-heels-commute-171644/02.webp",
-      "assets/posts/style-red-pointed-heels-commute-171644/03.webp",
-      "assets/posts/style-red-pointed-heels-commute-171644/04.webp",
-      "assets/posts/style-red-pointed-heels-commute-171644/05.webp",
-      "assets/posts/style-red-pointed-heels-commute-171644/06.webp"
-    ],
-    "tags": [
-      "High Heels",
-      "Red",
-      "Pointed Toe",
-      "Commute"
-    ]
-  },
-  {
-    "title": "Velvet Green Flats · Crystal Detail",
-    "category": "style",
-    "code": "S91",
-    "cover": "assets/posts/style-velvet-green-flats-crystal-detail-171655/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-velvet-green-flats-crystal-detail-171655/01.webp",
-      "assets/posts/style-velvet-green-flats-crystal-detail-171655/02.webp",
-      "assets/posts/style-velvet-green-flats-crystal-detail-171655/03.webp",
-      "assets/posts/style-velvet-green-flats-crystal-detail-171655/04.webp",
-      "assets/posts/style-velvet-green-flats-crystal-detail-171655/05.webp",
-      "assets/posts/style-velvet-green-flats-crystal-detail-171655/06.webp"
-    ],
-    "tags": [
-      "Flat Shoe",
-      "Velvet Green",
-      "Crystal",
-      "Pointed Toe"
-    ]
-  },
-  {
-    "title": "Winter Loafers · Everyday Pair",
-    "category": "style",
-    "code": "S48",
-    "cover": "assets/posts/style-winter-loafers-everyday-pair-171703/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-winter-loafers-everyday-pair-171703/01.webp",
-      "assets/posts/style-winter-loafers-everyday-pair-171703/02.webp",
-      "assets/posts/style-winter-loafers-everyday-pair-171703/03.webp",
-      "assets/posts/style-winter-loafers-everyday-pair-171703/04.webp",
-      "assets/posts/style-winter-loafers-everyday-pair-171703/05.webp",
-      "assets/posts/style-winter-loafers-everyday-pair-171703/06.webp"
-    ],
-    "tags": [
-      "Loafers",
-      "Winter",
-      "Suede",
-      "Everyday"
-    ]
-  },
-  {
-    "title": "Black Pointed Heels · CK",
-    "category": "style",
-    "code": "S06",
-    "cover": "assets/posts/style-black-pointed-heels-ck-171716/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-black-pointed-heels-ck-171716/01.webp",
-      "assets/posts/style-black-pointed-heels-ck-171716/02.webp",
-      "assets/posts/style-black-pointed-heels-ck-171716/03.webp",
-      "assets/posts/style-black-pointed-heels-ck-171716/04.webp",
-      "assets/posts/style-black-pointed-heels-ck-171716/05.webp",
-      "assets/posts/style-black-pointed-heels-ck-171716/06.webp",
-      "assets/posts/style-black-pointed-heels-ck-171716/07.webp"
-    ],
-    "tags": [
-      "High Heels",
-      "Black",
-      "Pointed Toe",
-      "CK"
-    ]
-  },
-  {
-    "title": "Black Slingback Heels · CK",
-    "category": "style",
-    "code": "S73",
-    "cover": "assets/posts/style-black-slingback-heels-ck-171722/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-black-slingback-heels-ck-171722/01.webp",
-      "assets/posts/style-black-slingback-heels-ck-171722/02.webp",
-      "assets/posts/style-black-slingback-heels-ck-171722/03.webp",
-      "assets/posts/style-black-slingback-heels-ck-171722/04.webp",
-      "assets/posts/style-black-slingback-heels-ck-171722/05.webp",
-      "assets/posts/style-black-slingback-heels-ck-171722/06.webp"
-    ],
-    "tags": [
-      "Slingback",
-      "Black",
-      "Pointed Toe",
-      "CK"
-    ]
-  },
-  {
-    "title": "Heels & Outdoor Shoes · Collection",
-    "category": "style",
-    "code": "S19",
-    "cover": "assets/posts/style-heels-and-outdoor-shoes-collection-171732/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/01.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/02.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/03.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/04.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/05.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/06.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/07.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/08.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/09.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/10.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/11.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/12.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/13.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/14.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/15.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/16.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/17.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/18.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/19.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/20.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/21.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/22.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/23.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/24.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/25.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/26.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/27.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/28.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/29.webp",
-      "assets/posts/style-heels-and-outdoor-shoes-collection-171732/30.webp"
-    ],
-    "tags": [
-      "Shoe Collection",
-      "High Heels",
-      "Outdoor Shoes",
-      "Lookbook"
-    ]
-  },
-  {
-    "title": "Khaki Green Pointed Heels",
-    "category": "style",
-    "code": "S58",
-    "cover": "assets/posts/style-khaki-green-pointed-heels-171745/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-khaki-green-pointed-heels-171745/01.webp",
-      "assets/posts/style-khaki-green-pointed-heels-171745/02.webp",
-      "assets/posts/style-khaki-green-pointed-heels-171745/03.webp",
-      "assets/posts/style-khaki-green-pointed-heels-171745/04.webp",
-      "assets/posts/style-khaki-green-pointed-heels-171745/05.webp"
-    ],
-    "tags": [
-      "High Heels",
-      "Khaki Green",
-      "Pointed Toe",
-      "Minimal"
-    ]
-  },
-  {
-    "title": "Burgundy Buckle Flats",
-    "category": "style",
-    "code": "S82",
-    "cover": "assets/posts/style-burgundy-buckle-flats-171759/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-burgundy-buckle-flats-171759/01.webp",
-      "assets/posts/style-burgundy-buckle-flats-171759/02.webp",
-      "assets/posts/style-burgundy-buckle-flats-171759/03.webp",
-      "assets/posts/style-burgundy-buckle-flats-171759/04.webp",
-      "assets/posts/style-burgundy-buckle-flats-171759/05.webp"
-    ],
-    "tags": [
-      "Flat Shoe",
-      "Burgundy",
-      "Buckle",
-      "Everyday"
-    ]
-  },
-  {
-    "title": "Magenta Satin Heels · MissSilver",
-    "category": "style",
-    "code": "S31",
-    "cover": "assets/posts/style-magenta-satin-heels-misssilver-171807/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/style-magenta-satin-heels-misssilver-171807/01.webp",
-      "assets/posts/style-magenta-satin-heels-misssilver-171807/02.webp",
-      "assets/posts/style-magenta-satin-heels-misssilver-171807/03.webp",
-      "assets/posts/style-magenta-satin-heels-misssilver-171807/04.webp",
-      "assets/posts/style-magenta-satin-heels-misssilver-171807/05.webp",
-      "assets/posts/style-magenta-satin-heels-misssilver-171807/06.webp"
-    ],
-    "tags": [
-      "MissSilver",
-      "High Heels",
-      "Magenta",
-      "Evening"
-    ]
-  },
-  {
-    "title": "Antares DC · Ink Pink",
-    "category": "lure",
-    "code": "L47",
-    "cover": "assets/posts/lure-antares-dc-ink-pink-000716/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-antares-dc-ink-pink-000716/01.webp",
-      "assets/posts/lure-antares-dc-ink-pink-000716/02.webp",
-      "assets/posts/lure-antares-dc-ink-pink-000716/03.webp",
-      "assets/posts/lure-antares-dc-ink-pink-000716/04.webp",
-      "assets/posts/lure-antares-dc-ink-pink-000716/05.webp",
-      "assets/posts/lure-antares-dc-ink-pink-000716/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Antares DC",
-      "Ink Pink",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "TP XD · Pink Custom",
-    "category": "lure",
-    "code": "L12",
-    "cover": "assets/posts/lure-tp-xd-pink-custom-000731/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-tp-xd-pink-custom-000731/01.webp",
-      "assets/posts/lure-tp-xd-pink-custom-000731/02.webp",
-      "assets/posts/lure-tp-xd-pink-custom-000731/03.webp",
-      "assets/posts/lure-tp-xd-pink-custom-000731/04.webp",
-      "assets/posts/lure-tp-xd-pink-custom-000731/05.webp"
-    ],
-    "tags": [
-      "Spinning Reel",
-      "TP XD",
-      "Pink",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Doraemon Custom Reel",
-    "category": "lure",
-    "code": "L83",
-    "cover": "assets/posts/lure-doraemon-custom-reel-000741/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-doraemon-custom-reel-000741/01.webp",
-      "assets/posts/lure-doraemon-custom-reel-000741/02.webp",
-      "assets/posts/lure-doraemon-custom-reel-000741/03.webp",
-      "assets/posts/lure-doraemon-custom-reel-000741/04.webp",
-      "assets/posts/lure-doraemon-custom-reel-000741/05.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Doraemon",
-      "Blue",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Steez A II · Purple-Black",
-    "category": "lure",
-    "code": "L29",
-    "cover": "assets/posts/lure-steez-a-ii-purple-black-000748/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-steez-a-ii-purple-black-000748/01.webp",
-      "assets/posts/lure-steez-a-ii-purple-black-000748/02.webp",
-      "assets/posts/lure-steez-a-ii-purple-black-000748/03.webp",
-      "assets/posts/lure-steez-a-ii-purple-black-000748/04.webp",
-      "assets/posts/lure-steez-a-ii-purple-black-000748/05.webp",
-      "assets/posts/lure-steez-a-ii-purple-black-000748/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Steez A II",
-      "Purple",
-      "Black"
-    ]
-  },
-  {
-    "title": "26CQ BFS LTD · Matte Metal",
-    "category": "lure",
-    "code": "L64",
-    "cover": "assets/posts/lure-26cq-bfs-ltd-matte-metal-000757/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-26cq-bfs-ltd-matte-metal-000757/01.webp",
-      "assets/posts/lure-26cq-bfs-ltd-matte-metal-000757/02.webp",
-      "assets/posts/lure-26cq-bfs-ltd-matte-metal-000757/03.webp",
-      "assets/posts/lure-26cq-bfs-ltd-matte-metal-000757/04.webp",
-      "assets/posts/lure-26cq-bfs-ltd-matte-metal-000757/05.webp",
-      "assets/posts/lure-26cq-bfs-ltd-matte-metal-000757/06.webp",
-      "assets/posts/lure-26cq-bfs-ltd-matte-metal-000757/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "26CQ BFS LTD",
-      "Matte Metal",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Saltiga · Pink-Black",
-    "category": "lure",
-    "code": "L05",
-    "cover": "assets/posts/lure-saltiga-pink-black-001541/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-saltiga-pink-black-001541/01.webp",
-      "assets/posts/lure-saltiga-pink-black-001541/02.webp",
-      "assets/posts/lure-saltiga-pink-black-001541/03.webp",
-      "assets/posts/lure-saltiga-pink-black-001541/04.webp",
-      "assets/posts/lure-saltiga-pink-black-001541/05.webp",
-      "assets/posts/lure-saltiga-pink-black-001541/06.webp"
-    ],
-    "tags": [
-      "Spinning Reel",
-      "Saltiga",
-      "Pink",
-      "Black"
-    ]
-  },
-  {
-    "title": "Metanium · Orange Custom",
-    "category": "lure",
-    "code": "L91",
-    "cover": "assets/posts/lure-metanium-orange-custom-001548/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-metanium-orange-custom-001548/01.webp",
-      "assets/posts/lure-metanium-orange-custom-001548/02.webp",
-      "assets/posts/lure-metanium-orange-custom-001548/03.webp",
-      "assets/posts/lure-metanium-orange-custom-001548/04.webp",
-      "assets/posts/lure-metanium-orange-custom-001548/05.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Metanium",
-      "Orange",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Stella SW 14000 · Custom",
-    "category": "lure",
-    "code": "L38",
-    "cover": "assets/posts/lure-stella-sw-14000-custom-001553/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-stella-sw-14000-custom-001553/01.webp",
-      "assets/posts/lure-stella-sw-14000-custom-001553/02.webp",
-      "assets/posts/lure-stella-sw-14000-custom-001553/03.webp",
-      "assets/posts/lure-stella-sw-14000-custom-001553/04.webp",
-      "assets/posts/lure-stella-sw-14000-custom-001553/05.webp"
-    ],
-    "tags": [
-      "Spinning Reel",
-      "Stella SW",
-      "14000",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Exsence DC · Tiffany Blue",
-    "category": "lure",
-    "code": "L72",
-    "cover": "assets/posts/lure-exsence-dc-tiffany-blue-001559/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-exsence-dc-tiffany-blue-001559/01.webp",
-      "assets/posts/lure-exsence-dc-tiffany-blue-001559/02.webp",
-      "assets/posts/lure-exsence-dc-tiffany-blue-001559/03.webp",
-      "assets/posts/lure-exsence-dc-tiffany-blue-001559/04.webp",
-      "assets/posts/lure-exsence-dc-tiffany-blue-001559/05.webp",
-      "assets/posts/lure-exsence-dc-tiffany-blue-001559/06.webp",
-      "assets/posts/lure-exsence-dc-tiffany-blue-001559/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Exsence DC",
-      "Tiffany Blue",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Antares DC · Ink Pink II",
-    "category": "lure",
-    "code": "L16",
-    "cover": "assets/posts/lure-antares-dc-ink-pink-ii-001601/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-antares-dc-ink-pink-ii-001601/01.webp",
-      "assets/posts/lure-antares-dc-ink-pink-ii-001601/02.webp",
-      "assets/posts/lure-antares-dc-ink-pink-ii-001601/03.webp",
-      "assets/posts/lure-antares-dc-ink-pink-ii-001601/04.webp",
-      "assets/posts/lure-antares-dc-ink-pink-ii-001601/05.webp",
-      "assets/posts/lure-antares-dc-ink-pink-ii-001601/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Antares DC",
-      "Ink Pink",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Steez CT SV · White",
-    "category": "lure",
-    "code": "L58",
-    "cover": "assets/posts/lure-steez-ct-sv-white-001604/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-steez-ct-sv-white-001604/01.webp",
-      "assets/posts/lure-steez-ct-sv-white-001604/02.webp",
-      "assets/posts/lure-steez-ct-sv-white-001604/03.webp",
-      "assets/posts/lure-steez-ct-sv-white-001604/04.webp",
-      "assets/posts/lure-steez-ct-sv-white-001604/05.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Steez CT SV",
-      "White",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "SS Air · Orange Custom",
-    "category": "lure",
-    "code": "L84",
-    "cover": "assets/posts/lure-ss-air-orange-custom-001606/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-ss-air-orange-custom-001606/01.webp",
-      "assets/posts/lure-ss-air-orange-custom-001606/02.webp",
-      "assets/posts/lure-ss-air-orange-custom-001606/03.webp",
-      "assets/posts/lure-ss-air-orange-custom-001606/04.webp",
-      "assets/posts/lure-ss-air-orange-custom-001606/05.webp",
-      "assets/posts/lure-ss-air-orange-custom-001606/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "SS Air",
-      "Orange",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "CQ BFS · Matte Metal",
-    "category": "lure",
-    "code": "L23",
-    "cover": "assets/posts/lure-cq-bfs-matte-metal-001609/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq-bfs-matte-metal-001609/01.webp",
-      "assets/posts/lure-cq-bfs-matte-metal-001609/02.webp",
-      "assets/posts/lure-cq-bfs-matte-metal-001609/03.webp",
-      "assets/posts/lure-cq-bfs-matte-metal-001609/04.webp",
-      "assets/posts/lure-cq-bfs-matte-metal-001609/05.webp",
-      "assets/posts/lure-cq-bfs-matte-metal-001609/06.webp",
-      "assets/posts/lure-cq-bfs-matte-metal-001609/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ BFS",
-      "Matte Metal",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "CQ BFS · Purple",
-    "category": "lure",
-    "code": "L67",
-    "cover": "assets/posts/lure-cq-bfs-purple-001612/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq-bfs-purple-001612/01.webp",
-      "assets/posts/lure-cq-bfs-purple-001612/02.webp",
-      "assets/posts/lure-cq-bfs-purple-001612/03.webp",
-      "assets/posts/lure-cq-bfs-purple-001612/04.webp",
-      "assets/posts/lure-cq-bfs-purple-001612/05.webp",
-      "assets/posts/lure-cq-bfs-purple-001612/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ BFS",
-      "Purple",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Custom Baitcasting Reel · Studio",
-    "category": "lure",
-    "code": "L09",
-    "cover": "assets/posts/lure-custom-baitcasting-reel-studio-161649/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-custom-baitcasting-reel-studio-161649/01.webp",
-      "assets/posts/lure-custom-baitcasting-reel-studio-161649/02.webp",
-      "assets/posts/lure-custom-baitcasting-reel-studio-161649/03.webp",
-      "assets/posts/lure-custom-baitcasting-reel-studio-161649/04.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Custom Paint",
-      "Studio",
-      "Detail"
-    ]
-  },
-  {
-    "title": "CQ300MD · Tiffany Blue",
-    "category": "lure",
-    "code": "L41",
-    "cover": "assets/posts/lure-cq300md-tiffany-blue-161656/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq300md-tiffany-blue-161656/01.webp",
-      "assets/posts/lure-cq300md-tiffany-blue-161656/02.webp",
-      "assets/posts/lure-cq300md-tiffany-blue-161656/03.webp",
-      "assets/posts/lure-cq300md-tiffany-blue-161656/04.webp",
-      "assets/posts/lure-cq300md-tiffany-blue-161656/05.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ300MD",
-      "Tiffany Blue",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "CQ100HG · Buzz Lightyear",
-    "category": "lure",
-    "code": "L76",
-    "cover": "assets/posts/lure-cq100hg-buzz-lightyear-161712/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq100hg-buzz-lightyear-161712/01.webp",
-      "assets/posts/lure-cq100hg-buzz-lightyear-161712/02.webp",
-      "assets/posts/lure-cq100hg-buzz-lightyear-161712/03.webp",
-      "assets/posts/lure-cq100hg-buzz-lightyear-161712/04.webp",
-      "assets/posts/lure-cq100hg-buzz-lightyear-161712/05.webp",
-      "assets/posts/lure-cq100hg-buzz-lightyear-161712/06.webp",
-      "assets/posts/lure-cq100hg-buzz-lightyear-161712/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ100HG",
-      "Buzz Lightyear",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "23 CQ BFS HG · Buzz Lightyear",
-    "category": "lure",
-    "code": "L31",
-    "cover": "assets/posts/lure-23-cq-bfs-hg-buzz-lightyear-161726/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-23-cq-bfs-hg-buzz-lightyear-161726/01.webp",
-      "assets/posts/lure-23-cq-bfs-hg-buzz-lightyear-161726/02.webp",
-      "assets/posts/lure-23-cq-bfs-hg-buzz-lightyear-161726/03.webp",
-      "assets/posts/lure-23-cq-bfs-hg-buzz-lightyear-161726/04.webp",
-      "assets/posts/lure-23-cq-bfs-hg-buzz-lightyear-161726/05.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "23 CQ BFS HG",
-      "Buzz Lightyear",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "CQ BFS XG · Black-White",
-    "category": "lure",
-    "code": "L95",
-    "cover": "assets/posts/lure-cq-bfs-xg-black-white-161755/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq-bfs-xg-black-white-161755/01.webp",
-      "assets/posts/lure-cq-bfs-xg-black-white-161755/02.webp",
-      "assets/posts/lure-cq-bfs-xg-black-white-161755/03.webp",
-      "assets/posts/lure-cq-bfs-xg-black-white-161755/04.webp",
-      "assets/posts/lure-cq-bfs-xg-black-white-161755/05.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ BFS XG",
-      "Black White",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "CQ 401XG LH · Buzz Lightyear",
-    "category": "lure",
-    "code": "L54",
-    "cover": "assets/posts/lure-cq-401xg-lh-buzz-lightyear-161813/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq-401xg-lh-buzz-lightyear-161813/01.webp",
-      "assets/posts/lure-cq-401xg-lh-buzz-lightyear-161813/02.webp",
-      "assets/posts/lure-cq-401xg-lh-buzz-lightyear-161813/03.webp",
-      "assets/posts/lure-cq-401xg-lh-buzz-lightyear-161813/04.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ 401XG LH",
-      "Buzz Lightyear",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Antares DC MD · Custom",
-    "category": "lure",
-    "code": "L18",
-    "cover": "assets/posts/lure-antares-dc-md-custom-161821/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-antares-dc-md-custom-161821/01.webp",
-      "assets/posts/lure-antares-dc-md-custom-161821/02.webp",
-      "assets/posts/lure-antares-dc-md-custom-161821/03.webp",
-      "assets/posts/lure-antares-dc-md-custom-161821/04.webp",
-      "assets/posts/lure-antares-dc-md-custom-161821/05.webp",
-      "assets/posts/lure-antares-dc-md-custom-161821/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Antares DC MD",
-      "Custom Paint",
-      "Detail"
-    ]
-  },
-  {
-    "title": "Ocea CT 300 HG · Custom",
-    "category": "lure",
-    "code": "L62",
-    "cover": "assets/posts/lure-ocea-ct-300-hg-custom-161827/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-ocea-ct-300-hg-custom-161827/01.webp",
-      "assets/posts/lure-ocea-ct-300-hg-custom-161827/02.webp",
-      "assets/posts/lure-ocea-ct-300-hg-custom-161827/03.webp",
-      "assets/posts/lure-ocea-ct-300-hg-custom-161827/04.webp",
-      "assets/posts/lure-ocea-ct-300-hg-custom-161827/05.webp",
-      "assets/posts/lure-ocea-ct-300-hg-custom-161827/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Ocea CT 300 HG",
-      "Custom Paint",
-      "Detail"
-    ]
-  },
-  {
-    "title": "CQ BFS XG · Pink",
-    "category": "lure",
-    "code": "L87",
-    "cover": "assets/posts/lure-cq-bfs-xg-pink-161833/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq-bfs-xg-pink-161833/01.webp",
-      "assets/posts/lure-cq-bfs-xg-pink-161833/02.webp",
-      "assets/posts/lure-cq-bfs-xg-pink-161833/03.webp",
-      "assets/posts/lure-cq-bfs-xg-pink-161833/04.webp",
-      "assets/posts/lure-cq-bfs-xg-pink-161833/05.webp",
-      "assets/posts/lure-cq-bfs-xg-pink-161833/06.webp",
-      "assets/posts/lure-cq-bfs-xg-pink-161833/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ BFS XG",
-      "Pink",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "CQ200HG / CQ30HG · Starry Splash",
-    "category": "lure",
-    "code": "L26",
-    "cover": "assets/posts/lure-cq200hg-cq30hg-starry-splash-161846/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq200hg-cq30hg-starry-splash-161846/01.webp",
-      "assets/posts/lure-cq200hg-cq30hg-starry-splash-161846/02.webp",
-      "assets/posts/lure-cq200hg-cq30hg-starry-splash-161846/03.webp",
-      "assets/posts/lure-cq200hg-cq30hg-starry-splash-161846/04.webp",
-      "assets/posts/lure-cq200hg-cq30hg-starry-splash-161846/05.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ200HG",
-      "Starry Splash",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "CQ101 · Orange-Purple",
-    "category": "lure",
-    "code": "L70",
-    "cover": "assets/posts/lure-cq101-orange-purple-161851/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq101-orange-purple-161851/01.webp",
-      "assets/posts/lure-cq101-orange-purple-161851/02.webp",
-      "assets/posts/lure-cq101-orange-purple-161851/03.webp",
-      "assets/posts/lure-cq101-orange-purple-161851/04.webp",
-      "assets/posts/lure-cq101-orange-purple-161851/05.webp",
-      "assets/posts/lure-cq101-orange-purple-161851/06.webp",
-      "assets/posts/lure-cq101-orange-purple-161851/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ101",
-      "Orange Purple",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Aldebaran BFS · Desert Camo",
-    "category": "lure",
-    "code": "L03",
-    "cover": "assets/posts/lure-aldebaran-bfs-desert-camo-161911/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-aldebaran-bfs-desert-camo-161911/01.webp",
-      "assets/posts/lure-aldebaran-bfs-desert-camo-161911/02.webp",
-      "assets/posts/lure-aldebaran-bfs-desert-camo-161911/03.webp",
-      "assets/posts/lure-aldebaran-bfs-desert-camo-161911/04.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Aldebaran BFS",
-      "Desert Camo",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "CQ101HG · Desert Color",
-    "category": "lure",
-    "code": "L49",
-    "cover": "assets/posts/lure-cq101hg-desert-color-161917/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq101hg-desert-color-161917/01.webp",
-      "assets/posts/lure-cq101hg-desert-color-161917/02.webp",
-      "assets/posts/lure-cq101hg-desert-color-161917/03.webp",
-      "assets/posts/lure-cq101hg-desert-color-161917/04.webp",
-      "assets/posts/lure-cq101hg-desert-color-161917/05.webp",
-      "assets/posts/lure-cq101hg-desert-color-161917/06.webp",
-      "assets/posts/lure-cq101hg-desert-color-161917/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ101HG",
-      "Desert",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Steez SV TW LTD · Desert Camo",
-    "category": "lure",
-    "code": "L78",
-    "cover": "assets/posts/lure-steez-sv-tw-ltd-desert-camo-161930/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-steez-sv-tw-ltd-desert-camo-161930/01.webp",
-      "assets/posts/lure-steez-sv-tw-ltd-desert-camo-161930/02.webp",
-      "assets/posts/lure-steez-sv-tw-ltd-desert-camo-161930/03.webp",
-      "assets/posts/lure-steez-sv-tw-ltd-desert-camo-161930/04.webp",
-      "assets/posts/lure-steez-sv-tw-ltd-desert-camo-161930/05.webp",
-      "assets/posts/lure-steez-sv-tw-ltd-desert-camo-161930/06.webp",
-      "assets/posts/lure-steez-sv-tw-ltd-desert-camo-161930/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Steez SV TW LTD",
-      "Desert Camo",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Steez A II · Jade White",
-    "category": "lure",
-    "code": "L35",
-    "cover": "assets/posts/lure-steez-a-ii-jade-white-161938/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-steez-a-ii-jade-white-161938/01.webp",
-      "assets/posts/lure-steez-a-ii-jade-white-161938/02.webp",
-      "assets/posts/lure-steez-a-ii-jade-white-161938/03.webp",
-      "assets/posts/lure-steez-a-ii-jade-white-161938/04.webp",
-      "assets/posts/lure-steez-a-ii-jade-white-161938/05.webp",
-      "assets/posts/lure-steez-a-ii-jade-white-161938/06.webp",
-      "assets/posts/lure-steez-a-ii-jade-white-161938/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Steez A II",
-      "Jade White",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "CQ 300 · Black-Red",
-    "category": "lure",
-    "code": "L92",
-    "cover": "assets/posts/lure-cq-300-black-red-161946/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-cq-300-black-red-161946/01.webp",
-      "assets/posts/lure-cq-300-black-red-161946/02.webp",
-      "assets/posts/lure-cq-300-black-red-161946/03.webp",
-      "assets/posts/lure-cq-300-black-red-161946/04.webp",
-      "assets/posts/lure-cq-300-black-red-161946/05.webp",
-      "assets/posts/lure-cq-300-black-red-161946/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "CQ 300",
-      "Black Red",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Exsence DC · Purple-Gold Paisley",
-    "category": "lure",
-    "code": "L60",
-    "cover": "assets/posts/lure-exsence-dc-purple-gold-paisley-161956/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-exsence-dc-purple-gold-paisley-161956/01.webp",
-      "assets/posts/lure-exsence-dc-purple-gold-paisley-161956/02.webp",
-      "assets/posts/lure-exsence-dc-purple-gold-paisley-161956/03.webp",
-      "assets/posts/lure-exsence-dc-purple-gold-paisley-161956/04.webp",
-      "assets/posts/lure-exsence-dc-purple-gold-paisley-161956/05.webp",
-      "assets/posts/lure-exsence-dc-purple-gold-paisley-161956/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Exsence DC",
-      "Purple Gold",
-      "Paisley"
-    ]
-  },
-  {
-    "title": "Steez A II MC · Pink Camo",
-    "category": "lure",
-    "code": "L14",
-    "cover": "assets/posts/lure-steez-a-ii-mc-pink-camo-162006/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-steez-a-ii-mc-pink-camo-162006/01.webp",
-      "assets/posts/lure-steez-a-ii-mc-pink-camo-162006/02.webp",
-      "assets/posts/lure-steez-a-ii-mc-pink-camo-162006/03.webp",
-      "assets/posts/lure-steez-a-ii-mc-pink-camo-162006/04.webp",
-      "assets/posts/lure-steez-a-ii-mc-pink-camo-162006/05.webp",
-      "assets/posts/lure-steez-a-ii-mc-pink-camo-162006/06.webp",
-      "assets/posts/lure-steez-a-ii-mc-pink-camo-162006/07.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Steez A II MC",
-      "Pink Camo",
-      "Custom Paint"
-    ]
-  },
-  {
-    "title": "Aldebaran BFS · Starry Splash",
-    "category": "lure",
-    "code": "L81",
-    "cover": "assets/posts/lure-aldebaran-bfs-starry-splash-162026/01.webp",
-    "gear_url": "",
-    "images": [
-      "assets/posts/lure-aldebaran-bfs-starry-splash-162026/01.webp",
-      "assets/posts/lure-aldebaran-bfs-starry-splash-162026/02.webp",
-      "assets/posts/lure-aldebaran-bfs-starry-splash-162026/03.webp",
-      "assets/posts/lure-aldebaran-bfs-starry-splash-162026/04.webp",
-      "assets/posts/lure-aldebaran-bfs-starry-splash-162026/05.webp",
-      "assets/posts/lure-aldebaran-bfs-starry-splash-162026/06.webp"
-    ],
-    "tags": [
-      "Baitcasting Reel",
-      "Aldebaran BFS",
-      "Starry Splash",
-      "Custom Paint"
-    ]
-  }
-]
+    {
+      "title": "Geometric Pattern Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452560104/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452560104/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Mustard",
+        "27cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Geometric Pattern Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452560104/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452560104/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Blue",
+        "27cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Geometric Pattern Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452560104/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452560104/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Black",
+        "27cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Geometric Pattern Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452550105/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452550105/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Mustard",
+        "24cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Geometric Pattern Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452550105/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452550105/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Blue",
+        "24cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Geometric Pattern Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452550105/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452550105/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Black",
+        "24cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Moon Sun Motif Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452540106/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452540106/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Natural",
+        "27cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Moon Sun Motif Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452540106/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452540106/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Beige",
+        "27cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Moon Sun Motif Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452540106/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452540106/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Purple",
+        "27cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Moon Sun Motif Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452530107/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452530107/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Purple",
+        "24cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Moon Sun Motif Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452530107/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452530107/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Natural",
+        "24cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Moon Sun Motif Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452530107/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452530107/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Beige",
+        "24cm",
+        "Women"
+      ],
+      "price": "$12.00"
+    },
+    {
+      "title": "Tie Dye Pattern Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452520108/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452520108/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Blue",
+        "27cm",
+        "Women"
+      ],
+      "price": "$15.00"
+    },
+    {
+      "title": "Tie Dye Pattern Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452520108/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452520108/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Red",
+        "27cm",
+        "Women"
+      ],
+      "price": "$15.00"
+    },
+    {
+      "title": "Tie Dye Pattern Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452520108/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452520108/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Green",
+        "27cm",
+        "Women"
+      ],
+      "price": "$15.00"
+    },
+    {
+      "title": "Tie Dye Pattern Mid Calf Socks - 27cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452520108/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452520108/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Orange",
+        "27cm",
+        "Women"
+      ],
+      "price": "$15.00"
+    },
+    {
+      "title": "Tie Dye Pattern Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452510109/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452510109/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Green",
+        "24cm",
+        "Women"
+      ],
+      "price": "$15.00"
+    },
+    {
+      "title": "Tie Dye Pattern Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452510109/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452510109/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Red",
+        "24cm",
+        "Women"
+      ],
+      "price": "$15.00"
+    },
+    {
+      "title": "Tie Dye Pattern Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452510109/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452510109/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Blue",
+        "24cm",
+        "Women"
+      ],
+      "price": "$15.00"
+    },
+    {
+      "title": "Tie Dye Pattern Mid Calf Socks - 24cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528452510109/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528452510109/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Mid Calf",
+        "Orange",
+        "24cm",
+        "Women"
+      ],
+      "price": "$15.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386350109/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386350109/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Purple",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386350109/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386350109/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Black",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386350109/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386350109/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Blue",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386350109/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386350109/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Green",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386350109/05.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386350109/05.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Mustard",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386350109/06.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386350109/06.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Beige",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386340100/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386340100/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Purple",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386340100/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386340100/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Blue",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386340100/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386340100/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Black",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386340100/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386340100/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Beige",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386340100/05.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386340100/05.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Green",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Desert Gradient Footie Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528386340100/06.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528386340100/06.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Footie",
+        "Mustard",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385590100/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385590100/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Beer",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385590100/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385590100/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Coconut Juice",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385590100/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385590100/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Mangosteen",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385590100/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385590100/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Mango Rice",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385590100/05.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385590100/05.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Gapao",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385590100/06.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385590100/06.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Durian",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385590100/07.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385590100/07.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Tom Yum Goong",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385580101/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385580101/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Green Curry",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385580101/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385580101/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Coconut Juice",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385580101/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385580101/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Beer",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385580101/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385580101/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Mango Rice",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385580101/05.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385580101/05.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Durian",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385580101/06.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385580101/06.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Gapao",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Thai Food Graphic Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528385580101/07.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528385580101/07.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Tom Yum Goong",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$10.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582610107/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582610107/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Yellow",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582610107/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582610107/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Green",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582610107/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582610107/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Light Blue",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582610107/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582610107/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Purple",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582610107/05.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582610107/05.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Indigo",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582600108/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582600108/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Red",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582600108/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582600108/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Purple",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582600108/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582600108/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Orange",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582600108/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582600108/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Light Blue",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582600108/05.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582600108/05.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Indigo",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582600108/06.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582600108/06.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Green",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Chakra Pattern Short Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2518582600108/07.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2518582600108/07.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Short",
+        "Yellow",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "FEEL GOOD SOCKS 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528236520102/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528236520102/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Green",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$21.00"
+    },
+    {
+      "title": "FEEL GOOD SOCKS 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528236520102/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528236520102/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Mustard",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$21.00"
+    },
+    {
+      "title": "FEEL GOOD SOCKS 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528236520102/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528236520102/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "White",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$21.00"
+    },
+    {
+      "title": "FEEL GOOD SOCKS 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528236510103/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528236510103/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Brown",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$21.00"
+    },
+    {
+      "title": "FEEL GOOD SOCKS 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528236510103/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528236510103/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Mustard",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$21.00"
+    },
+    {
+      "title": "FEEL GOOD SOCKS 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528236510103/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528236510103/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Purple",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$21.00"
+    },
+    {
+      "title": "FEEL GOOD SOCKS 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2528236510103/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2528236510103/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Green",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$21.00"
+    },
+    {
+      "title": "Geometric Pattern Ankle Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2526998020106/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2526998020106/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Ankle",
+        "Blue",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Geometric Pattern Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2526998000108/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2526998000108/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Khaki",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$9.00"
+    },
+    {
+      "title": "Geometric Pattern Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2526998000108/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2526998000108/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Black",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$9.00"
+    },
+    {
+      "title": "Geometric Pattern Socks 25-28cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2526998000108/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2526998000108/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Blue",
+        "25-28cm",
+        "Women"
+      ],
+      "price": "$9.00"
+    },
+    {
+      "title": "Geometric Pattern Ankle Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2526998010107/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2526998010107/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Ankle",
+        "Khaki",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$8.00"
+    },
+    {
+      "title": "Geometric Pattern Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2526997990103/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2526997990103/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Khaki",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$9.00"
+    },
+    {
+      "title": "Geometric Pattern Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2526997990103/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2526997990103/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Blue",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$9.00"
+    },
+    {
+      "title": "Geometric Pattern Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2526997990103/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2526997990103/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Beige",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$9.00"
+    },
+    {
+      "title": "World Pop Ankle Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2599475190104/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2599475190104/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Ankle",
+        "Sun",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "World Pop Ankle Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2599475190104/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2599475190104/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Ankle",
+        "Elephant",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "World Pop Ankle Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2599475190104/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2599475190104/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Ankle",
+        "Cat",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "World Pop Ankle Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2599475190104/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2599475190104/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Ankle",
+        "Caravella",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "World Pop Ankle Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2599475190104/05.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2599475190104/05.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Ankle",
+        "Alpaca",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Pop Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2598977440106/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2598977440106/01.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Moon Sun",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Pop Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2598977440106/02.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2598977440106/02.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Peacock Owl",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Pop Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2598977440106/03.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2598977440106/03.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "People",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Pop Socks 23-25cm",
+      "category": "style",
+      "cover": "assets/posts/style-amina-2598977440106/04.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-amina-2598977440106/04.webp"
+      ],
+      "tags": [
+        "AMINA",
+        "Socks",
+        "Owl",
+        "23-25cm",
+        "Women"
+      ],
+      "price": "$7.00"
+    },
+    {
+      "title": "Black Maid Dress with White Tights",
+      "category": "style",
+      "code": "S71",
+      "cover": "assets/posts/playful-maid/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/playful-maid/01.webp",
+        "assets/posts/playful-maid/02.webp",
+        "assets/posts/playful-maid/03.webp",
+        "assets/posts/playful-maid/04.webp"
+      ],
+      "tags": [
+        "Maid Dress",
+        "White Tights",
+        "Costume",
+        "Studio"
+      ]
+    },
+    {
+      "title": "White Lace Romper Outdoor Portrait",
+      "category": "style",
+      "code": "S55",
+      "cover": "assets/posts/field-portrait/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/field-portrait/01.webp",
+        "assets/posts/field-portrait/02.webp",
+        "assets/posts/field-portrait/03.webp",
+        "assets/posts/field-portrait/04.webp"
+      ],
+      "tags": [
+        "White Lace",
+        "Romper",
+        "White Tights",
+        "Outdoor"
+      ]
+    },
+    {
+      "title": "Red Lipstick · Warm Tone Swatch",
+      "category": "style",
+      "code": "S34",
+      "cover": "assets/posts/style-red-lipstick-warm-tone-swatch-171351/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-red-lipstick-warm-tone-swatch-171351/01.webp",
+        "assets/posts/style-red-lipstick-warm-tone-swatch-171351/02.webp"
+      ],
+      "tags": [
+        "Lipstick",
+        "Red",
+        "Warm Tone",
+        "Beauty"
+      ]
+    },
+    {
+      "title": "Nude Pink Lipstick · Swatch",
+      "category": "style",
+      "code": "S86",
+      "cover": "assets/posts/style-nude-pink-lipstick-swatch-171356/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-nude-pink-lipstick-swatch-171356/01.webp",
+        "assets/posts/style-nude-pink-lipstick-swatch-171356/02.webp"
+      ],
+      "tags": [
+        "Lipstick",
+        "Nude Pink",
+        "Swatch",
+        "Beauty"
+      ]
+    },
+    {
+      "title": "Glossy Berry Lipstick · Close-Up",
+      "category": "style",
+      "code": "S12",
+      "cover": "assets/posts/style-glossy-berry-lipstick-close-up-171403/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-glossy-berry-lipstick-close-up-171403/01.webp",
+        "assets/posts/style-glossy-berry-lipstick-close-up-171403/02.webp"
+      ],
+      "tags": [
+        "Lipstick",
+        "Berry",
+        "Glossy",
+        "Beauty"
+      ]
+    },
+    {
+      "title": "Square-Buckle Flats · Taupe Gray",
+      "category": "style",
+      "code": "S67",
+      "cover": "assets/posts/style-square-buckle-flats-taupe-gray-171628/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-square-buckle-flats-taupe-gray-171628/01.webp",
+        "assets/posts/style-square-buckle-flats-taupe-gray-171628/02.webp",
+        "assets/posts/style-square-buckle-flats-taupe-gray-171628/03.webp",
+        "assets/posts/style-square-buckle-flats-taupe-gray-171628/04.webp",
+        "assets/posts/style-square-buckle-flats-taupe-gray-171628/05.webp",
+        "assets/posts/style-square-buckle-flats-taupe-gray-171628/06.webp"
+      ],
+      "tags": [
+        "Flat Shoe",
+        "Square Buckle",
+        "Taupe Gray",
+        "Commute"
+      ]
+    },
+    {
+      "title": "Red Pointed Heels · Commute",
+      "category": "style",
+      "code": "S25",
+      "cover": "assets/posts/style-red-pointed-heels-commute-171644/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-red-pointed-heels-commute-171644/01.webp",
+        "assets/posts/style-red-pointed-heels-commute-171644/02.webp",
+        "assets/posts/style-red-pointed-heels-commute-171644/03.webp",
+        "assets/posts/style-red-pointed-heels-commute-171644/04.webp",
+        "assets/posts/style-red-pointed-heels-commute-171644/05.webp",
+        "assets/posts/style-red-pointed-heels-commute-171644/06.webp"
+      ],
+      "tags": [
+        "High Heels",
+        "Red",
+        "Pointed Toe",
+        "Commute"
+      ]
+    },
+    {
+      "title": "Velvet Green Flats · Crystal Detail",
+      "category": "style",
+      "code": "S91",
+      "cover": "assets/posts/style-velvet-green-flats-crystal-detail-171655/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-velvet-green-flats-crystal-detail-171655/01.webp",
+        "assets/posts/style-velvet-green-flats-crystal-detail-171655/02.webp",
+        "assets/posts/style-velvet-green-flats-crystal-detail-171655/03.webp",
+        "assets/posts/style-velvet-green-flats-crystal-detail-171655/04.webp",
+        "assets/posts/style-velvet-green-flats-crystal-detail-171655/05.webp",
+        "assets/posts/style-velvet-green-flats-crystal-detail-171655/06.webp"
+      ],
+      "tags": [
+        "Flat Shoe",
+        "Velvet Green",
+        "Crystal",
+        "Pointed Toe"
+      ]
+    },
+    {
+      "title": "Winter Loafers · Everyday Pair",
+      "category": "style",
+      "code": "S48",
+      "cover": "assets/posts/style-winter-loafers-everyday-pair-171703/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-winter-loafers-everyday-pair-171703/01.webp",
+        "assets/posts/style-winter-loafers-everyday-pair-171703/02.webp",
+        "assets/posts/style-winter-loafers-everyday-pair-171703/03.webp",
+        "assets/posts/style-winter-loafers-everyday-pair-171703/04.webp",
+        "assets/posts/style-winter-loafers-everyday-pair-171703/05.webp",
+        "assets/posts/style-winter-loafers-everyday-pair-171703/06.webp"
+      ],
+      "tags": [
+        "Loafers",
+        "Winter",
+        "Suede",
+        "Everyday"
+      ]
+    },
+    {
+      "title": "Black Pointed Heels · CK",
+      "category": "style",
+      "code": "S06",
+      "cover": "assets/posts/style-black-pointed-heels-ck-171716/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-black-pointed-heels-ck-171716/01.webp",
+        "assets/posts/style-black-pointed-heels-ck-171716/02.webp",
+        "assets/posts/style-black-pointed-heels-ck-171716/03.webp",
+        "assets/posts/style-black-pointed-heels-ck-171716/04.webp",
+        "assets/posts/style-black-pointed-heels-ck-171716/05.webp",
+        "assets/posts/style-black-pointed-heels-ck-171716/06.webp",
+        "assets/posts/style-black-pointed-heels-ck-171716/07.webp"
+      ],
+      "tags": [
+        "High Heels",
+        "Black",
+        "Pointed Toe",
+        "CK"
+      ]
+    },
+    {
+      "title": "Black Slingback Heels · CK",
+      "category": "style",
+      "code": "S73",
+      "cover": "assets/posts/style-black-slingback-heels-ck-171722/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-black-slingback-heels-ck-171722/01.webp",
+        "assets/posts/style-black-slingback-heels-ck-171722/02.webp",
+        "assets/posts/style-black-slingback-heels-ck-171722/03.webp",
+        "assets/posts/style-black-slingback-heels-ck-171722/04.webp",
+        "assets/posts/style-black-slingback-heels-ck-171722/05.webp",
+        "assets/posts/style-black-slingback-heels-ck-171722/06.webp"
+      ],
+      "tags": [
+        "Slingback",
+        "Black",
+        "Pointed Toe",
+        "CK"
+      ]
+    },
+    {
+      "title": "Heels & Outdoor Shoes · Collection",
+      "category": "style",
+      "code": "S19",
+      "cover": "assets/posts/style-heels-and-outdoor-shoes-collection-171732/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/01.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/02.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/03.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/04.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/05.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/06.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/07.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/08.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/09.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/10.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/11.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/12.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/13.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/14.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/15.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/16.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/17.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/18.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/19.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/20.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/21.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/22.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/23.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/24.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/25.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/26.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/27.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/28.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/29.webp",
+        "assets/posts/style-heels-and-outdoor-shoes-collection-171732/30.webp"
+      ],
+      "tags": [
+        "Shoe Collection",
+        "High Heels",
+        "Outdoor Shoes",
+        "Lookbook"
+      ]
+    },
+    {
+      "title": "Khaki Green Pointed Heels",
+      "category": "style",
+      "code": "S58",
+      "cover": "assets/posts/style-khaki-green-pointed-heels-171745/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-khaki-green-pointed-heels-171745/01.webp",
+        "assets/posts/style-khaki-green-pointed-heels-171745/02.webp",
+        "assets/posts/style-khaki-green-pointed-heels-171745/03.webp",
+        "assets/posts/style-khaki-green-pointed-heels-171745/04.webp",
+        "assets/posts/style-khaki-green-pointed-heels-171745/05.webp"
+      ],
+      "tags": [
+        "High Heels",
+        "Khaki Green",
+        "Pointed Toe",
+        "Minimal"
+      ]
+    },
+    {
+      "title": "Burgundy Buckle Flats",
+      "category": "style",
+      "code": "S82",
+      "cover": "assets/posts/style-burgundy-buckle-flats-171759/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-burgundy-buckle-flats-171759/01.webp",
+        "assets/posts/style-burgundy-buckle-flats-171759/02.webp",
+        "assets/posts/style-burgundy-buckle-flats-171759/03.webp",
+        "assets/posts/style-burgundy-buckle-flats-171759/04.webp",
+        "assets/posts/style-burgundy-buckle-flats-171759/05.webp"
+      ],
+      "tags": [
+        "Flat Shoe",
+        "Burgundy",
+        "Buckle",
+        "Everyday"
+      ]
+    },
+    {
+      "title": "Magenta Satin Heels · MissSilver",
+      "category": "style",
+      "code": "S31",
+      "cover": "assets/posts/style-magenta-satin-heels-misssilver-171807/01.webp",
+      "gear_url": "",
+      "images": [
+        "assets/posts/style-magenta-satin-heels-misssilver-171807/01.webp",
+        "assets/posts/style-magenta-satin-heels-misssilver-171807/02.webp",
+        "assets/posts/style-magenta-satin-heels-misssilver-171807/03.webp",
+        "assets/posts/style-magenta-satin-heels-misssilver-171807/04.webp",
+        "assets/posts/style-magenta-satin-heels-misssilver-171807/05.webp",
+        "assets/posts/style-magenta-satin-heels-misssilver-171807/06.webp"
+      ],
+      "tags": [
+        "MissSilver",
+        "High Heels",
+        "Magenta",
+        "Evening"
+      ]
+    }
+  ]
   </script>
 
   <script>
@@ -2808,33 +3128,17 @@
       const ADMIN_STORAGE_KEY = "gentbook_admin_token";
 
       const CATEGORY_LABELS = {
-        watches: "Watches",
-        auto: "Auto",
-        style: "Style",
-        lure: "Lure"
+        style: "Style"
       };
 
       const CATEGORY_PREFIXES = {
-        watches: "W",
-        auto: "A",
-        style: "S",
-        lure: "L"
+        style: "S"
       };
 
       const CAMPAIGN_FILTERS = {
-        watches: "watches",
-        watch: "watches",
-        horology: "watches",
-        auto: "auto",
-        cars: "auto",
-        car: "auto",
         style: "style",
         lookbook: "style",
-        visual: "style",
-        lure: "lure",
-        fishing: "lure",
-        reel: "lure",
-        reels: "lure"
+        visual: "style"
       };
 
       const params = new URLSearchParams(window.location.search);
@@ -2873,10 +3177,7 @@
 
       function normalizeCategory(value) {
         const c = String(value || "").trim().toLowerCase();
-        if (c === "watch" || c === "watches") return "watches";
-        if (c === "car" || c === "cars" || c === "auto") return "auto";
         if (c === "style" || c === "lookbook" || c === "visual") return "style";
-        if (c === "lure" || c === "fishing" || c === "reel" || c === "reels") return "lure";
         return "";
       }
 
@@ -3036,13 +3337,14 @@
         const code = resolveCode(item, category);
         const entryTitle = rawTitle || code;
         const tags = normalizeTags(item);
+        const price = String(item.price == null ? "" : item.price).trim();
+        const priceMarkup = price ? '<p class="card__price">' + escapeHtml(price) + '</p>' : '';
         const altText = escapeHtml(code + (tags.length ? " — " + tags.join(", ") : ""));
         const tagsMarkup = tags.map(function (tag) {
           return '<span class="card__tag-item">' + escapeHtml(tag) + '</span>';
         }).join("");
         const gearLabel = category === "style" ? "View Look" : "Featured Item";
         const anchorId = anchorFor(item, index, code);
-        const price = String(item.price == null ? "" : item.price).trim();
         galleries[index] = { title: entryTitle, code: code, category: CATEGORY_LABELS[category] + " · " + code, images: galleryImages };
         mailEntries[index] = {
           code: code,
@@ -3078,6 +3380,7 @@
               '</div>' +
               '<div class="card__body">' +
                 '<div class="card__tags">' + tagsMarkup + '</div>' +
+                priceMarkup +
               '</div>' +
             '</button>' +
             '<div class="card__footer">' + mailButton + gear + '</div>' +

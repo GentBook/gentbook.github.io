@@ -1,8 +1,8 @@
 # GentBook
 
-**Watches, Auto & Visual Lookbook.**
+**Style Photo Sets & Visual Lookbook.**
 
-A single-file, dark editorial photo index that gathers photo sets from watches, auto, style and lure fishing collections into one responsive cover wall. No build step, no framework, no dependencies — open `index.html` and it works.
+A single-file, light editorial photo index that gathers style photo sets — outfits, footwear and beauty details — into one responsive cover wall. No build step, no framework, no dependencies — open `index.html` and it works.
 
 ## Files
 
@@ -23,30 +23,27 @@ Each card uses these fields:
 | Field | Required | Description |
 | --- | --- | --- |
 | `title` | optional | Internal title used for gallery caption and email context; not displayed on cards. Email inquiries still include the automatic item code when no title is set |
-| `category` | yes | `watches`, `auto`, `style`, or `lure` |
-| `code` | no | Non-sequential three-character ID, letter + two digits (e.g. `W37`); auto-generated when omitted |
-| `cover` | optional | Cover image URL, cropped uniformly to 4:5; defaults to the first image |
+| `category` | yes | `style` |
+| `code` | no | Non-sequential three-character ID, letter + two digits (e.g. `S42`); auto-generated when omitted |
+| `cover` | optional | Cover image URL, cropped uniformly to 1:1; defaults to the first image |
 | `tags` | yes | Array of 3-5 short labels shown with the auto-generated card number (in CSV, separate with `|`) |
 | `gear_url` | no | Affiliate or featured-item URL; leave empty to hide the button |
 | `images` | yes | Array of photo URLs; every card opens a full-screen gallery |
 | `price` | no | Optional listed price; if present, the email asks for details / purchase link; if empty, it asks for details / purchase price |
 | `email_subject` | no | Optional custom email subject; leave empty to generate it automatically |
 
-Add a new object to the array, save, and refresh the page. Each card gets a non-sequential three-character code — category letter plus two digits (for example `W37`, `A52`, `S42`) — and shows that code plus 3-5 tags; titles are not shown on cards. Set `code` explicitly in the data to control it, or omit it and a stable non-sequential code is generated automatically. The code is also included automatically in email inquiries, so a title is optional. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
+Add a new object to the array, save, and refresh the page. Each card gets a non-sequential three-character code — category letter plus two digits (for example `S42`) — and shows that code plus 3-5 tags; titles are not shown on cards. Set `code` explicitly in the data to control it, or omit it and a stable non-sequential code is generated automatically. The code is also included automatically in email inquiries, so a title is optional. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
 
 For photo sets, put the files under `assets/posts/<group>/` and add both `cover` and the full `images` array. In a CSV/Google Sheets row, separate multiple image URLs with `|` (pipe). Every card opens an in-page lightbox with previous/next navigation.
 
 The current included photo groups are:
 
-- Watches: `watchmaking-story/` (11), `veritas-enamel/` (9), `megatron-digital/` (3), `gumi-kollok/` (10), plus 9 new `watch-*` groups (69 photos: Patek Philippe, A. Lange & Sohne, Longines, Vacheron Constantin, Seiko and independent watches)
-- Auto: `forged-wheel-spotlight/` (5), `forged-wheel-showcase/` (5), `forged-wheel-details/` (5), `gloss-black-forged-wheels/` (17)
-- Style: `outdoor-spring/` (5), `autumn-commute/` (4), `playful-maid/` (4), `milk-white-ride/` (6), `field-portrait/` (4), plus 13 new `style-*` groups (89 photos: lipstick swatches, heels, flats and loafers)
-- Lure: 33 groups (193 photos) — `lure-*` folders, JACKSEEWORKS custom painted fishing reels
-- Lure: 33 groups (193 photos) — `lure-*` folders, JACKSEEWORKS custom painted fishing reels
+- Style: `outdoor-spring/` (5), `autumn-commute/` (4), `playful-maid/` (4), `milk-white-ride/` (6), `field-portrait/` (4), plus 13 `style-*` groups (89 photos: lipstick swatches, heels, flats and loafers)
+- Style (AMINA socks): 20 `style-amina-*` groups (82 photos of in-stock women's socks imported from Ametsuchi, each with listed price)
 
 ### Email inquiries and contact address
 
-Every card has an **Inquire** button. It opens a lightweight email panel and triggers `mailto:` with the item code (e.g. `W37` / `A52` / `S42`), optional title, category, page anchor link, and an inquiry message prefilled:
+Every card has an **Inquire** button. It opens a lightweight email panel and triggers `mailto:` with the item code (e.g. `S42`), optional title, category, page anchor link, and an inquiry message prefilled:
 
 - With a listed `price`: `Details / Purchase Link` — asking for details and the purchase link.
 - Without a price: `Details / Price` — asking for details and the purchase price.
@@ -90,14 +87,9 @@ The script fetches the CSV or JSON first and falls back to the inline data if th
 
 The page reads `utm_source` and `utm_campaign` from the URL and stores them as `data-utm-source` / `data-utm-campaign` on `<html>` for analytics.
 
-- `?utm_source=yt&utm_campaign=watches` → opens on **Watches**
-- `?utm_source=yt&utm_campaign=auto` → opens on **Auto**
 - `?utm_source=yt&utm_campaign=style` → opens on **Style**
-- `?utm_source=yt&utm_campaign=lure` → opens on **Lure**
-- `?utm_source=yt&utm_campaign=lure` → opens on **Lure**
-- Unknown or missing `utm_campaign` → **All**
 
-`watch`, `cars`, `lookbook`, `visual`, `fishing` and `reels` are also accepted as campaign aliases.
+`lookbook` and `visual` are also accepted as campaign aliases.
 
 ## Owner delete controls (Admin)
 
