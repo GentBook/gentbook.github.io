@@ -38,7 +38,7 @@ For photo sets, put the files under `assets/posts/<group>/` and add both `cover`
 
 The current included photo groups are:
 
-- Style: `outdoor-spring/` (5), `autumn-commute/` (4), `playful-maid/` (4), `milk-white-ride/` (6), `field-portrait/` (4), plus 13 `style-*` groups (89 photos: lipstick swatches, heels, flats and loafers)
+- Style: `playful-maid/` (4), `field-portrait/` (4), plus 3 lipstick `style-*` groups (lipstick swatches); unused folders: `outdoor-spring/`, `autumn-commute/`, `milk-white-ride/`
 - Style (AMINA socks): 20 `style-amina-*` groups (82 photos of in-stock women's socks imported from Ametsuchi, each with listed price)
 
 ### Order support and contact address
