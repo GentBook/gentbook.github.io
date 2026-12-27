@@ -56,11 +56,19 @@ Set the real inbox in the script at the bottom of `index.html`:
 const CONFIG = {
   contactEmail: "support@acebase.cc", // Contact inbox
   jsonUrl: "",
-  csvUrl: ""
+  csvUrl: "",
+  currency: "USD",
+  paypalClientId: "test" // Replace with your PayPal Live Client ID for real payments
 };
 ```
 
-There is no cart, payment gateway, or automatic delivery: all details, pricing, and photo-pack delivery are confirmed by email reply before settlement.
+### Shopping cart and PayPal checkout
+
+Cards with a `price` show an **Add to Cart** button. The cart is stored locally in `localStorage` (`gentbook_cart_v1`) and opens a right-side drawer with quantity controls, item removal and a live subtotal. Clicking **Cart** in the header reopens it at any time.
+
+Checkout uses PayPal Smart Buttons loaded from the official PayPal JS SDK. `CONFIG.paypalClientId` is currently set to `"test"` (PayPal's test/demo client ID) so the flow can be tried end to end; replace it with your **PayPal Live Client ID** (PayPal Developer → Live → App → Client ID) before accepting real payments. The currency is controlled by `CONFIG.currency` (`"USD"` by default).
+
+The PayPal button charges the cart subtotal (shipping and import duties are confirmed separately). Payment is captured client-side via `actions.order.capture()` — there is no backend server. After a successful payment the cart clears and the drawer shows the PayPal order ID, amount paid and payer name. Orders are not automatically fulfilled; keep the PayPal receipt and follow up by email if needed.
 
 ### Using Google Sheets (CSV) or external JSON
 

@@ -288,6 +288,51 @@
       color: #ffffff;
     }
 
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      margin: 0;
+      padding: 0 12px 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cart-trigger:hover {
+      border-color: var(--text);
+    }
+
+    .cart-trigger__count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #e4e4e7;
+      color: #71717a;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .cart-trigger.has-items .cart-trigger__count {
+      background: var(--text);
+      color: #ffffff;
+    }
+
     /* ---------- masthead ---------- */
 
     .masthead {
@@ -543,7 +588,8 @@
     }
 
     .card__mail,
-    .card__gear {
+    .card__gear,
+    .card__cart {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -575,14 +621,28 @@
     }
 
     .card__mail:hover,
-    .card__gear:hover {
+    .card__gear:hover,
+    .card__cart:hover {
       border-color: var(--text);
       background: var(--text);
       color: #ffffff;
     }
 
+    .card__cart {
+      border-color: var(--text);
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .card__cart:hover {
+      border-color: #3f3f46;
+      background: #3f3f46;
+      color: #ffffff;
+    }
+
     .card__mail:focus-visible,
     .card__gear:focus-visible,
+    .card__cart:focus-visible,
     .card__delete:focus-visible {
       outline: 2px solid var(--text);
       outline-offset: 2px;
@@ -1152,6 +1212,336 @@
       letter-spacing: 0;
     }
 
+    /* ---------- cart drawer + PayPal checkout ---------- */
+
+    .cart-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 105;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .cart-drawer[hidden] { display: none !important; }
+
+    .cart-drawer__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+    }
+
+    .cart-drawer__panel {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      width: min(420px, 100%);
+      height: 100%;
+      background: #ffffff;
+      border-left: 1px solid var(--line);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.18);
+      animation: cart-in 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    @keyframes cart-in {
+      from { transform: translateX(24px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .cart-drawer__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-drawer__eyebrow {
+      margin: 0 0 4px;
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .cart-drawer__title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .cart-drawer__close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #f4f4f5;
+      color: #52525b;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .cart-drawer__close:hover { background: var(--text); color: #ffffff; }
+
+    #cart-main {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .cart-drawer__body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .cart-empty {
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .cart-empty p { margin: 0 0 14px; }
+
+    .cart-continue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      margin: 0;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .cart-continue:hover { border-color: var(--text); background: var(--text); color: #ffffff; }
+
+    .cart-items {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f4f4f5;
+    }
+
+    .cart-item:last-child { padding-bottom: 0; border-bottom: 0; }
+
+    .cart-item__thumb {
+      width: 64px;
+      height: 64px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f1f1ef;
+      object-fit: cover;
+    }
+
+    .cart-item__info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .cart-item__top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cart-item__title {
+      margin: 0;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .cart-item__remove {
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10px;
+      line-height: 1.5;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+    .cart-item__remove:hover { color: #dc2626; }
+
+    .cart-item__meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 10.5px;
+      line-height: 1.4;
+    }
+
+    .cart-item__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .cart-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .cart-qty button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .cart-qty button:hover:not(:disabled) { background: #f4f4f5; }
+    .cart-qty button:disabled { opacity: 0.35; cursor: default; }
+
+    .cart-qty span {
+      min-width: 18px;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .cart-item__price {
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cart-drawer__foot {
+      padding: 14px 20px 20px;
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      color: var(--text-soft);
+      font-size: 13px;
+    }
+    .cart-row strong { color: var(--text); font-size: 17px; font-weight: 700; }
+
+    .cart-note {
+      margin: 0 0 12px;
+      color: var(--faint);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    #paypal-button-container { min-height: 44px; }
+
+    .cart-status {
+      min-height: 16px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+    .cart-status.is-error { color: #dc2626; }
+
+    .cart-success {
+      padding: 28px 20px 24px;
+      text-align: center;
+    }
+
+    .cart-success__eyebrow {
+      margin: 0;
+      color: var(--faint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .cart-success__title {
+      margin: 8px 0 0;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cart-success__text {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .cart-success__meta {
+      display: grid;
+      gap: 8px;
+      margin: 16px 0 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+      text-align: left;
+    }
+    .cart-success__meta div { display: flex; justify-content: space-between; gap: 12px; }
+    .cart-success__meta dt { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cart-success__meta dd { margin: 0; color: var(--text); font-size: 12px; font-weight: 600; text-align: right; word-break: break-word; }
+
+    .cart-success__note {
+      margin: 12px 0 16px;
+      color: var(--faint);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
     /* ---------- responsive ---------- */
 
     @media (max-width: 1360px) {
@@ -1170,6 +1560,7 @@
       }
       .brand { order: 1; font-size: 22px; }
       .topbar__tools { order: 2; margin-left: auto; }
+      .cart-trigger { height: 34px; padding: 0 10px 0 12px; font-size: 11px; }
       .tabs {
         order: 3;
         width: 100%;
@@ -1255,6 +1646,9 @@
           <input id="search-input" type="search" autocomplete="off" placeholder="Search code or tags" aria-label="Search by item code or tags">
         </form>
         <div class="topbar__tools">
+          <button type="button" class="cart-trigger" id="cart-toggle" aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded="false">
+            <span>Cart</span><span class="cart-trigger__count" id="cart-count">0</span>
+          </button>
           <button type="button" class="admin-trigger" id="admin-toggle" aria-haspopup="dialog" aria-controls="admin-modal">Admin</button>
         </div>
       </div>
@@ -1306,6 +1700,46 @@
     </div>
   </div>
 
+  <div class="cart-drawer" id="cart-drawer" hidden>
+    <div class="cart-drawer__backdrop" data-cart-close></div>
+    <aside class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-drawer__head">
+        <div>
+          <p class="cart-drawer__eyebrow">GentBook</p>
+          <h2 class="cart-drawer__title" id="cart-title">Your Cart</h2>
+        </div>
+        <button type="button" class="cart-drawer__close" data-cart-close aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cart-main">
+        <div class="cart-drawer__body">
+          <div class="cart-empty" id="cart-empty">
+            <p>Your cart is empty.</p>
+            <button type="button" class="cart-continue" data-cart-close>Continue shopping</button>
+          </div>
+          <div class="cart-items" id="cart-items" hidden></div>
+        </div>
+        <div class="cart-drawer__foot" id="cart-foot" hidden>
+          <div class="cart-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+          <p class="cart-note">Shipping and import duties are confirmed separately. Secure checkout via PayPal.</p>
+          <div id="paypal-button-container"></div>
+          <p class="cart-status" id="paypal-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="cart-success" id="cart-success" hidden aria-live="polite">
+        <p class="cart-success__eyebrow">Payment complete</p>
+        <h2 class="cart-success__title">Thank you!</h2>
+        <p class="cart-success__text">Your PayPal payment has been received. Keep your order number for reference.</p>
+        <dl class="cart-success__meta">
+          <div><dt>Order</dt><dd id="cart-success-id"></dd></div>
+          <div><dt>Paid</dt><dd id="cart-success-amount"></dd></div>
+          <div><dt>Payer</dt><dd id="cart-success-payer"></dd></div>
+        </dl>
+        <p class="cart-success__note">Shipping and duties will be confirmed by email at support@acebase.cc. Please keep your PayPal receipt.</p>
+        <button type="button" class="cart-continue" data-cart-close>Continue shopping</button>
+      </div>
+    </aside>
+  </div>
+
   <div class="mail-modal" id="mail-modal" role="dialog" aria-modal="true" aria-labelledby="mail-modal-title" hidden>
     <div class="mail-modal__panel">
       <button type="button" class="mail-modal__close" data-mail-close aria-label="Close email inquiry">&times;</button>
@@ -1343,7 +1777,7 @@
         <button type="button" class="mail-modal__secondary" data-mail-copy-all>Copy Email</button>
       </div>
       <p class="mail-modal__status" id="mail-status" role="status" aria-live="polite"></p>
-      <p class="mail-modal__note">Inquiries are confirmed by email before any settlement. No online checkout, payment gateway, or automatic delivery.</p>
+      <p class="mail-modal__note">Email inquiries are confirmed before any settlement. For listed-price items you can also add to cart and pay securely via PayPal.</p>
     </div>
   </div>
 
@@ -1371,7 +1805,7 @@
   <footer class="footer">
     <div class="footer__brand">GentBook</div>
     <p class="footer__line">Style Photo Sets &amp; Visual Lookbook. &nbsp;·&nbsp; &copy; 2026 GentBook</p>
-    <p class="footer__note">Photo sets only by default. For item details, pricing, full photo packs, or submissions, reach out via email.</p>
+    <p class="footer__note">Items with a listed price can be added to the cart and paid via PayPal. For other details, full photo packs, or submissions, reach out via email.</p>
   </footer>
     </div>
   </div>
@@ -3123,7 +3557,9 @@
         adminRepo: "GentBook/gentbook.github.io",
         adminBranch: "main",
         jsonUrl: "",
-        csvUrl: ""
+        csvUrl: "",
+        currency: "USD",
+        paypalClientId: "test" // Replace with your PayPal Live Client ID to accept real payments
       };
       const ADMIN_STORAGE_KEY = "gentbook_admin_token";
 
@@ -3156,6 +3592,7 @@
       const usedCodes = new Set();
       const galleries = {};
       const mailEntries = {};
+      const cartEntries = {};
       let lightboxState = null;
       let lastFocused = null;
 
@@ -3163,6 +3600,21 @@
         return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
           return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
         });
+      }
+
+      function priceToNumber(value) {
+        const raw = String(value == null ? "" : value).replace(/[^0-9.]/g, "");
+        const n = parseFloat(raw);
+        return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0;
+      }
+
+      function formatMoney(amount) {
+        const currency = (CONFIG && CONFIG.currency) || "USD";
+        try {
+          return new Intl.NumberFormat("en-US", { style: "currency", currency: currency }).format(amount);
+        } catch (err) {
+          return "$" + Number(amount || 0).toFixed(2);
+        }
       }
 
       function safeUrl(value) {
@@ -3338,6 +3790,7 @@
         const entryTitle = rawTitle || code;
         const tags = normalizeTags(item);
         const price = String(item.price == null ? "" : item.price).trim();
+        const priceValue = priceToNumber(price);
         const priceMarkup = price ? '<p class="card__price">' + escapeHtml(price) + '</p>' : '';
         const altText = escapeHtml(code + (tags.length ? " — " + tags.join(", ") : ""));
         const tagsMarkup = tags.map(function (tag) {
@@ -3354,6 +3807,16 @@
           price: price,
           emailSubject: String(item.email_subject || "").trim()
         };
+        if (priceValue > 0) {
+          cartEntries[index] = {
+            code: code,
+            title: rawTitle || code,
+            price: price,
+            amount: priceValue,
+            image: coverUrl,
+            meta: tags.slice(0, 3).join(" · ")
+          };
+        }
 
         const coverMedia = coverUrl
           ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + altText + '" loading="lazy" decoding="async" onload="this.classList.add(&#39;is-loaded&#39;);this.closest(&#39;.card__cover&#39;).classList.remove(&#39;is-fallback&#39;)" onerror="this.closest(&#39;.card__cover&#39;).classList.add(&#39;is-fallback&#39;)" />'
@@ -3364,6 +3827,10 @@
             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>' +
             '<span>Inquire</span>' +
           '</button>';
+
+        const cartButton = priceValue > 0
+          ? '<button type="button" class="card__cart" data-add-cart="' + index + '" aria-label="Add ' + escapeHtml(code) + ' to cart"><span>Add to Cart</span></button>'
+          : "";
 
         const gear = gearUrl
           ? '<a class="card__gear" href="' + escapeHtml(gearUrl) + '" target="_blank" rel="sponsored noopener noreferrer">' + gearLabel + ' <span aria-hidden="true">↗</span></a>'
@@ -3383,7 +3850,7 @@
                 priceMarkup +
               '</div>' +
             '</button>' +
-            '<div class="card__footer">' + mailButton + gear + '</div>' +
+            '<div class="card__footer">' + cartButton + mailButton + gear + '</div>' +
           '</article>'
         );
       }
@@ -3992,11 +4459,388 @@
         });
       }
 
+      /* ---------- cart + PayPal checkout ---------- */
+
+      const CART_STORAGE_KEY = "gentbook_cart_v1";
+      const cartDrawer = document.getElementById("cart-drawer");
+      const cartToggle = document.getElementById("cart-toggle");
+      const cartCountEl = document.getElementById("cart-count");
+      const cartItemsEl = document.getElementById("cart-items");
+      const cartEmptyEl = document.getElementById("cart-empty");
+      const cartMainEl = document.getElementById("cart-main");
+      const cartFootEl = document.getElementById("cart-foot");
+      const cartSubtotalEl = document.getElementById("cart-subtotal");
+      const cartSuccessEl = document.getElementById("cart-success");
+      const paypalContainer = document.getElementById("paypal-button-container");
+      const paypalStatusEl = document.getElementById("paypal-status");
+      let cart = [];
+      let paypalRendered = false;
+      let paypalLoading = null;
+      let cartLastFocused = null;
+
+      function readCart() {
+        try {
+          const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          return parsed.map(function (item) {
+            const amount = Number(item && item.amount);
+            const qty = Math.floor(Number(item && item.qty));
+            if (!item || !item.code || !(amount > 0) || !(qty > 0)) return null;
+            return {
+              code: String(item.code),
+              title: String(item.title || item.code),
+              price: String(item.price || formatMoney(amount)),
+              amount: amount,
+              image: String(item.image || ""),
+              meta: String(item.meta || ""),
+              qty: qty
+            };
+          }).filter(Boolean);
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveCart() {
+        try {
+          window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+        } catch (err) {}
+      }
+
+      function cartCount() {
+        return cart.reduce(function (sum, item) { return sum + item.qty; }, 0);
+      }
+
+      function cartTotal() {
+        return cart.reduce(function (sum, item) { return sum + item.amount * item.qty; }, 0);
+      }
+
+      function setPaypalStatus(message, isError) {
+        if (!paypalStatusEl) return;
+        paypalStatusEl.textContent = message || "";
+        paypalStatusEl.classList.toggle("is-error", !!isError);
+      }
+
+      function renderCartItems() {
+        if (!cartItemsEl) return;
+        cartItemsEl.innerHTML = "";
+        cart.forEach(function (item) {
+          const row = document.createElement("div");
+          row.className = "cart-item";
+
+          const thumb = document.createElement("img");
+          thumb.className = "cart-item__thumb";
+          thumb.src = item.image;
+          thumb.alt = "";
+
+          const info = document.createElement("div");
+          info.className = "cart-item__info";
+
+          const top = document.createElement("div");
+          top.className = "cart-item__top";
+
+          const title = document.createElement("p");
+          title.className = "cart-item__title";
+          title.textContent = item.title;
+
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "cart-item__remove";
+          remove.setAttribute("data-cart-action", "remove");
+          remove.setAttribute("data-code", item.code);
+          remove.textContent = "Remove";
+
+          top.appendChild(title);
+          top.appendChild(remove);
+
+          const meta = document.createElement("p");
+          meta.className = "cart-item__meta";
+          meta.textContent = (item.meta ? item.meta + " · " : "") + item.price + (item.qty > 1 ? " each" : "");
+
+          const bottom = document.createElement("div");
+          bottom.className = "cart-item__row";
+
+          const qtyWrap = document.createElement("div");
+          qtyWrap.className = "cart-qty";
+
+          const dec = document.createElement("button");
+          dec.type = "button";
+          dec.setAttribute("data-cart-action", "dec");
+          dec.setAttribute("data-code", item.code);
+          dec.setAttribute("aria-label", "Decrease quantity of " + item.title);
+          dec.textContent = "−";
+          dec.disabled = item.qty <= 1;
+
+          const qtyEl = document.createElement("span");
+          qtyEl.textContent = String(item.qty);
+
+          const inc = document.createElement("button");
+          inc.type = "button";
+          inc.setAttribute("data-cart-action", "inc");
+          inc.setAttribute("data-code", item.code);
+          inc.setAttribute("aria-label", "Increase quantity of " + item.title);
+          inc.textContent = "+";
+
+          qtyWrap.appendChild(dec);
+          qtyWrap.appendChild(qtyEl);
+          qtyWrap.appendChild(inc);
+
+          const lineTotal = document.createElement("span");
+          lineTotal.className = "cart-item__price";
+          lineTotal.textContent = formatMoney(item.amount * item.qty);
+
+          bottom.appendChild(qtyWrap);
+          bottom.appendChild(lineTotal);
+
+          info.appendChild(top);
+          info.appendChild(meta);
+          info.appendChild(bottom);
+          row.appendChild(thumb);
+          row.appendChild(info);
+          cartItemsEl.appendChild(row);
+        });
+      }
+
+      function updateCartUI() {
+        const count = cartCount();
+        const empty = cart.length === 0;
+        if (cartCountEl) cartCountEl.textContent = String(count);
+        if (cartToggle) cartToggle.classList.toggle("has-items", count > 0);
+        if (cartSubtotalEl) cartSubtotalEl.textContent = formatMoney(cartTotal());
+        if (cartEmptyEl) cartEmptyEl.hidden = !empty;
+        if (cartItemsEl) cartItemsEl.hidden = empty;
+        if (cartFootEl) cartFootEl.hidden = empty;
+        if (!empty) renderCartItems();
+        else if (cartItemsEl) cartItemsEl.innerHTML = "";
+      }
+
+      function addToCart(index) {
+        const entry = cartEntries[index];
+        if (!entry) return;
+        const existing = cart.find(function (item) { return item.code === entry.code; });
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            code: entry.code,
+            title: entry.title,
+            price: entry.price,
+            amount: entry.amount,
+            image: entry.image,
+            meta: entry.meta,
+            qty: 1
+          });
+        }
+        saveCart();
+        updateCartUI();
+        openCart();
+      }
+
+      function updateCartQty(code, action) {
+        const item = cart.find(function (entry) { return entry.code === code; });
+        if (!item) return;
+        if (action === "inc") item.qty += 1;
+        else if (action === "dec") {
+          if (item.qty > 1) item.qty -= 1;
+        } else if (action === "remove") {
+          cart = cart.filter(function (entry) { return entry.code !== code; });
+        }
+        saveCart();
+        updateCartUI();
+      }
+
+      function loadPayPalSdk() {
+        if (window.paypal && window.paypal.Buttons) return Promise.resolve(window.paypal);
+        if (paypalLoading) return paypalLoading;
+        paypalLoading = new Promise(function (resolve, reject) {
+          if (!CONFIG.paypalClientId) {
+            reject(new Error("PayPal is not configured yet."));
+            return;
+          }
+          const script = document.createElement("script");
+          script.src =
+            "https://www.paypal.com/sdk/js?client-id=" +
+            encodeURIComponent(CONFIG.paypalClientId) +
+            "&currency=" +
+            encodeURIComponent(CONFIG.currency || "USD") +
+            "&intent=capture&components=buttons";
+          script.async = true;
+          let settled = false;
+          const timer = window.setTimeout(function () {
+            if (settled) return;
+            settled = true;
+            paypalLoading = null;
+            reject(new Error("PayPal is taking too long to load. Check your connection and try again."));
+          }, 12000);
+          script.onload = function () {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timer);
+            if (window.paypal && window.paypal.Buttons) resolve(window.paypal);
+            else {
+              paypalLoading = null;
+              reject(new Error("PayPal loaded but buttons are unavailable."));
+            }
+          };
+          script.onerror = function () {
+            if (settled) return;
+            settled = true;
+            window.clearTimeout(timer);
+            paypalLoading = null;
+            reject(new Error("PayPal could not load. Check your connection and try again."));
+          };
+          document.head.appendChild(script);
+        });
+        return paypalLoading;
+      }
+
+      function handlePaymentSuccess(details) {
+        const paid = cartTotal();
+        const orderId = details && details.id ? details.id : "—";
+        const name = details && details.payer && details.payer.name;
+        const payer = name ? [name.given_name, name.surname].filter(Boolean).join(" ") : "";
+        cart = [];
+        saveCart();
+        updateCartUI();
+        setPaypalStatus("");
+        if (cartMainEl) cartMainEl.hidden = true;
+        if (cartSuccessEl) {
+          cartSuccessEl.hidden = false;
+          const orderEl = document.getElementById("cart-success-id");
+          const amountEl = document.getElementById("cart-success-amount");
+          const payerEl = document.getElementById("cart-success-payer");
+          if (orderEl) orderEl.textContent = orderId;
+          if (amountEl) amountEl.textContent = formatMoney(paid);
+          if (payerEl) payerEl.textContent = payer || "PayPal customer";
+        }
+      }
+
+      function ensurePayPal() {
+        if (paypalRendered || !paypalContainer || !cart.length) return;
+        if (!CONFIG.paypalClientId) {
+          setPaypalStatus("PayPal is not configured yet. Add a Client ID to enable checkout.", true);
+          return;
+        }
+        paypalRendered = true;
+        setPaypalStatus("Loading PayPal…");
+        loadPayPalSdk().then(function (paypal) {
+          if (!paypalContainer) return;
+          paypal.Buttons({
+            style: { layout: "vertical", color: "black", shape: "pill", label: "paypal", height: 44 },
+            createOrder: function (data, actions) {
+              const total = cartTotal();
+              if (!(total > 0)) return Promise.reject(new Error("Cart is empty."));
+              const itemsCount = cartCount();
+              return actions.order.create({
+                purchase_units: [{
+                  description: "GentBook order (" + itemsCount + (itemsCount === 1 ? " item" : " items") + ")",
+                  amount: {
+                    currency_code: CONFIG.currency || "USD",
+                    value: total.toFixed(2)
+                  }
+                }]
+              });
+            },
+            onApprove: function (data, actions) {
+              setPaypalStatus("Processing payment…");
+              return actions.order.capture().then(function (details) {
+                if (details && details.status && details.status !== "COMPLETED") {
+                  setPaypalStatus("Payment was not completed. Please try again.", true);
+                  return;
+                }
+                handlePaymentSuccess(details || {});
+              });
+            },
+            onCancel: function () {
+              setPaypalStatus("Payment cancelled. Your cart is unchanged.");
+            },
+            onError: function (err) {
+              setPaypalStatus(
+                err && err.message ? err.message : "PayPal could not complete the payment. Please try again.",
+                true
+              );
+            }
+          }).render(paypalContainer).then(function () {
+            setPaypalStatus("");
+          }).catch(function (err) {
+            paypalRendered = false;
+            setPaypalStatus(err && err.message ? err.message : "PayPal button failed to load.", true);
+          });
+        }).catch(function (err) {
+          paypalRendered = false;
+          setPaypalStatus(err && err.message ? err.message : "PayPal is unavailable right now.", true);
+        });
+      }
+
+      function openCart() {
+        if (!cartDrawer) return;
+        cartLastFocused = document.activeElement;
+        if (cartSuccessEl) cartSuccessEl.hidden = true;
+        if (cartMainEl) cartMainEl.hidden = false;
+        cartDrawer.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (cartToggle) cartToggle.setAttribute("aria-expanded", "true");
+        updateCartUI();
+        ensurePayPal();
+        const closeBtn = cartDrawer.querySelector(".cart-drawer__close");
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeCart() {
+        if (!cartDrawer || cartDrawer.hidden) return;
+        cartDrawer.hidden = true;
+        document.body.style.overflow = "";
+        if (cartSuccessEl) cartSuccessEl.hidden = true;
+        if (cartMainEl) cartMainEl.hidden = false;
+        if (cartToggle) cartToggle.setAttribute("aria-expanded", "false");
+        if (cartLastFocused && typeof cartLastFocused.focus === "function") {
+          cartLastFocused.focus();
+        }
+      }
+
+      function bindCart() {
+        if (!cartDrawer) return;
+        cart = readCart();
+        updateCartUI();
+        if (cartToggle) {
+          cartToggle.addEventListener("click", function (event) {
+            event.preventDefault();
+            openCart();
+          });
+        }
+        grid.addEventListener("click", function (event) {
+          const addBtn = event.target.closest ? event.target.closest("[data-add-cart]") : null;
+          if (!addBtn) return;
+          event.preventDefault();
+          event.stopPropagation();
+          addToCart(addBtn.getAttribute("data-add-cart"));
+        });
+        cartDrawer.addEventListener("click", function (event) {
+          if (event.target === cartDrawer || (event.target.closest && event.target.closest("[data-cart-close]"))) {
+            closeCart();
+            return;
+          }
+          const actionBtn = event.target.closest ? event.target.closest("[data-cart-action]") : null;
+          if (actionBtn) {
+            event.preventDefault();
+            updateCartQty(actionBtn.getAttribute("data-code"), actionBtn.getAttribute("data-cart-action"));
+          }
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !cartDrawer.hidden) {
+            event.preventDefault();
+            closeCart();
+          }
+        });
+      }
+
       async function init() {
         bindEvents();
         bindMailPanel();
         bindLightbox();
         bindAdmin();
+        bindCart();
         const items = await loadItems();
         grid.innerHTML = (Array.isArray(items) ? items : []).map(function (item, index) {
           return cardMarkup(item, index);
