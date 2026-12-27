@@ -41,16 +41,9 @@ The current included photo groups are:
 - Style: `outdoor-spring/` (5), `autumn-commute/` (4), `playful-maid/` (4), `milk-white-ride/` (6), `field-portrait/` (4), plus 13 `style-*` groups (89 photos: lipstick swatches, heels, flats and loafers)
 - Style (AMINA socks): 20 `style-amina-*` groups (82 photos of in-stock women's socks imported from Ametsuchi, each with listed price)
 
-### Email inquiries and contact address
+### Order support and contact address
 
-Every card has an **Inquire** button. It opens a lightweight email panel and triggers `mailto:` with the item code (e.g. `S42`), optional title, category, page anchor link, and an inquiry message prefilled:
-
-- With a listed `price`: `Details / Purchase Link` — asking for details and the purchase link.
-- Without a price: `Details / Price` — asking for details and the purchase price.
-
-The panel also offers individual copy buttons, a copy-all button, and an **Open Mail App** retry button for browsers without a mail client.
-
-Set the real inbox in the script at the bottom of `index.html`:
+The old email **Inquire** button has been removed now that priced cards use the cart and PayPal checkout. For order questions, shipping changes, full photo packs or submissions, contact the address in `CONFIG.contactEmail` (shown at the bottom of `index.html`).
 
 ```js
 const CONFIG = {
@@ -66,9 +59,11 @@ const CONFIG = {
 
 Cards with a `price` show an **Add to Cart** button. The cart is stored locally in `localStorage` (`gentbook_cart_v1`) and opens a right-side drawer with quantity controls, item removal and a live subtotal. Clicking **Cart** in the header reopens it at any time.
 
+The drawer also includes a **Shipping address** form: Full name, Street address, City, State / Province, Postcode, Country and optional Phone. Name, address, city, postcode and country are required before PayPal checkout can proceed. The address is saved in `localStorage` (`gentbook_shipping_v1`) so returning visitors do not need to retype it.
+
 Checkout uses PayPal Smart Buttons loaded from the official PayPal JS SDK. `CONFIG.paypalClientId` is currently set to `"test"` (PayPal's test/demo client ID) so the flow can be tried end to end; replace it with your **PayPal Live Client ID** (PayPal Developer → Live → App → Client ID) before accepting real payments. The currency is controlled by `CONFIG.currency` (`"USD"` by default).
 
-The PayPal button charges the cart subtotal (shipping and import duties are confirmed separately). Payment is captured client-side via `actions.order.capture()` — there is no backend server. After a successful payment the cart clears and the drawer shows the PayPal order ID, amount paid and payer name. Orders are not automatically fulfilled; keep the PayPal receipt and follow up by email if needed.
+The PayPal button charges the cart subtotal (shipping and import duties are confirmed separately) and validates the shipping form before opening PayPal. Payment is captured client-side via `actions.order.capture()` — there is no backend server. After a successful payment the cart clears and the drawer shows the PayPal order ID, amount paid, payer name and the shipping address, plus an **Email order details** button that pre-fills the merchant email with the order, items and shipping address. Orders are not automatically fulfilled; keep the PayPal receipt and follow up by email if needed.
 
 ### Using Google Sheets (CSV) or external JSON
 
