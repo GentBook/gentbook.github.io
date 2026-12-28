@@ -653,6 +653,54 @@
     .card__mail span,
     .card__gear span { font-size: 11px; line-height: 1; }
 
+    .card__similar,
+    .card__video {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 100%;
+      width: 100%;
+      margin: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--text);
+      border-radius: 999px;
+      background: var(--text);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      text-transform: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .card__video {
+      border-color: var(--line);
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .card__similar:hover {
+      border-color: #3f3f46;
+      background: #3f3f46;
+      color: #ffffff;
+    }
+
+    .card__video:hover {
+      border-color: var(--text);
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .card__similar:focus-visible,
+    .card__video:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
+
     .empty-state {
       margin: 0;
       padding: 56px 0;
@@ -1744,10 +1792,7 @@
           <input id="search-input" type="search" autocomplete="off" placeholder="Search code or tags" aria-label="Search by item code or tags">
         </form>
         <div class="topbar__tools">
-          <button type="button" class="cart-trigger" id="cart-toggle" aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded="false">
-            <span>Cart</span><span class="cart-trigger__count" id="cart-count">0</span>
-          </button>
-          <button type="button" class="admin-trigger" id="admin-toggle" aria-haspopup="dialog" aria-controls="admin-modal">Admin</button>
+          <button type="button" class="admin-trigger" id="admin-toggle" aria-haspopup="dialog" aria-controls="admin-modal" hidden>Admin</button>
         </div>
       </div>
     </header>
@@ -1871,7 +1916,7 @@
   <footer class="footer">
     <div class="footer__brand">GentBook</div>
     <p class="footer__line">Style Photo Sets &amp; Visual Lookbook. &nbsp;·&nbsp; &copy; 2026 GentBook</p>
-    <p class="footer__note">Items with a listed price can be added to the cart and paid via PayPal. For other details, full photo packs, or submissions, reach out via email.</p>
+    <p class="footer__note">For full photo packs, styling questions, or submissions, reach out via email.</p>
   </footer>
     </div>
   </div>
@@ -1885,8 +1930,9 @@
       cover       — 4:5 cover image URL (defaults to the first image in images)
       tags        — array of 3-5 short labels shown with the card number
       gear_url    — optional affiliate / featured-item URL; leave empty to hide the button
+      videoUrl    — optional YouTube styling-video URL; when present, the card also shows "Watch Styling Video"
       images      — required photo array; every card opens a full-screen gallery
-      price       — optional listed price; when present, inquiry asks for details / purchase link
+      price       — optional internal price value (not displayed on public cards)
       email_subject — optional custom email subject; empty = generated automatically
       Card codes are non-sequential three-character IDs (category letter + two digits). Set "code" explicitly, or leave it out and one is generated automatically.
   -->
@@ -3397,6 +3443,7 @@
         freeShippingThreshold: 100
       };
       const ADMIN_STORAGE_KEY = "gentbook_admin_token";
+      const AFFILIATE_TAG = "";
 
       const CATEGORY_LABELS = {
         style: "Style"
@@ -3413,6 +3460,7 @@
       };
 
       const params = new URLSearchParams(window.location.search);
+      const adminMode = params.get("admin") === "1";
       const utmSource = (params.get("utm_source") || "").trim();
       const utmCampaign = (params.get("utm_campaign") || "").trim();
 
@@ -3610,6 +3658,97 @@
         return JSON.parse(el ? el.textContent : "[]");
       }
 
+      function getSimilarSearchUrl(item) {
+        item = item || {};
+        const BRAND_WORDS = ["amina", "gentbook"];
+        const SIZE_TOKEN = /^\d+(?:\.\d+)?(?:\s*[-–—]\s*\d+(?:\.\d+)?)?\s*(?:cm|mm|in|inch|inches|us|eu|uk)$/i;
+        const CODE_TOKEN = /^[A-Za-z]{1,3}\d{1,3}$/;
+        const STOP_WORDS = /^(with|and|for|the|of|in|on)$/i;
+        const title = String(item.title || "").trim();
+        const itemCode = String(item.code || "").trim().toLowerCase();
+        const itemBrand = String(item.brand || "").trim().toLowerCase();
+
+        function isSizeWord(word) {
+          const value = String(word || "").trim();
+          return !!value && SIZE_TOKEN.test(value);
+        }
+        function isBrandWord(word) {
+          const value = String(word || "").trim().toLowerCase();
+          if (!value) return false;
+          return (itemBrand && value === itemBrand) || BRAND_WORDS.indexOf(value) !== -1;
+        }
+        function isCodeWord(word) {
+          const value = String(word || "").trim();
+          if (!value) return true;
+          return CODE_TOKEN.test(value) || (!!itemCode && value.toLowerCase() === itemCode);
+        }
+        function isNoiseWord(word) {
+          const value = String(word || "").trim();
+          if (!value) return true;
+          return isSizeWord(value) || isBrandWord(value) || isCodeWord(value) || /^\$?\d+(?:\.\d+)?$/.test(value);
+        }
+
+        const rawTags = Array.isArray(item.tags)
+          ? item.tags
+          : (typeof item.tags === "string" && item.tags.trim() ? item.tags.split(/[|,]/) : (item.tag ? [item.tag] : []));
+        const tags = rawTags
+          .map(function (tag) { return String(tag || "").trim(); })
+          .filter(function (tag) { return tag && !isNoiseWord(tag); });
+
+        const isSockItem = /\bsocks?\b/i.test(title) || tags.some(function (tag) {
+          return /^(socks?|mid calf|footie|short|ankle|crew|knee high|no show)$/i.test(tag);
+        });
+
+        let styleWords = [];
+        if (isSockItem) {
+          let cleanedTitle = title
+            .replace(/\b\d+(?:\.\d+)?(?:\s*[-–—]\s*\d+(?:\.\d+)?)?\s*(?:cm|mm|in|inch|inches|us|eu|uk)\b/gi, " ")
+            .replace(/\b[A-Za-z]{1,3}\d{1,3}\b/g, " ")
+            .replace(/\bAMINA\b/gi, " ")
+            .replace(/\bGentBook\b/gi, " ");
+          if (itemBrand) {
+            const escapedBrand = itemBrand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            cleanedTitle = cleanedTitle.replace(new RegExp("\\b" + escapedBrand + "\\b", "gi"), " ");
+          }
+          const match = cleanedTitle.match(/^(.*?)\b(?:Mid Calf|Footie|Short|Ankle|Crew|Knee High|No Show|Socks?)\b/i);
+          if (match && match[1]) {
+            styleWords = match[1]
+              .replace(/[|,–—\-]+$/g, " ")
+              .replace(/\s+/g, " ")
+              .trim()
+              .split(/\s+/)
+              .filter(function (word) { return word && !isNoiseWord(word) && !STOP_WORDS.test(word); });
+          }
+        }
+
+        const orderedTags = tags.slice();
+        if (isSockItem && !orderedTags.some(function (tag) { return /^socks?$/i.test(tag); })) {
+          let insertAt = -1;
+          orderedTags.forEach(function (tag, index) {
+            if (/^(mid calf|footie|short|ankle|crew|knee high|no show)$/i.test(tag)) insertAt = index;
+          });
+          orderedTags.splice(insertAt >= 0 ? insertAt + 1 : 0, 0, "Socks");
+        }
+
+        const keywords = [];
+        const seen = {};
+        function addKeyword(value) {
+          const clean = String(value || "").replace(/\s+/g, " ").trim();
+          if (!clean) return;
+          const key = clean.toLowerCase();
+          if (seen[key]) return;
+          seen[key] = true;
+          keywords.push(clean);
+        }
+        styleWords.forEach(addKeyword);
+        orderedTags.forEach(addKeyword);
+
+        let url = "https://www.amazon.com/s?k=" + encodeURIComponent(keywords.join(" "));
+        if (AFFILIATE_TAG) url += "&tag=" + encodeURIComponent(AFFILIATE_TAG);
+        return url;
+      }
+      window.getSimilarSearchUrl = getSimilarSearchUrl;
+
       function cardMarkup(item, index) {
         const category = normalizeCategory(item.category);
         const rawImages = Array.isArray(item.images)
@@ -3626,7 +3765,7 @@
         const tags = normalizeTags(item);
         const price = String(item.price == null ? "" : item.price).trim();
         const priceValue = priceToNumber(price);
-        const priceMarkup = price ? '<p class="card__price">' + escapeHtml(price) + '</p>' : '';
+        const priceMarkup = '';
         const altText = escapeHtml(code + (tags.length ? " — " + tags.join(", ") : ""));
         const tagsMarkup = tags.map(function (tag) {
           return '<span class="card__tag-item">' + escapeHtml(tag) + '</span>';
@@ -3657,8 +3796,11 @@
           ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + altText + '" loading="lazy" decoding="async" onload="this.classList.add(&#39;is-loaded&#39;);this.closest(&#39;.card__cover&#39;).classList.remove(&#39;is-fallback&#39;)" onerror="this.closest(&#39;.card__cover&#39;).classList.add(&#39;is-fallback&#39;)" />'
           : "";
 
-        const cartButton = priceValue > 0
-          ? '<button type="button" class="card__cart" data-add-cart="' + index + '" aria-label="Add ' + escapeHtml(code) + ' to cart"><span>Add to Cart</span></button>'
+        const similarUrl = getSimilarSearchUrl(item);
+        const similarButton = '<a class="card__similar" href="' + escapeHtml(similarUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Find similar style for ' + escapeHtml(code) + '"><span>Find Similar Style →</span></a>';
+        const videoUrl = safeUrl(item.videoUrl || item.video_url || "");
+        const videoButton = videoUrl
+          ? '<a class="card__video" href="' + escapeHtml(videoUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Watch styling video for ' + escapeHtml(code) + '"><span>Watch Styling Video</span></a>'
           : "";
 
         const gear = gearUrl
@@ -3667,7 +3809,7 @@
 
         const searchText = (code + ' ' + tags.join(' ') + ' ' + CATEGORY_LABELS[category]).toLowerCase();
 
-        const footerButtons = cartButton + gear;
+        const footerButtons = similarButton + videoButton + gear;
         const cardClass = "card" + (footerButtons ? "" : " card--no-footer");
         return (
           '<article class="' + cardClass + '" id="' + escapeHtml(anchorId) + '" data-code="' + escapeHtml(code) + '" data-category="' + category + '" data-search="' + escapeHtml(searchText) + '">' +
@@ -4063,6 +4205,7 @@
       }
 
       function syncAdminButtons() {
+        if (!adminMode) return;
         state.cards.forEach(function (card) {
           const footer = card.querySelector(".card__footer");
           if (!footer) return;
@@ -4187,6 +4330,7 @@
       }
 
       async function restoreAdminSession() {
+        if (!adminMode) return;
         let token = "";
         try { token = localStorage.getItem(ADMIN_STORAGE_KEY) || ""; } catch (err) {}
         if (!token) return;
@@ -4206,6 +4350,8 @@
 
       function bindAdmin() {
         if (!adminModal) return;
+        if (adminTrigger) adminTrigger.hidden = !adminMode;
+        if (!adminMode) return;
         if (adminTrigger) adminTrigger.addEventListener("click", openAdminPanel);
         adminModal.addEventListener("click", function (event) {
           if (event.target === adminModal || event.target.closest("[data-admin-close]")) closeAdminPanel();
@@ -4840,7 +4986,7 @@
         state.cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
         bindImageFallback();
         applyFilter(campaignToFilter(utmCampaign));
-        restoreAdminSession();
+        if (adminMode) restoreAdminSession();
       }
 
       init();
