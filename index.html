@@ -654,7 +654,9 @@
     .card__gear span { font-size: 11px; line-height: 1; }
 
     .card__similar,
-    .card__video {
+    .card__cart,
+    .card__video,
+    .card__inquiry {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -677,26 +679,31 @@
       transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
 
-    .card__video {
+    .card__video,
+    .card__inquiry {
       border-color: var(--line);
       background: #ffffff;
       color: var(--text);
     }
 
-    .card__similar:hover {
+    .card__similar:hover,
+    .card__cart:hover {
       border-color: #3f3f46;
       background: #3f3f46;
       color: #ffffff;
     }
 
-    .card__video:hover {
+    .card__video:hover,
+    .card__inquiry:hover {
       border-color: var(--text);
       background: var(--text);
       color: #ffffff;
     }
 
     .card__similar:focus-visible,
-    .card__video:focus-visible {
+    .card__cart:focus-visible,
+    .card__video:focus-visible,
+    .card__inquiry:focus-visible {
       outline: 2px solid var(--text);
       outline-offset: 2px;
     }
@@ -1705,19 +1712,19 @@
       .brand { order: 1; font-size: 22px; }
       .topbar__tools { order: 2; margin-left: auto; }
       .cart-trigger { height: 34px; padding: 0 10px 0 12px; font-size: 11px; }
-      .tabs {
+      .search-form {
         order: 3;
+        width: 100%;
+        height: 36px;
+      }
+      .tabs {
+        order: 4;
         width: 100%;
         margin: 0;
         gap: 4px;
         padding-bottom: 1px;
       }
       .tab { padding: 6px 11px; font-size: 11px; }
-      .search-form {
-        order: 4;
-        width: 100%;
-        height: 36px;
-      }
       .admin-trigger { height: 34px; padding: 0 13px; font-size: 11px; }
       .masthead {
         flex-direction: column;
@@ -1786,12 +1793,21 @@
           <span>GentBook</span><span class="brand__dot" aria-hidden="true"></span>
         </a>
 
+        <nav class="tabs" id="category-tabs" role="tablist" aria-label="Product categories">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="affiliate">Style &amp; Accessories</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="cart">Daily Essentials</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="inquiry">Sports Gear</button>
+        </nav>
 
         <form class="search-form" id="search-form" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
           <input id="search-input" type="search" autocomplete="off" placeholder="Search code or tags" aria-label="Search by item code or tags">
         </form>
         <div class="topbar__tools">
+          <button type="button" class="cart-trigger" id="cart-toggle" aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded="false" hidden>
+            <span>Cart</span><span class="cart-trigger__count" id="cart-count">0</span>
+          </button>
           <button type="button" class="admin-trigger" id="admin-toggle" aria-haspopup="dialog" aria-controls="admin-modal" hidden>Admin</button>
         </div>
       </div>
@@ -1925,22 +1941,26 @@
     Inline content data.
     Fields:
       title       — optional internal title (not displayed on cards)
-      category    — style
+      category    — style / daily / sports
+      mode        — "affiliate" (default) | "cart" | "inquiry"
       code        — optional three-character ID (letter + two digits), e.g. W37 / A52 / S42
       cover       — 4:5 cover image URL (defaults to the first image in images)
       tags        — array of 3-5 short labels shown with the card number
       gear_url    — optional affiliate / featured-item URL; leave empty to hide the button
+      paypalUrl   — optional direct PayPal payment link for cart-mode items
       videoUrl    — optional YouTube styling-video URL; when present, the card also shows "Watch Styling Video"
       images      — required photo array; every card opens a full-screen gallery
       price       — optional internal price value (not displayed on public cards)
       email_subject — optional custom email subject; empty = generated automatically
       Card codes are non-sequential three-character IDs (category letter + two digits). Set "code" explicitly, or leave it out and one is generated automatically.
   -->
+  <!-- TEMP PREVIEW EXAMPLES: the last 2 items below (razor replacement blades / badminton racket) are temporary sample data for "cart" and "inquiry" modes. Remove before production. -->
   <script type="application/json" id="content-data">
   [
     {
       "title": "Geometric Pattern Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452560104/01.webp",
       "gear_url": "",
       "images": [
@@ -1958,6 +1978,7 @@
     {
       "title": "Geometric Pattern Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452560104/02.webp",
       "gear_url": "",
       "images": [
@@ -1975,6 +1996,7 @@
     {
       "title": "Geometric Pattern Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452560104/03.webp",
       "gear_url": "",
       "images": [
@@ -1992,6 +2014,7 @@
     {
       "title": "Geometric Pattern Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452550105/01.webp",
       "gear_url": "",
       "images": [
@@ -2009,6 +2032,7 @@
     {
       "title": "Geometric Pattern Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452550105/02.webp",
       "gear_url": "",
       "images": [
@@ -2026,6 +2050,7 @@
     {
       "title": "Geometric Pattern Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452550105/03.webp",
       "gear_url": "",
       "images": [
@@ -2043,6 +2068,7 @@
     {
       "title": "Moon Sun Motif Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452540106/01.webp",
       "gear_url": "",
       "images": [
@@ -2060,6 +2086,7 @@
     {
       "title": "Moon Sun Motif Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452540106/02.webp",
       "gear_url": "",
       "images": [
@@ -2077,6 +2104,7 @@
     {
       "title": "Moon Sun Motif Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452540106/03.webp",
       "gear_url": "",
       "images": [
@@ -2094,6 +2122,7 @@
     {
       "title": "Moon Sun Motif Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452530107/01.webp",
       "gear_url": "",
       "images": [
@@ -2111,6 +2140,7 @@
     {
       "title": "Moon Sun Motif Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452530107/02.webp",
       "gear_url": "",
       "images": [
@@ -2128,6 +2158,7 @@
     {
       "title": "Moon Sun Motif Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452530107/03.webp",
       "gear_url": "",
       "images": [
@@ -2145,6 +2176,7 @@
     {
       "title": "Tie Dye Pattern Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452520108/01.webp",
       "gear_url": "",
       "images": [
@@ -2162,6 +2194,7 @@
     {
       "title": "Tie Dye Pattern Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452520108/02.webp",
       "gear_url": "",
       "images": [
@@ -2179,6 +2212,7 @@
     {
       "title": "Tie Dye Pattern Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452520108/03.webp",
       "gear_url": "",
       "images": [
@@ -2196,6 +2230,7 @@
     {
       "title": "Tie Dye Pattern Mid Calf Socks - 27cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452520108/04.webp",
       "gear_url": "",
       "images": [
@@ -2213,6 +2248,7 @@
     {
       "title": "Tie Dye Pattern Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452510109/01.webp",
       "gear_url": "",
       "images": [
@@ -2230,6 +2266,7 @@
     {
       "title": "Tie Dye Pattern Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452510109/02.webp",
       "gear_url": "",
       "images": [
@@ -2247,6 +2284,7 @@
     {
       "title": "Tie Dye Pattern Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452510109/03.webp",
       "gear_url": "",
       "images": [
@@ -2264,6 +2302,7 @@
     {
       "title": "Tie Dye Pattern Mid Calf Socks - 24cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528452510109/04.webp",
       "gear_url": "",
       "images": [
@@ -2281,6 +2320,7 @@
     {
       "title": "Desert Gradient Footie Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386350109/01.webp",
       "gear_url": "",
       "images": [
@@ -2298,6 +2338,7 @@
     {
       "title": "Desert Gradient Footie Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386350109/02.webp",
       "gear_url": "",
       "images": [
@@ -2315,6 +2356,7 @@
     {
       "title": "Desert Gradient Footie Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386350109/03.webp",
       "gear_url": "",
       "images": [
@@ -2332,6 +2374,7 @@
     {
       "title": "Desert Gradient Footie Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386350109/04.webp",
       "gear_url": "",
       "images": [
@@ -2349,6 +2392,7 @@
     {
       "title": "Desert Gradient Footie Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386350109/05.webp",
       "gear_url": "",
       "images": [
@@ -2366,6 +2410,7 @@
     {
       "title": "Desert Gradient Footie Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386350109/06.webp",
       "gear_url": "",
       "images": [
@@ -2383,6 +2428,7 @@
     {
       "title": "Desert Gradient Footie Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386340100/01.webp",
       "gear_url": "",
       "images": [
@@ -2400,6 +2446,7 @@
     {
       "title": "Desert Gradient Footie Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386340100/02.webp",
       "gear_url": "",
       "images": [
@@ -2417,6 +2464,7 @@
     {
       "title": "Desert Gradient Footie Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386340100/03.webp",
       "gear_url": "",
       "images": [
@@ -2434,6 +2482,7 @@
     {
       "title": "Desert Gradient Footie Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386340100/04.webp",
       "gear_url": "",
       "images": [
@@ -2451,6 +2500,7 @@
     {
       "title": "Desert Gradient Footie Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386340100/05.webp",
       "gear_url": "",
       "images": [
@@ -2468,6 +2518,7 @@
     {
       "title": "Desert Gradient Footie Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528386340100/06.webp",
       "gear_url": "",
       "images": [
@@ -2485,6 +2536,7 @@
     {
       "title": "Thai Food Graphic Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385590100/01.webp",
       "gear_url": "",
       "images": [
@@ -2502,6 +2554,7 @@
     {
       "title": "Thai Food Graphic Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385590100/02.webp",
       "gear_url": "",
       "images": [
@@ -2519,6 +2572,7 @@
     {
       "title": "Thai Food Graphic Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385590100/03.webp",
       "gear_url": "",
       "images": [
@@ -2536,6 +2590,7 @@
     {
       "title": "Thai Food Graphic Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385590100/04.webp",
       "gear_url": "",
       "images": [
@@ -2553,6 +2608,7 @@
     {
       "title": "Thai Food Graphic Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385590100/05.webp",
       "gear_url": "",
       "images": [
@@ -2570,6 +2626,7 @@
     {
       "title": "Thai Food Graphic Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385590100/06.webp",
       "gear_url": "",
       "images": [
@@ -2587,6 +2644,7 @@
     {
       "title": "Thai Food Graphic Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385590100/07.webp",
       "gear_url": "",
       "images": [
@@ -2604,6 +2662,7 @@
     {
       "title": "Thai Food Graphic Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385580101/01.webp",
       "gear_url": "",
       "images": [
@@ -2621,6 +2680,7 @@
     {
       "title": "Thai Food Graphic Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385580101/02.webp",
       "gear_url": "",
       "images": [
@@ -2638,6 +2698,7 @@
     {
       "title": "Thai Food Graphic Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385580101/03.webp",
       "gear_url": "",
       "images": [
@@ -2655,6 +2716,7 @@
     {
       "title": "Thai Food Graphic Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385580101/04.webp",
       "gear_url": "",
       "images": [
@@ -2672,6 +2734,7 @@
     {
       "title": "Thai Food Graphic Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385580101/05.webp",
       "gear_url": "",
       "images": [
@@ -2689,6 +2752,7 @@
     {
       "title": "Thai Food Graphic Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385580101/06.webp",
       "gear_url": "",
       "images": [
@@ -2706,6 +2770,7 @@
     {
       "title": "Thai Food Graphic Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528385580101/07.webp",
       "gear_url": "",
       "images": [
@@ -2723,6 +2788,7 @@
     {
       "title": "Chakra Pattern Short Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582610107/01.webp",
       "gear_url": "",
       "images": [
@@ -2740,6 +2806,7 @@
     {
       "title": "Chakra Pattern Short Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582610107/02.webp",
       "gear_url": "",
       "images": [
@@ -2757,6 +2824,7 @@
     {
       "title": "Chakra Pattern Short Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582610107/03.webp",
       "gear_url": "",
       "images": [
@@ -2774,6 +2842,7 @@
     {
       "title": "Chakra Pattern Short Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582610107/04.webp",
       "gear_url": "",
       "images": [
@@ -2791,6 +2860,7 @@
     {
       "title": "Chakra Pattern Short Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582610107/05.webp",
       "gear_url": "",
       "images": [
@@ -2808,6 +2878,7 @@
     {
       "title": "Chakra Pattern Short Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582600108/01.webp",
       "gear_url": "",
       "images": [
@@ -2825,6 +2896,7 @@
     {
       "title": "Chakra Pattern Short Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582600108/02.webp",
       "gear_url": "",
       "images": [
@@ -2842,6 +2914,7 @@
     {
       "title": "Chakra Pattern Short Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582600108/03.webp",
       "gear_url": "",
       "images": [
@@ -2859,6 +2932,7 @@
     {
       "title": "Chakra Pattern Short Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582600108/04.webp",
       "gear_url": "",
       "images": [
@@ -2876,6 +2950,7 @@
     {
       "title": "Chakra Pattern Short Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582600108/05.webp",
       "gear_url": "",
       "images": [
@@ -2893,6 +2968,7 @@
     {
       "title": "Chakra Pattern Short Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582600108/06.webp",
       "gear_url": "",
       "images": [
@@ -2910,6 +2986,7 @@
     {
       "title": "Chakra Pattern Short Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2518582600108/07.webp",
       "gear_url": "",
       "images": [
@@ -2927,6 +3004,7 @@
     {
       "title": "FEEL GOOD SOCKS 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528236520102/01.webp",
       "gear_url": "",
       "images": [
@@ -2944,6 +3022,7 @@
     {
       "title": "FEEL GOOD SOCKS 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528236520102/02.webp",
       "gear_url": "",
       "images": [
@@ -2961,6 +3040,7 @@
     {
       "title": "FEEL GOOD SOCKS 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528236520102/03.webp",
       "gear_url": "",
       "images": [
@@ -2978,6 +3058,7 @@
     {
       "title": "FEEL GOOD SOCKS 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528236510103/01.webp",
       "gear_url": "",
       "images": [
@@ -2995,6 +3076,7 @@
     {
       "title": "FEEL GOOD SOCKS 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528236510103/02.webp",
       "gear_url": "",
       "images": [
@@ -3012,6 +3094,7 @@
     {
       "title": "FEEL GOOD SOCKS 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528236510103/03.webp",
       "gear_url": "",
       "images": [
@@ -3029,6 +3112,7 @@
     {
       "title": "FEEL GOOD SOCKS 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2528236510103/04.webp",
       "gear_url": "",
       "images": [
@@ -3046,6 +3130,7 @@
     {
       "title": "Geometric Pattern Ankle Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2526998020106/01.webp",
       "gear_url": "",
       "images": [
@@ -3063,6 +3148,7 @@
     {
       "title": "Geometric Pattern Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2526998000108/01.webp",
       "gear_url": "",
       "images": [
@@ -3080,6 +3166,7 @@
     {
       "title": "Geometric Pattern Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2526998000108/02.webp",
       "gear_url": "",
       "images": [
@@ -3097,6 +3184,7 @@
     {
       "title": "Geometric Pattern Socks 25-28cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2526998000108/03.webp",
       "gear_url": "",
       "images": [
@@ -3114,6 +3202,7 @@
     {
       "title": "Geometric Pattern Ankle Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2526998010107/01.webp",
       "gear_url": "",
       "images": [
@@ -3131,6 +3220,7 @@
     {
       "title": "Geometric Pattern Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2526997990103/01.webp",
       "gear_url": "",
       "images": [
@@ -3148,6 +3238,7 @@
     {
       "title": "Geometric Pattern Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2526997990103/02.webp",
       "gear_url": "",
       "images": [
@@ -3165,6 +3256,7 @@
     {
       "title": "Geometric Pattern Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2526997990103/03.webp",
       "gear_url": "",
       "images": [
@@ -3182,6 +3274,7 @@
     {
       "title": "World Pop Ankle Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2599475190104/01.webp",
       "gear_url": "",
       "images": [
@@ -3199,6 +3292,7 @@
     {
       "title": "World Pop Ankle Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2599475190104/02.webp",
       "gear_url": "",
       "images": [
@@ -3216,6 +3310,7 @@
     {
       "title": "World Pop Ankle Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2599475190104/03.webp",
       "gear_url": "",
       "images": [
@@ -3233,6 +3328,7 @@
     {
       "title": "World Pop Ankle Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2599475190104/04.webp",
       "gear_url": "",
       "images": [
@@ -3250,6 +3346,7 @@
     {
       "title": "World Pop Ankle Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2599475190104/05.webp",
       "gear_url": "",
       "images": [
@@ -3267,6 +3364,7 @@
     {
       "title": "Pop Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2598977440106/01.webp",
       "gear_url": "",
       "images": [
@@ -3284,6 +3382,7 @@
     {
       "title": "Pop Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2598977440106/02.webp",
       "gear_url": "",
       "images": [
@@ -3301,6 +3400,7 @@
     {
       "title": "Pop Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2598977440106/03.webp",
       "gear_url": "",
       "images": [
@@ -3318,6 +3418,7 @@
     {
       "title": "Pop Socks 23-25cm",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-amina-2598977440106/04.webp",
       "gear_url": "",
       "images": [
@@ -3335,6 +3436,7 @@
     {
       "title": "Black Maid Dress with White Tights",
       "category": "style",
+      "mode": "affiliate",
       "code": "S71",
       "cover": "assets/posts/playful-maid/01.webp",
       "gear_url": "",
@@ -3354,6 +3456,7 @@
     {
       "title": "White Lace Romper Outdoor Portrait",
       "category": "style",
+      "mode": "affiliate",
       "code": "S55",
       "cover": "assets/posts/field-portrait/01.webp",
       "gear_url": "",
@@ -3373,6 +3476,7 @@
     {
       "title": "Red Lipstick · Warm Tone Swatch",
       "category": "style",
+      "mode": "affiliate",
       "code": "S34",
       "cover": "assets/posts/style-red-lipstick-warm-tone-swatch-171351/01.webp",
       "gear_url": "",
@@ -3390,6 +3494,7 @@
     {
       "title": "Nude Pink Lipstick · Swatch",
       "category": "style",
+      "mode": "affiliate",
       "code": "S86",
       "cover": "assets/posts/style-nude-pink-lipstick-swatch-171356/01.webp",
       "gear_url": "",
@@ -3407,6 +3512,7 @@
     {
       "title": "Glossy Berry Lipstick · Close-Up",
       "category": "style",
+      "mode": "affiliate",
       "code": "S12",
       "cover": "assets/posts/style-glossy-berry-lipstick-close-up-171403/01.webp",
       "gear_url": "",
@@ -3424,6 +3530,7 @@
     {
       "title": "White Knit Slouch Leg Warmers",
       "category": "style",
+      "mode": "affiliate",
       "cover": "assets/posts/style-leg-warmers-7688298523423547866/01.webp",
       "gear_url": "",
       "images": [
@@ -3437,6 +3544,47 @@
         "Knit",
         "Women"
       ]
+    },
+    {
+      "title": "Daily Essentials Razor Replacement Blades — 4 Pack",
+      "category": "daily",
+      "mode": "cart",
+      "code": "D01",
+      "cover": "assets/posts/examples/razor-blades.svg",
+      "gear_url": "",
+      "paypalUrl": "",
+      "images": [
+        "assets/posts/examples/razor-blades.svg"
+      ],
+      "tags": [
+        "Daily Essentials",
+        "Razor Blades",
+        "Replacement",
+        "4 Pack",
+        "Unisex"
+      ],
+      "price": "$19.99",
+      "example": true
+    },
+    {
+      "title": "Custom Carbon Badminton Racket",
+      "category": "sports",
+      "mode": "inquiry",
+      "code": "R01",
+      "cover": "assets/posts/examples/badminton-racket.svg",
+      "gear_url": "",
+      "images": [
+        "assets/posts/examples/badminton-racket.svg"
+      ],
+      "tags": [
+        "Sports Gear",
+        "Badminton Racket",
+        "Carbon",
+        "Custom Setup",
+        "Unisex"
+      ],
+      "price": "Custom Quote",
+      "example": true
     }
   ]
   </script>
@@ -3463,17 +3611,21 @@
       const AFFILIATE_TAG = "";
 
       const CATEGORY_LABELS = {
-        style: "Style"
+        style: "Style & Accessories",
+        daily: "Daily Essentials",
+        sports: "Sports Gear"
       };
 
       const CATEGORY_PREFIXES = {
-        style: "S"
+        style: "S",
+        daily: "D",
+        sports: "R"
       };
 
       const CAMPAIGN_FILTERS = {
-        style: "style",
-        lookbook: "style",
-        visual: "style"
+        style: "affiliate",
+        lookbook: "affiliate",
+        visual: "affiliate"
       };
 
       const params = new URLSearchParams(window.location.search);
@@ -3530,7 +3682,15 @@
       function normalizeCategory(value) {
         const c = String(value || "").trim().toLowerCase();
         if (c === "style" || c === "lookbook" || c === "visual") return "style";
+        if (c === "daily" || c === "daily essentials" || c === "daily-essentials" || c === "essentials") return "daily";
+        if (c === "sports" || c === "sports gear" || c === "sports-gear" || c === "gear") return "sports";
         return "";
+      }
+
+      function normalizeMode(value) {
+        const mode = String(value || "").trim().toLowerCase();
+        if (mode === "cart" || mode === "inquiry") return mode;
+        return "affiliate";
       }
 
       function slugify(value) {
@@ -3768,6 +3928,7 @@
 
       function cardMarkup(item, index) {
         const category = normalizeCategory(item.category);
+        const mode = normalizeMode(item.mode);
         const rawImages = Array.isArray(item.images)
           ? item.images
           : (typeof item.images === "string" && item.images.trim() ? item.images.split("|") : []);
@@ -3782,7 +3943,9 @@
         const tags = normalizeTags(item);
         const price = String(item.price == null ? "" : item.price).trim();
         const priceValue = priceToNumber(price);
-        const priceMarkup = '';
+        const priceMarkup = mode === "cart"
+          ? (price ? '<p class="card__price">' + escapeHtml(price) + '</p>' : '')
+          : (mode === "inquiry" ? '<p class="card__price">' + escapeHtml(price || "Custom Quote") + '</p>' : '');
         const altText = escapeHtml(code + (tags.length ? " — " + tags.join(", ") : ""));
         const tagsMarkup = tags.map(function (tag) {
           return '<span class="card__tag-item">' + escapeHtml(tag) + '</span>';
@@ -3798,7 +3961,7 @@
           price: price,
           emailSubject: String(item.email_subject || "").trim()
         };
-        if (priceValue > 0) {
+        if (mode === "cart" && priceValue > 0) {
           cartEntries[index] = {
             code: code,
             title: rawTitle || code,
@@ -3815,6 +3978,30 @@
 
         const similarUrl = getSimilarSearchUrl(item);
         const similarButton = '<a class="card__similar" href="' + escapeHtml(similarUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Find similar style for ' + escapeHtml(code) + '"><span>Find Similar Style →</span></a>';
+        const paypalUrl = safeUrl(item.paypalUrl || item.paypal_url || "");
+        const cartButton = mode === "cart"
+          ? (paypalUrl
+              ? '<a class="card__cart" href="' + escapeHtml(paypalUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Add ' + escapeHtml(code) + ' to cart"><span>Add to Cart</span></a>'
+              : '<button type="button" class="card__cart" data-add-cart="' + index + '" aria-label="Add ' + escapeHtml(code) + ' to cart"><span>Add to Cart</span></button>')
+          : "";
+        const inquirySubject = "Custom quote request — " + code + (rawTitle ? " · " + rawTitle : "");
+        const inquiryBody = [
+          "Hello GentBook,",
+          "",
+          "I'd like a custom quote for:",
+          "",
+          "Code: " + code,
+          rawTitle ? "Item: " + rawTitle : "",
+          "Link: " + pageLinkFor(anchorId)
+        ].filter(function (line, i, arr) {
+          return line !== "" || (i > 0 && arr[i - 1] !== "");
+        }).join("\n");
+        const inquiryHref = "mailto:" + CONFIG.contactEmail +
+          "?subject=" + encodeURIComponent(inquirySubject) +
+          "&body=" + encodeURIComponent(inquiryBody);
+        const inquiryButton = mode === "inquiry"
+          ? '<a class="card__inquiry" href="' + escapeHtml(inquiryHref) + '" aria-label="Get custom quote for ' + escapeHtml(code) + '"><span>Get Custom Quote</span></a>'
+          : "";
         const videoUrl = safeUrl(item.videoUrl || item.video_url || "");
         const videoButton = videoUrl
           ? '<a class="card__video" href="' + escapeHtml(videoUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Watch styling video for ' + escapeHtml(code) + '"><span>Watch Styling Video</span></a>'
@@ -3825,11 +4012,11 @@
           : "";
 
         const searchText = (code + ' ' + tags.join(' ') + ' ' + CATEGORY_LABELS[category]).toLowerCase();
-
-        const footerButtons = similarButton + videoButton + gear;
+        const primaryButton = mode === "cart" ? cartButton : (mode === "inquiry" ? inquiryButton : similarButton);
+        const footerButtons = primaryButton + videoButton + gear;
         const cardClass = "card" + (footerButtons ? "" : " card--no-footer");
         return (
-          '<article class="' + cardClass + '" id="' + escapeHtml(anchorId) + '" data-code="' + escapeHtml(code) + '" data-category="' + category + '" data-search="' + escapeHtml(searchText) + '">' +
+          '<article class="' + cardClass + '" id="' + escapeHtml(anchorId) + '" data-code="' + escapeHtml(code) + '" data-category="' + category + '" data-mode="' + mode + '" data-search="' + escapeHtml(searchText) + '">' +
             '<button type="button" class="card__link card__link--button" data-gallery="' + index + '" aria-label="View ' + code + ' — ' + galleryImages.length + ' photos">' +
               '<div class="card__cover' + (coverUrl ? "" : " is-fallback") + '">' +
                 coverMedia +
@@ -3847,8 +4034,9 @@
 
       function applyFilter(filter) {
         state.filter = filter;
+        const activeFilter = filter === "style" ? "affiliate" : filter;
         tabs.forEach(function (tab) {
-          const active = tab.getAttribute("data-filter") === filter;
+          const active = tab.getAttribute("data-filter") === activeFilter;
           tab.classList.toggle("is-active", active);
           tab.setAttribute("aria-selected", active ? "true" : "false");
           tab.tabIndex = active ? 0 : -1;
@@ -3857,7 +4045,8 @@
         const terms = String(state.query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
         let visible = 0;
         state.cards.forEach(function (card) {
-          const categoryOK = filter === "all" || card.getAttribute("data-category") === filter;
+          const cardMode = card.getAttribute("data-mode") || "affiliate";
+          const categoryOK = activeFilter === "all" || cardMode === activeFilter;
           const hay = (card.getAttribute("data-search") || "").toLowerCase();
           const queryOK = terms.every(function (term) { return hay.indexOf(term) !== -1; });
           const show = categoryOK && queryOK;
@@ -4456,7 +4645,7 @@
 
       /* ---------- cart + PayPal checkout ---------- */
 
-      const CART_STORAGE_KEY = "gentbook_cart_v1";
+      const CART_STORAGE_KEY = "gentbook_cart_v2";
       const SHIPPING_STORAGE_KEY = "gentbook_shipping_v1";
       const cartDrawer = document.getElementById("cart-drawer");
       const cartToggle = document.getElementById("cart-toggle");
@@ -4689,7 +4878,10 @@
         const count = cartCount();
         const empty = cart.length === 0;
         if (cartCountEl) cartCountEl.textContent = String(count);
-        if (cartToggle) cartToggle.classList.toggle("has-items", count > 0);
+        if (cartToggle) {
+          cartToggle.hidden = count <= 0;
+          cartToggle.classList.toggle("has-items", count > 0);
+        }
         if (cartSubtotalEl) cartSubtotalEl.textContent = formatMoney(cartTotal());
         const shippingEl = document.getElementById("cart-shipping");
         const totalEl = document.getElementById("cart-total");
