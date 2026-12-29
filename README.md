@@ -23,7 +23,7 @@ Each card uses these fields:
 | Field | Required | Description |
 | --- | --- | --- |
 | `title` | optional | Internal title used for gallery caption and email context; not displayed on cards. Email inquiries still include the automatic item code when no title is set |
-| `category` | yes | `style` |
+| `category` | yes | `socks` / `style` / `gear` / `goods` |
 | `code` | no | Non-sequential three-character ID, letter + two digits (e.g. `S42`); auto-generated when omitted |
 | `cover` | optional | Cover image URL, cropped uniformly to 1:1; defaults to the first image |
 | `tags` | yes | Array of 3-5 short labels shown with the auto-generated card number (in CSV, separate with `|`) |
@@ -33,14 +33,16 @@ Each card uses these fields:
 | `price` | no | Optional listed price; if present, the email asks for details / purchase link; if empty, it asks for details / purchase price |
 | `email_subject` | no | Optional custom email subject; leave empty to generate it automatically |
 
-Add a new object to the array, save, and refresh the page. Each card gets a non-sequential three-character code — category letter plus two digits (for example `S42`) — and shows that code plus 3-5 tags; titles are not shown on cards. Set `code` explicitly in the data to control it, or omit it and a stable non-sequential code is generated automatically. The code is also included automatically in email inquiries, so a title is optional. Affiliate cards show a **Search Amazon (opens in a new tab) ↗** button built from the item's title/tags, or **View at Amazon (opens in a new tab) ↗** when `amazon_url`, `asin`, or an Amazon product `gear_url` is set. A non-Amazon `gear_url` keeps the restrained `Featured Item` / `View Look` button.
+Add a new object to the array, save, and refresh the page. The top navigation filters are **All · Socks · Style · Gear · Goods** (slugs `all` / `socks` / `style` / `gear` / `goods`). Legacy category names and URL parameters (`style & accessories`, `daily essentials`, `sports gear`, `affiliate`, `cart`, `inquiry`, `?category=...`, `?cat=...`, `?utm_campaign=...`) are mapped to the new slugs automatically. Each card gets a non-sequential three-character code — category letter plus two digits (for example `S42`) — and shows that code plus 3-5 tags; titles are not shown on cards. Set `code` explicitly in the data to control it, or omit it and a stable non-sequential code is generated automatically. The code is also included automatically in email inquiries, so a title is optional. Affiliate cards show a **Search Amazon (opens in a new tab) ↗** button built from the item's title/tags, or **View at Amazon (opens in a new tab) ↗** when `amazon_url`, `asin`, or an Amazon product `gear_url` is set. A non-Amazon `gear_url` keeps the restrained `Featured Item` / `View Look` button.
 
 For photo sets, put the files under `assets/posts/<group>/` and add both `cover` and the full `images` array. In a CSV/Google Sheets row, separate multiple image URLs with `|` (pipe). Every card opens an in-page lightbox with previous/next navigation.
 
-The current included photo groups are:
+The current included photo groups cover the new categories:
 
-- Style: `playful-maid/` (4), `field-portrait/` (4), plus 3 lipstick `style-*` groups (lipstick swatches); unused folders: `outdoor-spring/`, `autumn-commute/`, `milk-white-ride/`
-- Style (AMINA socks): 20 `style-amina-*` groups (82 photos of in-stock women's socks imported from Ametsuchi, each with listed price)
+- Socks: leg warmers, crew/ankle/garter socks, tights and leg-focused looks
+- Style: men's tailoring, outerwear and outfit sets
+- Gear: table tennis blades/rubber, badminton racket, plus future watches and watch accessories
+- Goods: perfume, lipstick/beauty, razor/grooming and car goods
 
 ### Order support and contact address
 
@@ -93,7 +95,7 @@ The script fetches the CSV or JSON first and falls back to the inline data if th
 
 The page reads `utm_source` and `utm_campaign` from the URL and stores them as `data-utm-source` / `data-utm-campaign` on `<html>` for analytics.
 
-- `?utm_source=yt&utm_campaign=style` → opens on **Style**
+- `?utm_source=yt&utm_campaign=style` → opens on **Style** (legacy campaign names such as `daily`, `sports`, `lookbook` are mapped too)
 
 `lookbook` and `visual` are also accepted as campaign aliases.
 

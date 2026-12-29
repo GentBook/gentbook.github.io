@@ -1809,9 +1809,10 @@
 
         <nav class="tabs" id="category-tabs" role="tablist" aria-label="Product categories">
           <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="affiliate">Style &amp; Accessories</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="cart">Daily Essentials</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="inquiry">Sports Gear</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="socks">Socks</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="style">Style</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="gear">Gear</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="goods">Goods</button>
         </nav>
 
         <form class="search-form" id="search-form" role="search">
@@ -1955,7 +1956,7 @@
     Inline content data.
     Fields:
       title       — optional internal title (not displayed on cards)
-      category    — style / daily / sports
+      category    — socks / style / gear / goods
       mode        — "affiliate" (default) | "cart" | "inquiry"
       code        — optional three-character ID (letter + two digits), e.g. W37 / A52 / S42
       cover       — 4:5 cover image URL (defaults to the first image in images)
@@ -1973,9 +1974,9 @@
   [
     {
       "title": "Black Maid Dress with White Tights",
-      "category": "style",
-      "mode": "affiliate",
+      "category": "socks",
       "code": "S71",
+      "mode": "affiliate",
       "cover": "assets/posts/playful-maid/01.webp",
       "gear_url": "",
       "images": [
@@ -1993,9 +1994,9 @@
     },
     {
       "title": "White Lace Romper Outdoor Portrait",
-      "category": "style",
-      "mode": "affiliate",
+      "category": "socks",
       "code": "S55",
+      "mode": "affiliate",
       "cover": "assets/posts/field-portrait/01.webp",
       "gear_url": "",
       "images": [
@@ -2013,9 +2014,9 @@
     },
     {
       "title": "Red Lipstick · Warm Tone Swatch",
-      "category": "style",
-      "mode": "affiliate",
+      "category": "goods",
       "code": "S34",
+      "mode": "affiliate",
       "cover": "assets/posts/style-red-lipstick-warm-tone-swatch-171351/01.webp",
       "gear_url": "",
       "images": [
@@ -2031,9 +2032,9 @@
     },
     {
       "title": "Nude Pink Lipstick · Swatch",
-      "category": "style",
-      "mode": "affiliate",
+      "category": "goods",
       "code": "S86",
+      "mode": "affiliate",
       "cover": "assets/posts/style-nude-pink-lipstick-swatch-171356/01.webp",
       "gear_url": "",
       "images": [
@@ -2049,9 +2050,9 @@
     },
     {
       "title": "Glossy Berry Lipstick · Close-Up",
-      "category": "style",
-      "mode": "affiliate",
+      "category": "goods",
       "code": "S12",
+      "mode": "affiliate",
       "cover": "assets/posts/style-glossy-berry-lipstick-close-up-171403/01.webp",
       "gear_url": "",
       "images": [
@@ -2067,7 +2068,8 @@
     },
     {
       "title": "White Knit Slouch Leg Warmers",
-      "category": "style",
+      "category": "socks",
+      "code": "S46",
       "mode": "affiliate",
       "cover": "assets/posts/style-leg-warmers-7688298523423547866/01.webp",
       "gear_url": "",
@@ -2085,7 +2087,8 @@
     },
     {
       "title": "French Lace Crew Socks",
-      "category": "style",
+      "category": "socks",
+      "code": "S06",
       "mode": "affiliate",
       "cover": "assets/posts/style-french-lace-socks-7385406737039265060/01.webp",
       "gear_url": "",
@@ -2105,7 +2108,8 @@
     },
     {
       "title": "Black Knit Slouch Leg Warmers",
-      "category": "style",
+      "category": "socks",
+      "code": "S15",
       "mode": "affiliate",
       "cover": "assets/posts/style-black-slouch-leg-warmers-7680514639481962162/01.webp",
       "gear_url": "",
@@ -2124,7 +2128,8 @@
     },
     {
       "title": "Grey & Cream Knit Slouch Leg Warmers",
-      "category": "style",
+      "category": "socks",
+      "code": "S16",
       "mode": "affiliate",
       "cover": "assets/posts/style-grey-cream-slouch-leg-warmers-7681993940203499123/01.webp",
       "gear_url": "",
@@ -2142,7 +2147,8 @@
     },
     {
       "title": "Sheer Ankle Socks - Black & White",
-      "category": "style",
+      "category": "socks",
+      "code": "S92",
       "mode": "affiliate",
       "cover": "assets/posts/style-sheer-ankle-socks-7131248949146488075/01.webp",
       "gear_url": "",
@@ -2160,7 +2166,8 @@
     },
     {
       "title": "Garter Socks - White Sheer",
-      "category": "style",
+      "category": "socks",
+      "code": "S50",
       "mode": "affiliate",
       "cover": "assets/posts/style-white-sheer-garter-socks-7151751620705930499/01.webp",
       "gear_url": "",
@@ -2181,7 +2188,8 @@
     },
     {
       "title": "Tibhar Hao Shuai Table Tennis Blade",
-      "category": "sports",
+      "category": "gear",
+      "code": "R73",
       "mode": "inquiry",
       "cover": "assets/posts/sports-tibhar-hao-shuai-blade/01.webp",
       "gear_url": "",
@@ -2208,7 +2216,8 @@
     },
     {
       "title": "Black Sheer Tights - Car Interior Look",
-      "category": "style",
+      "category": "socks",
+      "code": "S88",
       "mode": "affiliate",
       "cover": "assets/posts/style-black-sheer-tights-car-7261204187688521019/01.webp",
       "gear_url": "",
@@ -2228,6 +2237,7 @@
     {
       "title": "French Tweed Jacket & White Dress Look",
       "category": "style",
+      "code": "S04",
       "mode": "affiliate",
       "cover": "assets/posts/style-french-tweed-jacket-white-dress-7479366209679428899/01.webp",
       "gear_url": "",
@@ -2250,6 +2260,7 @@
     {
       "title": "Black Cardigan & Short Skirt OOTD",
       "category": "style",
+      "code": "S97",
       "mode": "affiliate",
       "cover": "assets/posts/style-cardigan-short-skirt-7641159266427112546/01.webp",
       "gear_url": "",
@@ -2270,7 +2281,8 @@
     },
     {
       "title": "White Shirt & Black Mini Skirt OOTD",
-      "category": "style",
+      "category": "socks",
+      "code": "S62",
       "mode": "affiliate",
       "cover": "assets/posts/style-white-shirt-mini-skirt-7703124850759466639/01.webp",
       "gear_url": "",
@@ -2291,7 +2303,8 @@
     },
     {
       "title": "Rotation King Table Tennis Blade Setup",
-      "category": "sports",
+      "category": "gear",
+      "code": "R48",
       "mode": "inquiry",
       "cover": "assets/posts/sports-rotation-king-blade-7720881402623789480/01.webp",
       "gear_url": "",
@@ -2312,7 +2325,8 @@
     },
     {
       "title": "Red Long Pips Table Tennis Rubber",
-      "category": "sports",
+      "category": "gear",
+      "code": "R56",
       "mode": "inquiry",
       "cover": "assets/posts/sports-red-long-pips-rubber-7722770326060598179/01.webp",
       "gear_url": "",
@@ -2336,7 +2350,8 @@
     },
     {
       "title": "Custom Table Tennis Blade Handle Swap",
-      "category": "sports",
+      "category": "gear",
+      "code": "R84",
       "mode": "inquiry",
       "cover": "assets/posts/sports-custom-handle-blade-7723462673958265935/01.webp",
       "gear_url": "",
@@ -2356,6 +2371,7 @@
     {
       "title": "Navy Jacket & Light Jeans Outfit",
       "category": "style",
+      "code": "S09",
       "mode": "affiliate",
       "cover": "assets/posts/style-navy-jacket-light-jeans-7704239895498256502/01.webp",
       "gear_url": "",
@@ -2374,6 +2390,7 @@
     {
       "title": "Burgundy Zip Jacket Outfit",
       "category": "style",
+      "code": "S96",
       "mode": "affiliate",
       "cover": "assets/posts/style-burgundy-zip-jacket-7722823569691971190/01.webp",
       "gear_url": "",
@@ -2392,6 +2409,7 @@
     {
       "title": "Navy Puffer & White Pants Outfit",
       "category": "style",
+      "code": "S78",
       "mode": "affiliate",
       "cover": "assets/posts/style-navy-puffer-white-pants-7723165733647388651/01.webp",
       "gear_url": "",
@@ -2410,6 +2428,7 @@
     {
       "title": "White Puffer Jacket & Jeans Outfit",
       "category": "style",
+      "code": "S81",
       "mode": "affiliate",
       "cover": "assets/posts/style-white-puffer-jeans-7723979663625878953/01.webp",
       "gear_url": "",
@@ -2429,7 +2448,8 @@
     },
     {
       "title": "Giorgio Armani Acqua di Gio Pour Homme",
-      "category": "style",
+      "category": "goods",
+      "code": "S03",
       "mode": "affiliate",
       "cover": "assets/posts/style-armani-acqua-di-gio-7428030514407279907/01.webp",
       "gear_url": "",
@@ -2448,7 +2468,8 @@
     },
     {
       "title": "Burberry Goddess Eau de Parfum",
-      "category": "style",
+      "category": "goods",
+      "code": "S72",
       "mode": "affiliate",
       "cover": "assets/posts/style-burberry-goddess-7621446101158633445/01.webp",
       "gear_url": "",
@@ -2466,7 +2487,8 @@
     },
     {
       "title": "Gucci Flora Gorgeous Gardenia Perfume",
-      "category": "style",
+      "category": "goods",
+      "code": "S07",
       "mode": "affiliate",
       "cover": "assets/posts/style-gucci-floral-perfume-7621891370269591525/01.webp",
       "gear_url": "",
@@ -2486,7 +2508,8 @@
     },
     {
       "title": "Butterfly Boll ALC Table Tennis Blade",
-      "category": "sports",
+      "category": "gear",
+      "code": "R55",
       "mode": "inquiry",
       "cover": "assets/posts/sports-boll-alc-blade/01.webp",
       "gear_url": "",
@@ -2514,6 +2537,7 @@
     {
       "title": "White Linen 1930s Three-Piece Suit",
       "category": "style",
+      "code": "S05",
       "mode": "affiliate",
       "cover": "assets/posts/style-white-linen-1930s-suit-7663871452907704955/01.webp",
       "gear_url": "",
@@ -2534,6 +2558,7 @@
     {
       "title": "1930s Wide-Shoulder Suit",
       "category": "style",
+      "code": "S13",
       "mode": "affiliate",
       "cover": "assets/posts/style-1930s-wide-shoulder-suit-7697636039536481201/01.webp",
       "gear_url": "",
@@ -2554,6 +2579,7 @@
     {
       "title": "Navy Balmacaan Trench Coat",
       "category": "style",
+      "code": "S01",
       "mode": "affiliate",
       "cover": "assets/posts/style-balmacaan-trench-coat-7722117051661682289/01.webp",
       "gear_url": "",
@@ -2573,7 +2599,8 @@
     },
     {
       "title": "Leaf Razor Metal Safety Razor",
-      "category": "daily",
+      "category": "goods",
+      "code": "D26",
       "mode": "cart",
       "cover": "assets/posts/daily-leaf-razor-7617665583814946482/01.webp",
       "gear_url": "",
@@ -2598,9 +2625,9 @@
     },
     {
       "title": "Daily Essentials Razor Replacement Blades — 4 Pack",
-      "category": "daily",
-      "mode": "cart",
+      "category": "goods",
       "code": "D01",
+      "mode": "cart",
       "cover": "assets/posts/examples/razor-blades.svg",
       "gear_url": "",
       "paypalUrl": "",
@@ -2619,9 +2646,9 @@
     },
     {
       "title": "Custom Carbon Badminton Racket",
-      "category": "sports",
-      "mode": "inquiry",
+      "category": "gear",
       "code": "R01",
+      "mode": "inquiry",
       "cover": "assets/posts/examples/badminton-racket.svg",
       "gear_url": "",
       "images": [
@@ -2662,21 +2689,44 @@
       const AFFILIATE_TAG = "";
 
       const CATEGORY_LABELS = {
-        style: "Style & Accessories",
-        daily: "Daily Essentials",
-        sports: "Sports Gear"
+        socks: "Socks",
+        style: "Style",
+        gear: "Gear",
+        goods: "Goods"
       };
 
       const CATEGORY_PREFIXES = {
+        socks: "S",
         style: "S",
-        daily: "D",
-        sports: "R"
+        gear: "G",
+        goods: "D"
       };
 
-      const CAMPAIGN_FILTERS = {
-        style: "affiliate",
-        lookbook: "affiliate",
-        visual: "affiliate"
+      const FILTER_ALIASES = {
+        all: "all",
+        socks: "socks",
+        sock: "socks",
+        style: "style",
+        "style & accessories": "style",
+        "style-accessories": "style",
+        "style-and-accessories": "style",
+        "style_accessories": "style",
+        affiliate: "style",
+        lookbook: "style",
+        visual: "style",
+        gear: "gear",
+        sports: "gear",
+        "sports gear": "gear",
+        "sports-gear": "gear",
+        "sports_gear": "gear",
+        inquiry: "gear",
+        goods: "goods",
+        daily: "goods",
+        "daily essentials": "goods",
+        "daily-essentials": "goods",
+        "daily_essentials": "goods",
+        essentials: "goods",
+        cart: "goods"
       };
 
       const params = new URLSearchParams(window.location.search);
@@ -2732,9 +2782,10 @@
 
       function normalizeCategory(value) {
         const c = String(value || "").trim().toLowerCase();
-        if (c === "style" || c === "lookbook" || c === "visual") return "style";
-        if (c === "daily" || c === "daily essentials" || c === "daily-essentials" || c === "essentials") return "daily";
-        if (c === "sports" || c === "sports gear" || c === "sports-gear" || c === "gear") return "sports";
+        if (c === "socks" || c === "sock") return "socks";
+        if (c === "style" || c === "lookbook" || c === "visual" || c === "style & accessories" || c === "style-accessories" || c === "style-and-accessories") return "style";
+        if (c === "gear" || c === "sports" || c === "sports gear" || c === "sports-gear") return "gear";
+        if (c === "goods" || c === "daily" || c === "daily essentials" || c === "daily-essentials" || c === "essentials") return "goods";
         return "";
       }
 
@@ -2803,17 +2854,24 @@
       }
 
 
-      function campaignToFilter(raw) {
-        const c = String(raw || "").trim().toLowerCase();
+      function normalizeFilter(raw) {
+        let c = String(raw || "").trim().toLowerCase();
         if (!c) return "all";
-        const keys = Object.keys(CAMPAIGN_FILTERS);
+        try { c = decodeURIComponent(c); } catch (e) {}
+        if (FILTER_ALIASES[c]) return FILTER_ALIASES[c];
+        const compact = c.replace(/[\s_]+/g, "-").replace(/-+/g, "-");
+        if (FILTER_ALIASES[compact]) return FILTER_ALIASES[compact];
+        const keys = Object.keys(FILTER_ALIASES);
         for (let i = 0; i < keys.length; i += 1) {
           const key = keys[i];
-          if (c === key || c.indexOf(key + "_") === 0 || c.indexOf(key + "-") === 0) {
-            return CAMPAIGN_FILTERS[key];
-          }
+          if (key === "all" || key.length < 3) continue;
+          if (c.indexOf(key + "_") === 0 || c.indexOf(key + "-") === 0) return FILTER_ALIASES[key];
         }
         return "all";
+      }
+
+      function campaignToFilter(raw) {
+        return normalizeFilter(raw || "all");
       }
 
       function parseCSV(text) {
@@ -3060,7 +3118,7 @@
         const tagsMarkup = tags.map(function (tag) {
           return '<span class="card__tag-item">' + escapeHtml(tag) + '</span>';
         }).join("");
-        const gearLabel = category === "style" ? "View Look" : "Featured Item";
+        const gearLabel = (category === "style" || category === "socks") ? "View Look" : "Featured Item";
         const anchorId = anchorFor(item, index, code);
         galleries[index] = { title: entryTitle, code: code, category: CATEGORY_LABELS[category] + " · " + code, images: galleryImages };
         mailEntries[index] = {
@@ -3144,8 +3202,8 @@
       }
 
       function applyFilter(filter) {
-        state.filter = filter;
-        const activeFilter = filter === "style" ? "affiliate" : filter;
+        const activeFilter = normalizeFilter(filter);
+        state.filter = activeFilter;
         tabs.forEach(function (tab) {
           const active = tab.getAttribute("data-filter") === activeFilter;
           tab.classList.toggle("is-active", active);
@@ -3156,8 +3214,8 @@
         const terms = String(state.query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
         let visible = 0;
         state.cards.forEach(function (card) {
-          const cardMode = card.getAttribute("data-mode") || "affiliate";
-          const categoryOK = activeFilter === "all" || cardMode === activeFilter;
+          const cardCategory = card.getAttribute("data-category") || "";
+          const categoryOK = activeFilter === "all" || cardCategory === activeFilter;
           const hay = (card.getAttribute("data-search") || "").toLowerCase();
           const queryOK = terms.every(function (term) { return hay.indexOf(term) !== -1; });
           const show = categoryOK && queryOK;
@@ -4305,7 +4363,17 @@
         }).join("");
         state.cards = Array.prototype.slice.call(grid.querySelectorAll(".card"));
         bindImageFallback();
-        applyFilter(campaignToFilter(utmCampaign));
+        const urlFilterRaw = params.get("filter") || params.get("category") || params.get("cat") || params.get("type") || "";
+        const initialFilter = normalizeFilter(urlFilterRaw || utmCampaign || "all");
+        if (urlFilterRaw) {
+          try {
+            const next = new URLSearchParams(params);
+            ["category", "cat", "type"].forEach(function (k) { next.delete(k); });
+            next.set("filter", initialFilter);
+            window.history.replaceState({}, "", window.location.pathname + "?" + next.toString() + window.location.hash);
+          } catch (e) {}
+        }
+        applyFilter(initialFilter);
         if (adminMode) restoreAdminSession();
       }
 
