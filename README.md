@@ -27,12 +27,13 @@ Each card uses these fields:
 | `code` | no | Non-sequential three-character ID, letter + two digits (e.g. `S42`); auto-generated when omitted |
 | `cover` | optional | Cover image URL, cropped uniformly to 1:1; defaults to the first image |
 | `tags` | yes | Array of 3-5 short labels shown with the auto-generated card number (in CSV, separate with `|`) |
-| `gear_url` | no | Affiliate or featured-item URL; leave empty to hide the button |
+| `gear_url` | no | Affiliate or featured-item URL; Amazon product link shows **View at Amazon**, non-Amazon link shows the featured-item button |
+| `amazon_url` / `asin` | no | Optional direct Amazon product URL or 10-character ASIN; when present, shows **View at Amazon** |
 | `images` | yes | Array of photo URLs; every card opens a full-screen gallery |
 | `price` | no | Optional listed price; if present, the email asks for details / purchase link; if empty, it asks for details / purchase price |
 | `email_subject` | no | Optional custom email subject; leave empty to generate it automatically |
 
-Add a new object to the array, save, and refresh the page. Each card gets a non-sequential three-character code — category letter plus two digits (for example `S42`) — and shows that code plus 3-5 tags; titles are not shown on cards. Set `code` explicitly in the data to control it, or omit it and a stable non-sequential code is generated automatically. The code is also included automatically in email inquiries, so a title is optional. A card with `gear_url` set shows a restrained `Featured Item` or `View Look` button; an empty `gear_url` renders no button.
+Add a new object to the array, save, and refresh the page. Each card gets a non-sequential three-character code — category letter plus two digits (for example `S42`) — and shows that code plus 3-5 tags; titles are not shown on cards. Set `code` explicitly in the data to control it, or omit it and a stable non-sequential code is generated automatically. The code is also included automatically in email inquiries, so a title is optional. Affiliate cards show a **Search Amazon (opens in a new tab) ↗** button built from the item's title/tags, or **View at Amazon (opens in a new tab) ↗** when `amazon_url`, `asin`, or an Amazon product `gear_url` is set. A non-Amazon `gear_url` keeps the restrained `Featured Item` / `View Look` button.
 
 For photo sets, put the files under `assets/posts/<group>/` and add both `cover` and the full `images` array. In a CSV/Google Sheets row, separate multiple image URLs with `|` (pipe). Every card opens an in-page lightbox with previous/next navigation.
 
@@ -82,7 +83,7 @@ const CONFIG = {
 For Google Sheets:
 
 1. Make a sheet with the header row `title,category,code,cover,tags,gear_url,images,price,email_subject`.
-2. Fill one row per card.
+2. Fill one row per card. Optional direct Amazon product columns can be added as `amazon_url` or `asin`.
 3. Choose **File → Share → Publish to web**, select the sheet and **CSV**, then publish.
 4. Paste the published CSV URL into `CONFIG.csvUrl`.
 

@@ -708,6 +708,20 @@
       outline-offset: 2px;
     }
 
+    .card__similar .card__new-tab {
+      font-size: 0.92em;
+      font-weight: 500;
+      letter-spacing: 0;
+      opacity: 0.82;
+      white-space: nowrap;
+    }
+
+    .card__similar .card__ext-arrow {
+      font-size: 10px;
+      line-height: 1;
+      margin-left: 1px;
+    }
+
     .empty-state {
       margin: 0;
       padding: 56px 0;
@@ -1946,111 +1960,17 @@
       code        — optional three-character ID (letter + two digits), e.g. W37 / A52 / S42
       cover       — 4:5 cover image URL (defaults to the first image in images)
       tags        — array of 3-5 short labels shown with the card number
-      gear_url    — optional affiliate / featured-item URL; leave empty to hide the button
+      gear_url    — optional affiliate / featured-item URL; an Amazon product link shows "View at Amazon", a non-Amazon link shows the featured-item button
       paypalUrl   — optional direct PayPal payment link for cart-mode items
       videoUrl    — optional YouTube styling-video URL; when present, the card also shows "Watch Styling Video"
+      amazon_url  — optional direct Amazon product URL; shows "View at Amazon" (asin is also accepted)
       images      — required photo array; every card opens a full-screen gallery
       price       — optional internal price value (not displayed on public cards)
       email_subject — optional custom email subject; empty = generated automatically
       Card codes are non-sequential three-character IDs (category letter + two digits). Set "code" explicitly, or leave it out and one is generated automatically.
   -->
-  <!-- TEMP PREVIEW EXAMPLES: the last 2 items below (razor replacement blades / badminton racket) are temporary sample data for "cart" and "inquiry" modes. Remove before production. -->
   <script type="application/json" id="content-data">
   [
-    {
-      "title": "Black Maid Dress with White Tights",
-      "category": "style",
-      "mode": "affiliate",
-      "code": "S71",
-      "cover": "assets/posts/playful-maid/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/playful-maid/01.webp",
-        "assets/posts/playful-maid/02.webp",
-        "assets/posts/playful-maid/03.webp",
-        "assets/posts/playful-maid/04.webp"
-      ],
-      "tags": [
-        "Maid Dress",
-        "White Tights",
-        "Costume",
-        "Studio"
-      ]
-    },
-    {
-      "title": "White Lace Romper Outdoor Portrait",
-      "category": "style",
-      "mode": "affiliate",
-      "code": "S55",
-      "cover": "assets/posts/field-portrait/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/field-portrait/01.webp",
-        "assets/posts/field-portrait/02.webp",
-        "assets/posts/field-portrait/03.webp",
-        "assets/posts/field-portrait/04.webp"
-      ],
-      "tags": [
-        "White Lace",
-        "Romper",
-        "White Tights",
-        "Outdoor"
-      ]
-    },
-    {
-      "title": "Red Lipstick · Warm Tone Swatch",
-      "category": "style",
-      "mode": "affiliate",
-      "code": "S34",
-      "cover": "assets/posts/style-red-lipstick-warm-tone-swatch-171351/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-red-lipstick-warm-tone-swatch-171351/01.webp",
-        "assets/posts/style-red-lipstick-warm-tone-swatch-171351/02.webp"
-      ],
-      "tags": [
-        "Lipstick",
-        "Red",
-        "Warm Tone",
-        "Beauty"
-      ]
-    },
-    {
-      "title": "Nude Pink Lipstick · Swatch",
-      "category": "style",
-      "mode": "affiliate",
-      "code": "S86",
-      "cover": "assets/posts/style-nude-pink-lipstick-swatch-171356/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-nude-pink-lipstick-swatch-171356/01.webp",
-        "assets/posts/style-nude-pink-lipstick-swatch-171356/02.webp"
-      ],
-      "tags": [
-        "Lipstick",
-        "Nude Pink",
-        "Swatch",
-        "Beauty"
-      ]
-    },
-    {
-      "title": "Glossy Berry Lipstick · Close-Up",
-      "category": "style",
-      "mode": "affiliate",
-      "code": "S12",
-      "cover": "assets/posts/style-glossy-berry-lipstick-close-up-171403/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-glossy-berry-lipstick-close-up-171403/01.webp",
-        "assets/posts/style-glossy-berry-lipstick-close-up-171403/02.webp"
-      ],
-      "tags": [
-        "Lipstick",
-        "Berry",
-        "Glossy",
-        "Beauty"
-      ]
-    },
     {
       "title": "White Knit Slouch Leg Warmers",
       "category": "style",
@@ -2166,33 +2086,6 @@
       ]
     },
     {
-      "title": "Tibhar Hao Shuai Table Tennis Blade",
-      "category": "sports",
-      "mode": "inquiry",
-      "cover": "assets/posts/sports-tibhar-hao-shuai-blade/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/sports-tibhar-hao-shuai-blade/01.webp",
-        "assets/posts/sports-tibhar-hao-shuai-blade/02.webp",
-        "assets/posts/sports-tibhar-hao-shuai-blade/03.webp",
-        "assets/posts/sports-tibhar-hao-shuai-blade/04.webp",
-        "assets/posts/sports-tibhar-hao-shuai-blade/05.webp",
-        "assets/posts/sports-tibhar-hao-shuai-blade/06.webp",
-        "assets/posts/sports-tibhar-hao-shuai-blade/07.webp",
-        "assets/posts/sports-tibhar-hao-shuai-blade/08.webp",
-        "assets/posts/sports-tibhar-hao-shuai-blade/09.webp"
-      ],
-      "tags": [
-        "Table Tennis",
-        "Blade",
-        "Tibhar",
-        "Hao Shuai",
-        "Sports Gear"
-      ],
-      "price": "Custom Quote",
-      "brand": "Tibhar"
-    },
-    {
       "title": "Black Sheer Tights - Car Interior Look",
       "category": "style",
       "mode": "affiliate",
@@ -2210,418 +2103,6 @@
         "Women",
         "OOTD"
       ]
-    },
-    {
-      "title": "French Tweed Jacket & White Dress Look",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-french-tweed-jacket-white-dress-7479366209679428899/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-french-tweed-jacket-white-dress-7479366209679428899/01.webp",
-        "assets/posts/style-french-tweed-jacket-white-dress-7479366209679428899/02.webp",
-        "assets/posts/style-french-tweed-jacket-white-dress-7479366209679428899/03.webp",
-        "assets/posts/style-french-tweed-jacket-white-dress-7479366209679428899/04.webp",
-        "assets/posts/style-french-tweed-jacket-white-dress-7479366209679428899/05.webp",
-        "assets/posts/style-french-tweed-jacket-white-dress-7479366209679428899/06.webp"
-      ],
-      "tags": [
-        "Tweed Jacket",
-        "White Dress",
-        "French",
-        "Women",
-        "OOTD"
-      ]
-    },
-    {
-      "title": "Black Cardigan & Short Skirt OOTD",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-cardigan-short-skirt-7641159266427112546/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-cardigan-short-skirt-7641159266427112546/01.webp",
-        "assets/posts/style-cardigan-short-skirt-7641159266427112546/02.webp",
-        "assets/posts/style-cardigan-short-skirt-7641159266427112546/03.webp",
-        "assets/posts/style-cardigan-short-skirt-7641159266427112546/04.webp",
-        "assets/posts/style-cardigan-short-skirt-7641159266427112546/05.webp"
-      ],
-      "tags": [
-        "Cardigan",
-        "Short Skirt",
-        "Black",
-        "Women",
-        "OOTD"
-      ]
-    },
-    {
-      "title": "White Shirt & Black Mini Skirt OOTD",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-white-shirt-mini-skirt-7703124850759466639/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-white-shirt-mini-skirt-7703124850759466639/01.webp",
-        "assets/posts/style-white-shirt-mini-skirt-7703124850759466639/02.webp",
-        "assets/posts/style-white-shirt-mini-skirt-7703124850759466639/03.webp",
-        "assets/posts/style-white-shirt-mini-skirt-7703124850759466639/04.webp",
-        "assets/posts/style-white-shirt-mini-skirt-7703124850759466639/05.webp"
-      ],
-      "tags": [
-        "White Shirt",
-        "Mini Skirt",
-        "White Socks",
-        "Women",
-        "OOTD"
-      ]
-    },
-    {
-      "title": "Rotation King Table Tennis Blade Setup",
-      "category": "sports",
-      "mode": "inquiry",
-      "cover": "assets/posts/sports-rotation-king-blade-7720881402623789480/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/sports-rotation-king-blade-7720881402623789480/01.webp",
-        "assets/posts/sports-rotation-king-blade-7720881402623789480/02.webp",
-        "assets/posts/sports-rotation-king-blade-7720881402623789480/03.webp",
-        "assets/posts/sports-rotation-king-blade-7720881402623789480/04.webp"
-      ],
-      "tags": [
-        "Table Tennis",
-        "Blade",
-        "Long Pips",
-        "Custom Setup",
-        "Sports Gear"
-      ],
-      "price": "Custom Quote"
-    },
-    {
-      "title": "Red Long Pips Table Tennis Rubber",
-      "category": "sports",
-      "mode": "inquiry",
-      "cover": "assets/posts/sports-red-long-pips-rubber-7722770326060598179/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/sports-red-long-pips-rubber-7722770326060598179/01.webp",
-        "assets/posts/sports-red-long-pips-rubber-7722770326060598179/02.webp",
-        "assets/posts/sports-red-long-pips-rubber-7722770326060598179/03.webp",
-        "assets/posts/sports-red-long-pips-rubber-7722770326060598179/04.webp",
-        "assets/posts/sports-red-long-pips-rubber-7722770326060598179/05.webp",
-        "assets/posts/sports-red-long-pips-rubber-7722770326060598179/06.webp",
-        "assets/posts/sports-red-long-pips-rubber-7722770326060598179/07.webp"
-      ],
-      "tags": [
-        "Table Tennis",
-        "Rubber",
-        "Long Pips",
-        "Red",
-        "Sports Gear"
-      ],
-      "price": "Custom Quote"
-    },
-    {
-      "title": "Custom Table Tennis Blade Handle Swap",
-      "category": "sports",
-      "mode": "inquiry",
-      "cover": "assets/posts/sports-custom-handle-blade-7723462673958265935/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/sports-custom-handle-blade-7723462673958265935/01.webp",
-        "assets/posts/sports-custom-handle-blade-7723462673958265935/02.webp"
-      ],
-      "tags": [
-        "Table Tennis",
-        "Blade",
-        "Custom Handle",
-        "Long Pips",
-        "Sports Gear"
-      ],
-      "price": "Custom Quote"
-    },
-    {
-      "title": "Navy Jacket & Light Jeans Outfit",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-navy-jacket-light-jeans-7704239895498256502/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-navy-jacket-light-jeans-7704239895498256502/01.webp",
-        "assets/posts/style-navy-jacket-light-jeans-7704239895498256502/02.webp"
-      ],
-      "tags": [
-        "Navy Jacket",
-        "Light Jeans",
-        "Men",
-        "Casual",
-        "OOTD"
-      ]
-    },
-    {
-      "title": "Burgundy Zip Jacket Outfit",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-burgundy-zip-jacket-7722823569691971190/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-burgundy-zip-jacket-7722823569691971190/01.webp",
-        "assets/posts/style-burgundy-zip-jacket-7722823569691971190/02.webp"
-      ],
-      "tags": [
-        "Burgundy Jacket",
-        "Zip Jacket",
-        "Men",
-        "Business",
-        "OOTD"
-      ]
-    },
-    {
-      "title": "Navy Puffer & White Pants Outfit",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-navy-puffer-white-pants-7723165733647388651/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-navy-puffer-white-pants-7723165733647388651/01.webp",
-        "assets/posts/style-navy-puffer-white-pants-7723165733647388651/02.webp"
-      ],
-      "tags": [
-        "Navy Puffer",
-        "White Pants",
-        "Men",
-        "Winter",
-        "OOTD"
-      ]
-    },
-    {
-      "title": "White Puffer Jacket & Jeans Outfit",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-white-puffer-jeans-7723979663625878953/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-white-puffer-jeans-7723979663625878953/01.webp",
-        "assets/posts/style-white-puffer-jeans-7723979663625878953/02.webp",
-        "assets/posts/style-white-puffer-jeans-7723979663625878953/03.webp",
-        "assets/posts/style-white-puffer-jeans-7723979663625878953/04.webp"
-      ],
-      "tags": [
-        "White Puffer",
-        "Jeans",
-        "Men",
-        "Winter",
-        "OOTD"
-      ]
-    },
-    {
-      "title": "Giorgio Armani Acqua di Gio Pour Homme",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-armani-acqua-di-gio-7428030514407279907/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-armani-acqua-di-gio-7428030514407279907/01.webp",
-        "assets/posts/style-armani-acqua-di-gio-7428030514407279907/02.webp"
-      ],
-      "tags": [
-        "Perfume",
-        "Armani",
-        "Acqua di Gio",
-        "Men",
-        "Fragrance"
-      ],
-      "brand": "Armani"
-    },
-    {
-      "title": "Burberry Goddess Eau de Parfum",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-burberry-goddess-7621446101158633445/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-burberry-goddess-7621446101158633445/01.webp"
-      ],
-      "tags": [
-        "Perfume",
-        "Burberry",
-        "Goddess",
-        "Women",
-        "Vanilla"
-      ],
-      "brand": "Burberry"
-    },
-    {
-      "title": "Gucci Flora Gorgeous Gardenia Perfume",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-gucci-floral-perfume-7621891370269591525/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-gucci-floral-perfume-7621891370269591525/01.webp",
-        "assets/posts/style-gucci-floral-perfume-7621891370269591525/02.webp",
-        "assets/posts/style-gucci-floral-perfume-7621891370269591525/03.webp"
-      ],
-      "tags": [
-        "Perfume",
-        "Gucci",
-        "Floral",
-        "Women",
-        "Fragrance"
-      ],
-      "brand": "Gucci"
-    },
-    {
-      "title": "Butterfly Boll ALC Table Tennis Blade",
-      "category": "sports",
-      "mode": "inquiry",
-      "cover": "assets/posts/sports-boll-alc-blade/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/sports-boll-alc-blade/01.webp",
-        "assets/posts/sports-boll-alc-blade/02.webp",
-        "assets/posts/sports-boll-alc-blade/03.webp",
-        "assets/posts/sports-boll-alc-blade/04.webp",
-        "assets/posts/sports-boll-alc-blade/05.webp",
-        "assets/posts/sports-boll-alc-blade/06.webp",
-        "assets/posts/sports-boll-alc-blade/07.webp",
-        "assets/posts/sports-boll-alc-blade/08.webp",
-        "assets/posts/sports-boll-alc-blade/09.webp"
-      ],
-      "tags": [
-        "Table Tennis",
-        "Blade",
-        "Boll ALC",
-        "Carbon",
-        "Sports Gear"
-      ],
-      "price": "Custom Quote",
-      "brand": "Butterfly"
-    },
-    {
-      "title": "White Linen 1930s Three-Piece Suit",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-white-linen-1930s-suit-7663871452907704955/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-white-linen-1930s-suit-7663871452907704955/01.webp",
-        "assets/posts/style-white-linen-1930s-suit-7663871452907704955/02.webp",
-        "assets/posts/style-white-linen-1930s-suit-7663871452907704955/03.webp",
-        "assets/posts/style-white-linen-1930s-suit-7663871452907704955/04.webp"
-      ],
-      "tags": [
-        "White Suit",
-        "Linen",
-        "1930s",
-        "Men",
-        "Tailoring"
-      ]
-    },
-    {
-      "title": "1930s Wide-Shoulder Suit",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-1930s-wide-shoulder-suit-7697636039536481201/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-1930s-wide-shoulder-suit-7697636039536481201/01.webp",
-        "assets/posts/style-1930s-wide-shoulder-suit-7697636039536481201/02.webp",
-        "assets/posts/style-1930s-wide-shoulder-suit-7697636039536481201/03.webp",
-        "assets/posts/style-1930s-wide-shoulder-suit-7697636039536481201/04.webp"
-      ],
-      "tags": [
-        "Suit",
-        "1930s",
-        "Wide Shoulder",
-        "Men",
-        "Tailoring"
-      ]
-    },
-    {
-      "title": "Navy Balmacaan Trench Coat",
-      "category": "style",
-      "mode": "affiliate",
-      "cover": "assets/posts/style-balmacaan-trench-coat-7722117051661682289/01.webp",
-      "gear_url": "",
-      "images": [
-        "assets/posts/style-balmacaan-trench-coat-7722117051661682289/01.webp",
-        "assets/posts/style-balmacaan-trench-coat-7722117051661682289/02.webp",
-        "assets/posts/style-balmacaan-trench-coat-7722117051661682289/03.webp",
-        "assets/posts/style-balmacaan-trench-coat-7722117051661682289/04.webp"
-      ],
-      "tags": [
-        "Trench Coat",
-        "Balmacaan",
-        "Navy",
-        "Men",
-        "Tailoring"
-      ]
-    },
-    {
-      "title": "Leaf Razor Metal Safety Razor",
-      "category": "daily",
-      "mode": "cart",
-      "cover": "assets/posts/daily-leaf-razor-7617665583814946482/01.webp",
-      "gear_url": "",
-      "paypalUrl": "",
-      "images": [
-        "assets/posts/daily-leaf-razor-7617665583814946482/01.webp",
-        "assets/posts/daily-leaf-razor-7617665583814946482/02.webp",
-        "assets/posts/daily-leaf-razor-7617665583814946482/03.webp",
-        "assets/posts/daily-leaf-razor-7617665583814946482/04.webp",
-        "assets/posts/daily-leaf-razor-7617665583814946482/05.webp",
-        "assets/posts/daily-leaf-razor-7617665583814946482/06.webp"
-      ],
-      "tags": [
-        "Daily Essentials",
-        "Razor",
-        "Safety Razor",
-        "Metal",
-        "Unisex"
-      ],
-      "price": "$89.00",
-      "brand": "Leaf"
-    },
-    {
-      "title": "Daily Essentials Razor Replacement Blades — 4 Pack",
-      "category": "daily",
-      "mode": "cart",
-      "code": "D01",
-      "cover": "assets/posts/examples/razor-blades.svg",
-      "gear_url": "",
-      "paypalUrl": "",
-      "images": [
-        "assets/posts/examples/razor-blades.svg"
-      ],
-      "tags": [
-        "Daily Essentials",
-        "Razor Blades",
-        "Replacement",
-        "4 Pack",
-        "Unisex"
-      ],
-      "price": "$19.99",
-      "example": true
-    },
-    {
-      "title": "Custom Carbon Badminton Racket",
-      "category": "sports",
-      "mode": "inquiry",
-      "code": "R01",
-      "cover": "assets/posts/examples/badminton-racket.svg",
-      "gear_url": "",
-      "images": [
-        "assets/posts/examples/badminton-racket.svg"
-      ],
-      "tags": [
-        "Sports Gear",
-        "Badminton Racket",
-        "Carbon",
-        "Custom Setup",
-        "Unisex"
-      ],
-      "price": "Custom Quote",
-      "example": true
     }
   ]
   </script>
@@ -2872,6 +2353,53 @@
         return JSON.parse(el ? el.textContent : "[]");
       }
 
+      function getAmazonDirectUrl(item) {
+        item = item || {};
+        const asin = String(item.asin || "").trim();
+        if (asin && /^[A-Za-z0-9]{10}$/.test(asin)) {
+          return "https://www.amazon.com/dp/" + encodeURIComponent(asin.toUpperCase());
+        }
+        const explicit = [item.amazon_url, item.amazonUrl];
+        for (let i = 0; i < explicit.length; i += 1) {
+          const raw = safeUrl(explicit[i]);
+          if (raw) return raw;
+        }
+        const gearUrl = safeUrl(item.gear_url);
+        if (!gearUrl) return "";
+        try {
+          const parsed = new URL(gearUrl, window.location.href);
+          const host = parsed.hostname.toLowerCase();
+          const isAmazon = host === "amazon.com" || host.endsWith(".amazon.com") || /(^|\.)amazon\.[a-z.]+$/i.test(host);
+          if (isAmazon && (/\/dp\/[A-Za-z0-9]{10}/i.test(parsed.pathname) || /\/gp\/product\/[A-Za-z0-9]{10}/i.test(parsed.pathname))) {
+            return gearUrl;
+          }
+          if (host === "amzn.to") return gearUrl;
+        } catch (err) {}
+        return "";
+      }
+
+      function getAmazonAction(item, displayName) {
+        item = item || {};
+        const name = String(displayName || item.title || item.code || "").trim();
+        const directUrl = getAmazonDirectUrl(item);
+        if (directUrl) {
+          return {
+            kind: "view",
+            label: "View at Amazon",
+            href: directUrl,
+            ariaLabel: "View at Amazon" + (name ? ": " + name : "") + " (opens in a new tab)"
+          };
+        }
+        return {
+          kind: "search",
+          label: "Search Amazon",
+          href: getSimilarSearchUrl(item),
+          ariaLabel: "Search Amazon" + (name ? " for " + name : "") + " (opens in a new tab)"
+        };
+      }
+
+      window.getAmazonAction = getAmazonAction;
+
       function getSimilarSearchUrl(item) {
         item = item || {};
         const BRAND_WORDS = ["amina", "gentbook"];
@@ -3025,8 +2553,8 @@
           ? '<img src="' + escapeHtml(coverUrl) + '" alt="' + altText + '" loading="lazy" decoding="async" onload="this.classList.add(&#39;is-loaded&#39;);this.closest(&#39;.card__cover&#39;).classList.remove(&#39;is-fallback&#39;)" onerror="this.closest(&#39;.card__cover&#39;).classList.add(&#39;is-fallback&#39;)" />'
           : "";
 
-        const similarUrl = getSimilarSearchUrl(item);
-        const similarButton = '<a class="card__similar" href="' + escapeHtml(similarUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Find similar style for ' + escapeHtml(code) + '"><span>Find Similar Style →</span></a>';
+        const amazonAction = getAmazonAction(item, rawTitle || code);
+        const amazonButton = '<a class="card__similar" href="' + escapeHtml(amazonAction.href) + '" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="' + escapeHtml(amazonAction.ariaLabel) + '"><span>' + escapeHtml(amazonAction.label) + ' <span class="card__new-tab">(opens in a new tab)</span> <span class="card__ext-arrow" aria-hidden="true">↗</span></span></a>';
         const paypalUrl = safeUrl(item.paypalUrl || item.paypal_url || "");
         const cartButton = mode === "cart"
           ? (paypalUrl
@@ -3056,12 +2584,13 @@
           ? '<a class="card__video" href="' + escapeHtml(videoUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Watch styling video for ' + escapeHtml(code) + '"><span>Watch Styling Video</span></a>'
           : "";
 
-        const gear = gearUrl
+        const gearIsAmazonDirect = !!gearUrl && amazonAction.kind === "view" && amazonAction.href === gearUrl;
+        const gear = gearUrl && !gearIsAmazonDirect
           ? '<a class="card__gear" href="' + escapeHtml(gearUrl) + '" target="_blank" rel="sponsored noopener noreferrer">' + gearLabel + ' <span aria-hidden="true">↗</span></a>'
           : "";
 
         const searchText = (code + ' ' + tags.join(' ') + ' ' + CATEGORY_LABELS[category]).toLowerCase();
-        const primaryButton = mode === "cart" ? cartButton : (mode === "inquiry" ? inquiryButton : similarButton);
+        const primaryButton = mode === "cart" ? cartButton : (mode === "inquiry" ? inquiryButton : amazonButton);
         const footerButtons = primaryButton + videoButton + gear;
         const cardClass = "card" + (footerButtons ? "" : " card--no-footer");
         return (
