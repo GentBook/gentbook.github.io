@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-label="Razor replacement blades example image">
+  <rect width="1000" height="1000" fill="#f4f4f5"/>
+  <rect width="1000" height="1000" fill="url(#g)"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4e4e7"/>
+    </linearGradient>
+  </defs>
+  <circle cx="500" cy="420" r="270" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+  <g transform="translate(500 415) rotate(-18) scale(0.78)">
+    <rect x="-55" y="-260" width="110" height="390" rx="52" fill="#18181b"/>
+    <rect x="-42" y="-225" width="84" height="285" rx="40" fill="#27272a"/>
+    <rect x="-190" y="-310" width="380" height="100" rx="26" fill="#18181b"/>
+    <rect x="-176" y="-296" width="352" height="72" rx="18" fill="#fafafa"/>
+    <g stroke="#a1a1aa" stroke-width="5">
+      <path d="M-145 -278v36M-115 -278v36M-85 -278v36M-55 -278v36M-25 -278v36M5 -278v36M35 -278v36M65 -278v36M95 -278v36M125 -278v36M155 -278v36"/>
+    </g>
+    <circle cx="0" cy="90" r="22" fill="#52525b"/>
+  </g>
+  <text x="500" y="790" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="8" fill="#71717a">DAILY ESSENTIALS</text>
+  <text x="500" y="858" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="#18181b">Razor Blades</text>
+  <text x="500" y="908" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#71717a">Example product · 4-pack refill</text>
+</svg>
