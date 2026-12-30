@@ -402,18 +402,9 @@
     .section-head {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 16px;
       margin-bottom: 16px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(19px, 1.9vw, 24px);
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text);
     }
 
     .result-count {
@@ -1809,7 +1800,7 @@
 
         <nav class="tabs" id="category-tabs" role="tablist" aria-label="Product categories">
           <button type="button" class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="socks">Socks</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-filter="accents">Accents</button>
           <button type="button" class="tab" role="tab" aria-selected="false" data-filter="style">Style</button>
           <button type="button" class="tab" role="tab" aria-selected="false" data-filter="gear">Gear</button>
           <button type="button" class="tab" role="tab" aria-selected="false" data-filter="goods">Goods</button>
@@ -1829,9 +1820,8 @@
     </header>
 
   <main id="top">
-    <section class="collection" id="collection" aria-labelledby="collection-title">
+    <section class="collection" id="collection" aria-label="GentBook collection">
       <div class="section-head">
-        <h2 id="collection-title">Selected Works</h2>
         <p class="result-count" id="result-count" aria-live="polite"></p>
       </div>
       <div class="grid" id="card-grid"></div>
@@ -1956,7 +1946,7 @@
     Inline content data.
     Fields:
       title       — optional internal title (not displayed on cards)
-      category    — socks / style / gear / goods
+      category    — accents / style / gear / goods
       mode        — "affiliate" (default) | "cart" | "inquiry"
       code        — optional three-character ID (letter + two digits), e.g. W37 / A52 / S42
       cover       — 4:5 cover image URL (defaults to the first image in images)
@@ -1974,7 +1964,7 @@
   [
     {
       "title": "Brown Slouch Leg Warmers — Sofa Look",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-brown-slouch-leg-warmers-sofa-7697940568605235081/01.webp",
       "gear_url": "",
@@ -1992,7 +1982,7 @@
     },
     {
       "title": "Grey Slouch Leg Warmers — Sofa Look",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-grey-slouch-leg-warmers-sofa-7698315859969757414/01.webp",
       "gear_url": "",
@@ -2010,7 +2000,7 @@
     },
     {
       "title": "Cream Slouch Leg Warmers — Loafers Look",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-cream-slouch-leg-warmers-loafers-7698679097644085321/01.webp",
       "gear_url": "",
@@ -2028,7 +2018,7 @@
     },
     {
       "title": "Grey Leg Warmers — Mini Skirt Look",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-grey-leg-warmers-mini-skirt-7699438021942192890/01.webp",
       "gear_url": "",
@@ -2046,7 +2036,7 @@
     },
     {
       "title": "White Slouch Leg Warmers — Sofa Look",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-white-slouch-leg-warmers-sofa-7700539321027542362/01.webp",
       "gear_url": "",
@@ -2064,7 +2054,7 @@
     },
     {
       "title": "Cream Ribbed Leg Warmers — Sofa Look",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-cream-ribbed-leg-warmers-sofa-7701649874639108827/01.webp",
       "gear_url": "",
@@ -2083,7 +2073,7 @@
     },
     {
       "title": "Grey Leg Warmers — Black Loafers",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-grey-leg-warmers-black-loafers-7702394272427547802/01.webp",
       "gear_url": "",
@@ -2101,7 +2091,7 @@
     },
     {
       "title": "White Leg Warmers — Cafe Portrait",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-white-leg-warmers-cafe-portrait-7702757129706409161/01.webp",
       "gear_url": "",
@@ -2119,7 +2109,7 @@
     },
     {
       "title": "Grey Leg Warmers — Black Skirt OOTD",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-grey-leg-warmers-black-skirt-7703515643308590707/01.webp",
       "gear_url": "",
@@ -2137,7 +2127,7 @@
     },
     {
       "title": "Cream Leg Warmers — Black Tights Look",
-      "category": "socks",
+      "category": "accents",
       "mode": "affiliate",
       "cover": "assets/posts/socks-cream-leg-warmers-black-tights-7707229004324202726/01.webp",
       "gear_url": "",
@@ -2379,7 +2369,7 @@
     },
     {
       "title": "Black Maid Dress with White Tights",
-      "category": "socks",
+      "category": "accents",
       "code": "S71",
       "mode": "affiliate",
       "cover": "assets/posts/playful-maid/01.webp",
@@ -2399,7 +2389,7 @@
     },
     {
       "title": "White Lace Romper Outdoor Portrait",
-      "category": "socks",
+      "category": "accents",
       "code": "S55",
       "mode": "affiliate",
       "cover": "assets/posts/field-portrait/01.webp",
@@ -2473,7 +2463,7 @@
     },
     {
       "title": "White Knit Slouch Leg Warmers",
-      "category": "socks",
+      "category": "accents",
       "code": "S46",
       "mode": "affiliate",
       "cover": "assets/posts/style-leg-warmers-7688298523423547866/01.webp",
@@ -2492,7 +2482,7 @@
     },
     {
       "title": "French Lace Crew Socks",
-      "category": "socks",
+      "category": "accents",
       "code": "S06",
       "mode": "affiliate",
       "cover": "assets/posts/style-french-lace-socks-7385406737039265060/01.webp",
@@ -2513,7 +2503,7 @@
     },
     {
       "title": "Black Knit Slouch Leg Warmers",
-      "category": "socks",
+      "category": "accents",
       "code": "S15",
       "mode": "affiliate",
       "cover": "assets/posts/style-black-slouch-leg-warmers-7680514639481962162/01.webp",
@@ -2533,7 +2523,7 @@
     },
     {
       "title": "Grey & Cream Knit Slouch Leg Warmers",
-      "category": "socks",
+      "category": "accents",
       "code": "S16",
       "mode": "affiliate",
       "cover": "assets/posts/style-grey-cream-slouch-leg-warmers-7681993940203499123/01.webp",
@@ -2552,7 +2542,7 @@
     },
     {
       "title": "Sheer Ankle Socks - Black & White",
-      "category": "socks",
+      "category": "accents",
       "code": "S92",
       "mode": "affiliate",
       "cover": "assets/posts/style-sheer-ankle-socks-7131248949146488075/01.webp",
@@ -2571,7 +2561,7 @@
     },
     {
       "title": "Garter Socks - White Sheer",
-      "category": "socks",
+      "category": "accents",
       "code": "S50",
       "mode": "affiliate",
       "cover": "assets/posts/style-white-sheer-garter-socks-7151751620705930499/01.webp",
@@ -2621,7 +2611,7 @@
     },
     {
       "title": "Black Sheer Tights - Car Interior Look",
-      "category": "socks",
+      "category": "accents",
       "code": "S88",
       "mode": "affiliate",
       "cover": "assets/posts/style-black-sheer-tights-car-7261204187688521019/01.webp",
@@ -2686,7 +2676,7 @@
     },
     {
       "title": "White Shirt & Black Mini Skirt OOTD",
-      "category": "socks",
+      "category": "accents",
       "code": "S62",
       "mode": "affiliate",
       "cover": "assets/posts/style-white-shirt-mini-skirt-7703124850759466639/01.webp",
@@ -3094,14 +3084,14 @@
       const AFFILIATE_TAG = "";
 
       const CATEGORY_LABELS = {
-        socks: "Socks",
+        accents: "Accents",
         style: "Style",
         gear: "Gear",
         goods: "Goods"
       };
 
       const CATEGORY_PREFIXES = {
-        socks: "S",
+        accents: "S",
         style: "S",
         gear: "G",
         goods: "D"
@@ -3109,8 +3099,10 @@
 
       const FILTER_ALIASES = {
         all: "all",
-        socks: "socks",
-        sock: "socks",
+        accents: "accents",
+        accent: "accents",
+        socks: "accents",
+        sock: "accents",
         style: "style",
         "style & accessories": "style",
         "style-accessories": "style",
@@ -3187,7 +3179,7 @@
 
       function normalizeCategory(value) {
         const c = String(value || "").trim().toLowerCase();
-        if (c === "socks" || c === "sock") return "socks";
+        if (c === "accents" || c === "accent" || c === "socks" || c === "sock") return "accents";
         if (c === "style" || c === "lookbook" || c === "visual" || c === "style & accessories" || c === "style-accessories" || c === "style-and-accessories") return "style";
         if (c === "gear" || c === "sports" || c === "sports gear" || c === "sports-gear") return "gear";
         if (c === "goods" || c === "daily" || c === "daily essentials" || c === "daily-essentials" || c === "essentials") return "goods";
@@ -3523,7 +3515,7 @@
         const tagsMarkup = tags.map(function (tag) {
           return '<span class="card__tag-item">' + escapeHtml(tag) + '</span>';
         }).join("");
-        const gearLabel = (category === "style" || category === "socks") ? "View Look" : "Featured Item";
+        const gearLabel = (category === "style" || category === "accents") ? "View Look" : "Featured Item";
         const anchorId = anchorFor(item, index, code);
         galleries[index] = { title: entryTitle, code: code, category: CATEGORY_LABELS[category] + " · " + code, images: galleryImages };
         mailEntries[index] = {
